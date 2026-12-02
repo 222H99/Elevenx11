@@ -1,11 +1,24 @@
 /* Eleven×11 Service Worker
-   作用一：缓存主页面，第二次打开时不再重新下载 2MB HTML，直接出首屏（黑屏时间大幅缩短）。
+   作用一：缓存主页面，第二次打开时不再重新下载整页 HTML，直接出首屏。
    作用二：提供通知点击回到 App 的最小能力。
-   策略：有缓存立即返回，同时在后台抓取新版并写回缓存；首次无缓存才等网络。 */
-const E11_VERSION = "2026-11-27v44-236b150-r502";
+   策略（stale-while-revalidate）：
+   - 有缓存先在很短时间内等一次线上最新 HTML；拿到且构建号更新就用新的，
+     拿不到或没变化就回缓存；后台始终把成功的新 HTML 写回缓存，下次打开即最新。
+   - 版本号直接从 HTML 的 app-build meta 提取，不依赖外部 version.json。 */
+const E11_VERSION = "2026-12-03v86-236b291";
 const E11_CACHE = "e11-shell-" + E11_VERSION;
 const E11_INDEX = "./index.html";
+const E11_WAIT_FRESH = 1600;
 const E11_TIMEOUT = 150;
+
+function e11BuildOf(text) {
+  if (!text) return "";
+  const m = text.match(/name="app-build"\s+content="([^"]+)"/);
+  return m ? m[1] : "";
+}
+function e11Timeout(ms) {
+  return new Promise((res) => setTimeout(() => res(null), ms));
+}
 
 self.addEventListener("install", (e) => {
   e.waitUntil((async () => {
@@ -27,25 +40,22 @@ self.addEventListener("activate", (e) => {
       await Promise.all(keys.map((k) => (k === E11_CACHE ? null : caches.delete(k))));
     } catch (_) {}
     try { await self.clients.claim(); } catch (_) {}
-    let wins = [];
     try {
-      wins = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+      const wins = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
       for (const c of wins) {
         try { c.postMessage({ type: "build", ver: E11_VERSION }); } catch (_) {}
         try { c.postMessage({ type: "e11-build", build: E11_VERSION }); } catch (_) {}
         try { c.postMessage({ type: "e11-sw-activated", build: E11_VERSION }); } catch (_) {}
       }
     } catch (_) {}
-    /* v44-236b71：旧版 PWA 自己身上没有升级逻辑（清缓存、注销 SW 都是后来才加的），
-       装了旧版的人打开就一直停在旧页面。这里是唯一不依赖页面代码的杠杆：
+    /* 旧版 PWA 自己身上没有升级逻辑，装了旧版的人打开就一直停在旧页面。
        只要这一版 SW 接管（旧缓存存在就说明是「换版」而不是首次安装），
-       就把还在旧页面的窗口直接导航到线上最新页。首次安装不动，页面自己刚更新过（带 __e11up=）也不动。 */
+       就把还在旧页面的窗口直接导航到线上最新页。首次安装不动。 */
     if (hadOld && !__e11NavDone) {
       __e11NavDone = true;
       /* 注意：这里绝对不能 await navigate。
-         navigate 触发的这次加载还要走本 SW 的 fetch 事件，而 fetch 事件要等 activate 完成才派发，
-         在 activate 里 await 就是自己等自己，页面会一直转圈。所以 activate 立即收尾，
-         过 1 秒再在事件外面发起导航。 */
+         navigate 触发的这次加载还要走本 SW 的 fetch 事件，而 fetch 事件要等 activate
+         完成才派发，在 activate 里 await 就是自己等自己，页面会一直转圈。 */
       setTimeout(() => {
         self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((ws) => {
           for (const c of ws) {
@@ -63,8 +73,13 @@ self.addEventListener("activate", (e) => {
   })());
 });
 
-function e11Timeout(ms) {
-  return new Promise((res) => setTimeout(() => res(null), ms));
+function offlineResponse() {
+  return new Response(
+    '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<body style="margin:0;background:#000;color:#fff;font:15px -apple-system,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh">' +
+    '网络不可用，请连网后重试</body>',
+    { headers: { "Content-Type": "text/html; charset=utf-8" } }
+  );
 }
 
 async function e11Navigate(request, event) {
@@ -77,36 +92,6 @@ async function e11Navigate(request, event) {
     netUrl = u.href;
   } catch (_) {}
 
-  /* v44-236b59：先花 1 秒问一下线上最新构建号（version.json 只有几百字节）。
-     缓存里的构建号和线上一致 → 立刻用缓存，进站不受影响；
-     不一致（刚更新过）→ 就把新 HTML 抓下来再返回，这一次打开就是最新版。
-     这样既不会每次都等 2MB HTML，也不会「要开两次才更新」。 */
-  const fetchBuild = async () => {
-    const readBuild = async (u) => {
-      try {
-        const r = await Promise.race([fetch(u, { cache: "no-store" }), e11Timeout(900)]);
-        if (!r || !r.ok) return "";
-        const t = await r.text();
-        try { const j = JSON.parse(t); if (j && j.build) return String(j.build); } catch (_) {}
-        const m = t.match(/"build"\s*:\s*"([^"]+)"/);
-        return m ? m[1] : "";
-      } catch (_) { return ""; }
-    };
-    /* 同源 version.json 在豆包入口会被 302 到飞书静态站（返回 HTML），解析失败就换 GitHub 那份
-       （带 access-control-allow-origin:*，跨域可读）。两者都失败就交给后面的兜底逻辑。 */
-    let b = await readBuild(new URL("./version.json", self.registration.scope).href + "?t=" + Date.now().toString(36));
-    if (!b) b = await readBuild("https://222h99.github.io/Elevenx11/version.json?t=" + Date.now().toString(36));
-    return b;
-  };
-  const cachedBuild = async () => {
-    try {
-      if (!cached) return "";
-      const t = await cached.clone().text();
-      const m = t.match(/name="app-build"\s+content="([^"]+)"/);
-      return m ? m[1] : "";
-    } catch (_) { return ""; }
-  };
-
   const network = fetch(netUrl, { cache: "no-store" }).then(async (r) => {
     if (r && r.ok) {
       try { await cache.put(E11_INDEX, r.clone()); } catch (_) {}
@@ -114,42 +99,29 @@ async function e11Navigate(request, event) {
     return r;
   }).catch(() => null);
 
+  /* 首次无缓存：必须等网络，失败才回离线页 */
   if (!cached) {
     const r = await network;
     if (r) return r;
-    return new Response(
-      '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
-      '<body style="margin:0;background:#000;color:#fff;font:15px -apple-system,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh">' +
-      '网络不可用，请连网后重试</body>',
-      { headers: { "Content-Type": "text/html; charset=utf-8" } }
-    );
+    return offlineResponse();
   }
 
-  try {
-    const remote = await fetchBuild();
-    if (remote) {
-      const local = await cachedBuild();
-      if (local && remote === local) {
-        /* 已经是最新：缓存立刻给，网络请求放后台跑（顺手把缓存刷新） */
-        try { event.waitUntil(network.catch(() => null)); } catch (_) {}
-        return cached;
-      }
-      /* 有新版：等新 HTML（最多 8 秒）；拿到就用它，拿不到才退回旧缓存 */
-      try { event.waitUntil((async () => { try { await network; } catch (_) {} })()); } catch (_) {}
-      const fresh = await Promise.race([network, e11Timeout(8000)]);
-      if (fresh && fresh.ok) return fresh;
-      return cached;
-    }
-  } catch (_) {}
+  const cachedText = await cached.clone().text().catch(() => "");
+  const cachedBuild = e11BuildOf(cachedText);
 
+  /* 有缓存：后台刷新缓存；本次在短时间内等一次线上最新 HTML。 */
   try { event.waitUntil(network.catch(() => null)); } catch (_) {}
-  if (cached) {
-    const fresh = await Promise.race([network, e11Timeout(1200)]);
-    if (fresh && fresh.ok) return fresh;
-    return cached;
+  const fresh = await Promise.race([network, e11Timeout(E11_WAIT_FRESH)]);
+
+  if (fresh && fresh.ok) {
+    const freshText = await fresh.clone().text().catch(() => "");
+    const freshBuild = e11BuildOf(freshText);
+    /* 线上有更新（构建号不同且能解析出来）→ 用新页面；否则回缓存。 */
+    if (freshBuild && (!cachedBuild || freshBuild !== cachedBuild)) {
+      return fresh;
+    }
   }
-  const quick = await Promise.race([network, e11Timeout(E11_TIMEOUT)]);
-  if (quick && quick.ok) return quick;
+  return cached;
 }
 
 self.addEventListener("fetch", (e) => {
@@ -198,8 +170,6 @@ self.addEventListener("notificationclick", (e) => {
   const momentId = data.momentId || "";
   const commentId = data.commentId || "";
   const hash = view === "view-moments" ? "#moments" : view === "view-letters" ? "#letters" : view === "view-guestbook" ? "#guestbook" : "#chat";
-  /* 冷启动（App 已关掉）时 hash 带不回具体动态/评论，改成查询参数带过去，
-     index.html 启动后按 mid/cid 定位；否则点“对方评论了你的动态”只会落在最新一条。 */
   let qs = "";
   try {
     const q = new URLSearchParams();
