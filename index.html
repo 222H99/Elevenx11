@@ -421,7 +421,7 @@ try{window.__iosConfirm=__iosConfirm;}catch(e){}
 })();
 </script>
 <script>
-window.__E11_BUILD="2026-12-03v86-236b291";
+window.__E11_BUILD="2026-12-03v91-236b301";
 /* b146：在任何 showView 覆盖之前，先把“上次退出时停留的页面”记下来。
    否则启动流程会先写一次 view-me，等 __bootView 再读时已经变成主页了。 */
 try{
@@ -3145,10 +3145,13 @@ o{opacity:1;transform:translateY(0);}}
 #me-page-3 #cp2-record{border-radius:50%;}
 #me-page-3 #cp2-count-card{border-radius:20px;}
 /* 第二页：左倒数日+左下两应用 / 右上四应用+右照片框 */
-.p3-layout{display:flex;gap:14px;align-items:stretch;justify-content:center;padding-top:10px;box-sizing:border-box;}
+.p3-layout{display:flex;gap:14px;align-items:stretch;justify-content:center;padding-top:20px;box-sizing:border-box;}
 .p3-col{flex:1 1 0;max-width:162px;display:flex;flex-direction:column;gap:14px;}
 .p3-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;}
 #me-page-3 .p3-col #cp2-count-card,#me-page-3 .p3-col #cp2-record{position:relative!important;left:auto!important;top:auto!important;width:100%!important;max-width:none!important;height:auto!important;flex:0 0 auto!important;align-self:stretch;aspect-ratio:1/1;margin:0!important;}
+/* 左下、右下两组整体往下让一点，缓解上半部分拥挤 */
+.p3-col:first-child .p3-grid2:last-child{margin-top:8px;}
+#me-page-3 #cp2-record{margin-top:8px!important;}
 .p3-grid2 .me-app{gap:3px;}
 .p3-grid2 .me-app-ic{width:100%;max-width:50px;color:#9BA0A8;}
 .p3-grid2 .me-app-img{width:min(30px,72%);height:min(30px,72%);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
@@ -3160,7 +3163,7 @@ o{opacity:1;transform:translateY(0);}}
 body.ui-dark #me-dock-bar .me-app-ic{color:#A8A8A8;}
 #me-dock-bar .me-app-img{width:min(30px,72%);height:min(30px,72%);}
 #me-nav-music .me-app-img{fill:currentColor;stroke:none;}
-#me-nav-settings .me-app-img{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+#me-nav-settings .me-app-img{fill:currentColor;stroke:none;}
 /* 倒数日右侧：与主页一一致的照片框 */
 #me-page-3 #cp2-record{border-radius:18px!important;background:rgba(255,255,255,.38)!important;border:1px solid rgba(255,255,255,.6)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 6px 16px rgba(120,130,145,.10)!important;-webkit-backdrop-filter:blur(20px) saturate(160%)!important;backdrop-filter:blur(20px) saturate(160%)!important;}
 #cp2-record .cp-cal-ph-add{position:absolute;left:0;right:0;top:50%;transform:translateY(-54%);text-align:center;font-size:26px;line-height:1;font-weight:300;color:#B0B6BE;z-index:2;pointer-events:none;}
@@ -3183,9 +3186,9 @@ body.ui-dark #me-dock-bar .me-app-ic{color:#A8A8A8;}
 .h3-resize::after{content:"";position:absolute;right:5px;bottom:5px;width:10px;height:10px;border-right:2px solid rgba(255,255,255,.95);border-bottom:2px solid rgba(255,255,255,.95);border-top-right-radius:3px;}
 #me-page-3.h3-editing .h3-widget{touch-action:none;}
 #me-page-3.h3-editing .h3-widget .h3-lock{pointer-events:none;}
-#h3-editbar{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:120;display:none;gap:10px;align-items:center;background:rgba(40,42,48,.92);color:#fff;border-radius:16px;padding:8px 12px;box-shadow:0 8px 24px rgba(0,0,0,.3);}
+#h3-editbar{position:fixed;left:50%;bottom:calc(156px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:120;display:none;gap:8px;align-items:center;flex-wrap:nowrap;justify-content:center;background:rgba(40,42,48,.92);color:#fff;border-radius:15px;padding:8px 10px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 16px);box-sizing:border-box;}
 #h3-editbar.h3-show{display:flex;}
-#h3-editbar button{border:none;background:rgba(255,255,255,.16);color:#fff;font-size:13px;font-weight:600;border-radius:10px;padding:8px 14px;cursor:pointer;}
+#h3-editbar button{border:none;background:rgba(255,255,255,.16);color:#fff;font-size:11.5px;font-weight:600;border-radius:10px;padding:8px 10px;cursor:pointer;white-space:nowrap;line-height:1.2;flex:0 0 auto;}
 #h3-editbar button.h3-done{background:#3478F6;}
 #h3-editbar button.h3-reset{background:rgba(255,255,255,.12);}
 
@@ -4114,10 +4117,34 @@ body.ui-dark #diary-reply-sheet .dr-sub{color:#3B3025!important;}
 body.ui-dark #diary-reply-sheet #dr-text{background:rgba(255,255,255,.86)!important;border-color:rgba(120,95,80,.16)!important;}
 
 /* ===== 同频痕迹时间线（tp- 前缀，避免污染现有样式） ===== */
-.tp-bell{min-width:36px;min-height:36px;border:none;background:transparent;color:var(--sub,#8E8E93);display:flex;align-items:center;justify-content:center;border-radius:10px;cursor:pointer;}
-.tp-bell svg{width:22px;height:22px;}
+.tp-head-right{position:relative;}
+.tp-more-btn{min-width:28px;min-height:28px;padding:0 4px;border:none;background:transparent;color:var(--sub,#8E8E93);display:flex;align-items:center;justify-content:center;border-radius:8px;cursor:pointer;font-size:14px;font-weight:700;letter-spacing:.5px;line-height:1;}
+.tp-menu{position:absolute;right:0;top:42px;z-index:30;min-width:148px;background:var(--field,#fff);border:1px solid var(--line,#E5E5EA);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:6px;display:none;flex-direction:column;gap:2px;}
+.tp-menu.show{display:flex;}
+.tp-menu button{border:none;background:transparent;color:var(--ttext,#111);text-align:left;font-size:13.5px;font-weight:500;padding:10px 12px;border-radius:10px;cursor:pointer;font-family:inherit;}
+.tp-menu button:active{background:rgba(120,130,145,.14);}
+body.ui-dark .tp-menu{background:#1c1c1e;border-color:#2c2c2e;}
+body.ui-dark .tp-menu button{color:#f2f2f2;}
+/* 同频写纸条 / 写日程底部弹层（不依赖原生 prompt，真机 webview 也能弹） */
+#tp-sheet{position:fixed;inset:0;z-index:9999;display:none;align-items:flex-end;justify-content:center;background:rgba(20,20,24,.32);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);}
+#tp-sheet.show{display:flex;}
+.tps-card{width:100%;max-width:520px;background:var(--field,#fff);border-radius:22px 22px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -12px 34px rgba(0,0,0,.18);box-sizing:border-box;}
+.tps-head{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:700;color:var(--ttext,#111);}
+.tps-head button{border:none;background:rgba(120,130,145,.14);width:28px;height:28px;border-radius:50%;color:var(--sub,#8E8E93);font-size:14px;line-height:1;cursor:pointer;}
+.tps-body{margin-top:12px;display:flex;flex-direction:column;gap:10px;}
+.tps-body input,.tps-body textarea{width:100%;box-sizing:border-box;border:1px solid var(--line,#E5E5EA);border-radius:14px;background:rgba(120,130,145,.08);padding:11px 12px;font-family:inherit;font-size:14px;color:var(--ttext,#111);outline:none;}
+.tps-body textarea{height:84px;resize:none;line-height:1.6;}
+.tps-body input:focus,.tps-body textarea:focus{border-color:#3478F6;}
+.tps-btns{display:flex;gap:8px;margin-top:14px;}
+.tps-btns button{flex:1;border:none;border-radius:13px;padding:11px 0;font-size:13px;font-weight:600;background:rgba(120,130,145,.14);color:var(--ttext,#111);cursor:pointer;}
+.tps-btns button.pri{background:#3478F6;color:#fff;}
+body.ui-dark .tps-card{background:#1c1c1e;}
+body.ui-dark .tps-body input,body.ui-dark .tps-body textarea{background:rgba(255,255,255,.08);border-color:#2c2c2e;color:#f2f2f2;}
 #tp-body{position:relative;background-size:cover;background-position:center;}
 #tp-body::before{content:"";position:absolute;inset:0;background:var(--bg,#fff);z-index:0;pointer-events:none;}
+/* 换了背景照片后，纯色底不再盖住图片，只留一层半透明遮罩保证文字可读 */
+#tp-body.has-photo::before{background:linear-gradient(rgba(255,255,255,.30),rgba(255,255,255,.30));}
+body.ui-dark #tp-body.has-photo::before{background:linear-gradient(rgba(20,20,24,.34),rgba(20,20,24,.34));}
 #tp-body>*{position:relative;z-index:1;}
 .tp-timeline{display:flex;flex-direction:column;gap:16px;padding:4px 2px 0;}
 .tp-item{display:flex;gap:14px;}
@@ -4222,7 +4249,7 @@ document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="app-build" content="2026-12-03v86-236b291">
+<meta name="app-build" content="2026-12-03v91-236b301">
 <style id="global-fs">
 /* ===== 全局字号：设置里的「字体大小」作用于全站所有文字 ===== */
 body{font-size:calc(16px * var(--fs));}
@@ -5503,7 +5530,7 @@ setTimeout(function(){
   <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6.2l10-2.2v11.8"/><circle cx="6.2" cy="18" r="2.8"/><circle cx="16.2" cy="15.8" r="2.8"/></symbol>
   <symbol id="i-note" viewBox="0 0 24 24"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/><path d="M16.5 3v4"/></symbol>
   <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/><path d="M8 15h4"/></symbol>
-  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.51 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.51-1.1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.6a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.5.28.85.72 1 1.2a1.7 1.7 0 0 0 1.1 1.5H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.1z"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></symbol>
   <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></symbol>
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
@@ -5696,7 +5723,6 @@ setTimeout(function(){
               <button class="me-diary-act me-diary-more" id="cal-diary-more" type="button" aria-label="更多">•••</button>
             </div>
           </div>
-          <div class="cal-caption">日记</div>
     <div class="p3-layout">
       <div class="p3-col">
         <div id="cp2-count-card" data-cp2="count" data-h3="count" style="border-radius:20px;overflow:hidden;cursor:pointer;border:1px solid rgba(255,255,255,.55);box-shadow:0 12px 32px rgba(0,0,0,.15),inset 0 1px 0 rgba(255,255,255,.6);background:linear-gradient(135deg,rgba(170,190,255,.4),rgba(230,215,255,.4));-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);">
@@ -5785,12 +5811,14 @@ setTimeout(function(){
         </div>
       </div>
       <div id="h3-editbar">
-        <button class="h3-reset" id="h3-reset-layout" type="button">复原大小</button>
+        <button class="h3-reset" id="h3-reset-img" type="button">恢复图片</button>
+        <button class="h3-reset" id="h3-reset-layout" type="button">恢复大小</button>
+        <button class="h3-reset" id="h3-reset-app" type="button">恢复图标</button>
         <button class="h3-done" id="h3-done" type="button">完成</button>
       </div>
       <div id="me-dock-wrap" style="position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:998;pointer-events:none;">
         <div id="me-dock-bar" style="display:flex;justify-content:center;align-items:center;gap:14px;width:calc(100% - 32px);max-width:360px;padding:10px 24px;border-radius:28px;background:transparent;-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1px solid rgba(255,255,255,.85);box-shadow:0 12px 32px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.95);pointer-events:auto;">
-          <div style="width:64px;flex:0 0 auto;"><button class="me-app" id="me-nav-music"><span class="me-app-ic"><svg class="me-app-img" viewBox="0 0 24 24"><use xlink:href="#i-music" href="#i-music"></use></svg></span><span class="me-app-lb">音乐</span></button></div>
+          <div style="width:64px;flex:0 0 auto;"><button class="me-app" id="me-nav-music"><span class="me-app-ic"><svg class="me-app-img" viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg></span><span class="me-app-lb">音乐</span></button></div>
           <div style="width:64px;flex:0 0 auto;"><button class="me-app" id="me-nav-settings"><span class="me-app-ic"><svg class="me-app-img" viewBox="0 0 24 24"><use xlink:href="#i-gear" href="#i-gear"></use></svg></span><span class="me-app-lb">设置</span></button></div>
         </div>
       </div>
@@ -5981,8 +6009,8 @@ setTimeout(function(){
         <div class="lt-tpl-list" id="cbc-list"></div>
       </div>
       <div class="lt-tpl-inline" id="tp-tpl-cards" style="display:none;margin-bottom:12px;">
-        <div class="sec-label">同频痕迹（地点 / 在干嘛 / 阅读 / 纸条 / 配图）</div>
-        <div class="set-sub" style="font-size:12px;color:#8E8E93;margin:2px 0 8px;">每次各随机取一条；点一下就能加，也可以批量导入</div>
+        <div class="sec-label">同频痕迹（地点 / 在干嘛）</div>
+        <div class="set-sub" style="font-size:12px;color:#8E8E93;margin:2px 0 8px;">每次各随机取一条；点一下就能加，也可以批量导入。阅读 / 纸条直接用聊天字卡，不再单独分组。</div>
         <div class="sec-label" style="font-size:13px;margin-bottom:6px;">地点</div>
         <div class="add-group-row" style="margin-bottom:8px;">
           <input class="text-input" id="tp-places-input" placeholder="如：街角咖啡馆" maxlength="24" style="flex:1;min-width:0;width:auto;">
@@ -5997,27 +6025,6 @@ setTimeout(function(){
           <button class="small-btn" id="btn-tp-doings-add" style="min-width:66px;padding:0 10px;">添加</button>
         </div>
         <div class="lt-tpl-list" id="tp-doings-list"></div>
-        <div class="sec-label" style="font-size:13px;margin:14px 0 6px;">阅读引文</div>
-        <div class="add-group-row" style="margin-bottom:8px;">
-          <input class="text-input" id="tp-reads-input" placeholder="如：那天你说的那句话…" maxlength="80" style="flex:1;min-width:0;width:auto;">
-          <button class="small-btn ghost" id="btn-tp-reads-batch" style="min-width:52px;padding:0 10px;">批量</button>
-          <button class="small-btn" id="btn-tp-reads-add" style="min-width:66px;padding:0 10px;">添加</button>
-        </div>
-        <div class="lt-tpl-list" id="tp-reads-list"></div>
-        <div class="sec-label" style="font-size:13px;margin:14px 0 6px;">秘密纸条</div>
-        <div class="add-group-row" style="margin-bottom:8px;">
-          <input class="text-input" id="tp-notes-input" placeholder="如：看到这个就想起你。" maxlength="80" style="flex:1;min-width:0;width:auto;">
-          <button class="small-btn ghost" id="btn-tp-notes-batch" style="min-width:52px;padding:0 10px;">批量</button>
-          <button class="small-btn" id="btn-tp-notes-add" style="min-width:66px;padding:0 10px;">添加</button>
-        </div>
-        <div class="lt-tpl-list" id="tp-notes-list"></div>
-        <div class="sec-label" style="font-size:13px;margin:14px 0 6px;">配图</div>
-        <div class="add-group-row" style="margin-bottom:8px;">
-          <input class="text-input" id="tp-pics-input" placeholder="如：🌌" maxlength="8" style="flex:1;min-width:0;width:auto;">
-          <button class="small-btn ghost" id="btn-tp-pics-batch" style="min-width:52px;padding:0 10px;">批量</button>
-          <button class="small-btn" id="btn-tp-pics-add" style="min-width:66px;padding:0 10px;">添加</button>
-        </div>
-        <div class="lt-tpl-list" id="tp-pics-list"></div>
       </div>
       <div class="card-sec" id="lt-src-sec" style="display:none;">
         <div class="sec-label">对方来信正文用什么字卡</div>
@@ -6120,18 +6127,34 @@ setTimeout(function(){
     <div class="v-head">
       <button class="back-btn" id="btn-tongpin-back"><svg class="icon"><use xlink:href="#i-back"/></svg></button>
       <div class="v-title">同频</div>
-      <button class="tp-bell" id="tp-bell" aria-label="铃铛"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M10.3 21a2 2 0 0 0 3.4 0"/></svg></button>
+      <div class="tp-head-right">
+        <button class="tp-more-btn" id="tp-more" type="button" aria-label="更多">•••</button>
+        <div class="tp-menu" id="tp-menu">
+          <button type="button" id="tp-bg-import">导入背景照片</button>
+          <button type="button" id="tp-bg-reset">恢复默认背景</button>
+        </div>
+      </div>
     </div>
     <div class="v-body" id="tp-body">
       <div class="tp-timeline" id="tp-feed"></div>
-      <div class="tp-bgbar">
-        <span class="tp-bg-label">背景照片</span>
-        <button class="tp-bg-btn" id="tp-bg-import">导入照片</button>
-        <button class="tp-bg-btn" id="tp-bg-reset">恢复默认</button>
-        <input type="file" id="tp-bg-file" accept="image/*" hidden>
-      </div>
+      <input type="file" id="tp-bg-file" accept="image/*" hidden>
       <div class="tp-write-bar">
-        <button class="tp-write-btn" id="tp-write">＋ 写一张秘密纸条</button>
+        <button class="tp-write-btn" id="tp-write-trip" type="button">＋ 写一条日程</button>
+        <button class="tp-write-btn" id="tp-write" type="button">＋ 写一张秘密纸条</button>
+      </div>
+    </div>
+    <div id="tp-sheet">
+      <div class="tps-card">
+        <div class="tps-head"><span id="tps-title">写一条日程</span><button id="tps-close" type="button" aria-label="关闭">×</button></div>
+        <div class="tps-body">
+          <input id="tps-place" type="text" maxlength="40" placeholder="日程地点（如：街角咖啡馆）">
+          <input id="tps-doing" type="text" maxlength="40" placeholder="在干嘛（如：晒太阳散步）">
+          <textarea id="tps-text" maxlength="120" placeholder="写一张秘密纸条…"></textarea>
+        </div>
+        <div class="tps-btns">
+          <button id="tps-cancel" type="button">取消</button>
+          <button id="tps-save" type="button" class="pri">保存</button>
+        </div>
       </div>
     </div>
   </div>
@@ -16671,7 +16694,7 @@ function initKeyboardFix(){
   function syncRaf(){if(__kbRaf)return;__kbRaf=requestAnimationFrame(function(){__kbRaf=0;try{sync();}catch(e){}});}
   window.visualViewport.addEventListener("resize",syncRaf);
   window.visualViewport.addEventListener("scroll",syncRaf);
-  window.addEventListener("resize",sync);
+  window.addEventListener("resize",syncRaf);
   // 键盘收起 / 失焦 / 转屏 / 切页时强制复位，避免输入栏和通知弹窗停在页面中间
   function resetKbShift(){
     try{
@@ -39300,18 +39323,60 @@ $("btn-tongpin-back").addEventListener("click",function(){showView("view-me");})
     mo.observe(document.body,{attributes:true,attributeFilter:['class','style']});
   }catch(_eMo){}
 })();
-$("tp-write").addEventListener("click",function(){
-  var t=prompt("写一张秘密纸条（会随机出现在同频）");
-  if(t===null)return;
-  t=String(t||"").trim();
-  if(!t){toast("纸条是空的");return;}
-  var dup=(state.cards||[]).some(function(c){return c&&cardKindOf(c)==="chat"&&String(c.text)===t;});
-  if(dup){toast("这条已经写过了");return;}
-  var g=(state.groups||[]).find(function(x){return x&&groupKind(x)==="chat";});
-  if(!g){g={id:uid(),name:"默认分组",kind:"chat",ord:0};state.groups.push(g);}
-  state.cards.push({id:uid(),groupId:g.id,groupName:g.name,text:t,kind:"chat",__ts:Date.now()});
-  save();toast("纸条收好了");renderTongpin();
-});
+/* 写纸条 / 写日程：应用内底部弹层（不依赖原生 prompt，真机 webview 也能弹出输入框） */
+(function(){
+  var sheet=$("tp-sheet"),title=$("tps-title"),place=$("tps-place"),doing=$("tps-doing"),text=$("tps-text");
+  if(!sheet)return;
+  var mode="note";
+  function open(m){
+    mode=m;
+    title.textContent=m==="trip"?"写一条日程":"写一张秘密纸条";
+    place.style.display=m==="trip"?"":"none";
+    doing.style.display=m==="trip"?"":"none";
+    text.style.display=m==="note"?"":"none";
+    place.value="";doing.value="";text.value="";
+    sheet.classList.add("show");
+    setTimeout(function(){try{(m==="trip"?place:text).focus();}catch(_){}},120);
+  }
+  function close(){sheet.classList.remove("show");}
+  $("tp-write").addEventListener("click",function(){open("note");});
+  $("tp-write-trip").addEventListener("click",function(){open("trip");});
+  var c1=$("tps-close"),c2=$("tps-cancel");
+  if(c1)c1.addEventListener("click",close);
+  if(c2)c2.addEventListener("click",close);
+  sheet.addEventListener("click",function(e){if(e.target===sheet)close();});
+  var saveBtn=$("tps-save");
+  if(saveBtn)saveBtn.addEventListener("click",function(){
+    if(mode==="note"){
+      var t=String(text.value||"").trim();
+      if(!t){toast("纸条是空的");return;}
+      var dup=(state.cards||[]).some(function(c){return c&&cardKindOf(c)==="chat"&&String(c.text)===t;});
+      if(dup){toast("这条已经写过了");return;}
+      var g=(state.groups||[]).find(function(x){return x&&groupKind(x)==="chat";});
+      if(!g){g={id:uid(),name:"默认分组",kind:"chat",ord:0};state.groups.push(g);}
+      state.cards.push({id:uid(),groupId:g.id,groupName:g.name,text:t,kind:"chat",__ts:Date.now()});
+      save();toast("纸条收好了");renderTongpin();close();
+    }else{
+      var pl=String(place.value||"").trim();
+      if(!pl){toast("地点是空的");return;}
+      var do2=String(doing.value||"").trim();
+      if(!do2){toast("在干嘛是空的");return;}
+      var now=new Date(),p=function(x){return String(x).padStart(2,"0");};
+      var time=p(now.getHours())+":"+p(now.getMinutes());
+      if(!Array.isArray(state.tpTrips))state.tpTrips=[];
+      state.tpTrips.push({id:uid(),place:pl,doing:do2,time:time,ts:Date.now()});
+      save();toast("日程记好了");renderTongpin();close();
+    }
+  });
+})();
+/* 右上角三点菜单：导入/恢复背景 */
+(function(){
+  var more=$("tp-more"),menu=$("tp-menu");
+  if(!more||!menu)return;
+  more.addEventListener("click",function(e){e.stopPropagation();menu.classList.toggle("show");});
+  document.addEventListener("click",function(e){var el=e.target;if(menu.classList.contains("show")&&!(el&&el.closest&&el.closest("#tp-menu"))&&el!==more)menu.classList.remove("show");});
+  menu.addEventListener("click",function(e){var b=e.target.closest("button");if(b)menu.classList.remove("show");});
+})();
 
 /* ===== 同频痕迹时间线：渲染（本轮为本地示例数据，动态痕迹/字卡/锁定规则后续接入） ===== */
 var TP_POOL={
@@ -39323,13 +39388,12 @@ var TP_POOL={
 };
 var TP_TPL_DEF=[
   {key:"places",label:"地点"},
-  {key:"doings",label:"在干嘛"},
-  {key:"reads",label:"阅读引文"},
-  {key:"notes",label:"秘密纸条"},
-  {key:"pics",label:"配图"}
+  {key:"doings",label:"在干嘛"}
 ];
 function ensureTpCards(){
   if(!state.tpCards||typeof state.tpCards!=="object")state.tpCards={};
+  /* 旧版本遗留的阅读 / 纸条 / 配图分组已废弃，清理掉 */
+  ["reads","notes","pics"].forEach(function(k){delete state.tpCards[k];});
   TP_TPL_DEF.forEach(function(d){if(!Array.isArray(state.tpCards[d.key]))state.tpCards[d.key]=(TP_POOL[d.key]||[]).slice();});
   return state.tpCards;
 }
@@ -39395,9 +39459,14 @@ function renderTongpin(){
   function tpItem(side,inner){return '<div class="tp-item '+side+'"><div class="tp-track"><div class="tp-dot"></div><div class="tp-line"></div></div><div class="tp-body">'+inner+'</div></div>';}
   var pinSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>';
   var h='';
+  var trips=Array.isArray(state.tpTrips)?state.tpTrips:[];
+  var tripH=trips.map(function(t){
+    return tpItem('me','<div class="tp-card tp-trip"><div class="tp-trip-main"><div class="tp-trip-place">'+pinSvg+esc(t.place||"")+'</div><div class="tp-trip-what">'+esc(t.doing||"")+'</div><div class="tp-trip-meta"><span class="tp-chip">'+esc(t.time||"")+'</span></div></div><div class="tp-av me">我</div></div>');
+  }).join('');
   var lockProb=Number(state&&state.settings&&state.settings.tpLockProb)||0;
   /* 初始不自动铺示例痕迹流：先显示空引导；后续接入真实同步内容再渲染 */
   if(window.__tpDemoFeed){
+  h+=tripH;
   if(Math.random()*100<lockProb){
     h+=tpItem('part','<div class="tp-card" data-lock><div class="tp-lock-top"><div class="tp-badge b-soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><div class="tp-lock-info"><div class="tp-lock-title">TA 锁住了这段行程</div><div class="tp-lock-sub">随机锁住 5–6 小时的一个时段，暂时看不到 TA 去了哪、在干嘛</div></div></div><button class="tp-lock-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/></svg>请求查看</button><div class="tp-lock-state">暂时锁住，点铃铛请求查看</div></div>');
   }
@@ -39407,8 +39476,10 @@ function renderTongpin(){
   h+=tpItem('part','<div class="tp-card"><div class="tp-read-top"><div class="tp-badge b-blue" style="width:34px;height:34px;border-radius:11px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div><div class="tp-read-label">TA 停在一句话上很久</div></div><div class="tp-read-quote">'+_tpPick("reads")+'</div><div class="tp-read-meta"><span class="tp-chip">停留 12 分钟</span><span class="tp-chip">23:41</span></div></div>');
   h+=tpItem('part','<div class="tp-card tp-wait"><div class="tp-badge b-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2h12M6 22h12M7 2c0 5 5 6 5 10s-5 5-5 10M17 2c0 5-5 6-5 10s5 5 5 10"/></svg></div><div class="tp-wait-main"><div class="tp-wait-title"><span class="tp-pulse"></span>在等对方上线</div><div class="tp-wait-sub">已经等了一会儿 · 上线会提醒你</div></div></div>');
   h+=tpItem('me','<div class="tp-paper"><div class="tp-paper-clip"><svg viewBox="0 0 24 24" fill="none" stroke="#b6b6bc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16.8 5.2a3.1 3.1 0 0 0-6.2 0v9.4a2.3 2.3 0 0 0 4.6 0V7.4"/><path d="M15.2 7.6v6.9a1.1 1.1 0 0 1-2.2 0V6.6a2.2 2.2 0 0 1 4.4 0v7.9"/></svg></div><div class="tp-paper-text">'+_tpPick("notes")+'</div><div class="tp-paper-meta"><span>秘密纸条</span><span>匿名 · 随机出现在同频</span></div><div class="tp-paper-tape"></div></div>');
+  }else if(tripH){
+    h=tripH;
   }else{
-    h='<div class="tp-empty"><div class="tp-empty-ic">✉</div><div class="tp-empty-t">这里会慢慢留下你们的同频痕迹</div><div class="tp-empty-s">和 TA 多聊聊、写张纸条，痕迹会自然出现在这里</div></div>';
+    h='<div class="tp-empty"><div class="tp-empty-ic">✉</div><div class="tp-empty-t">这里会慢慢留下你们的同频痕迹</div><div class="tp-empty-s">和 TA 多聊聊、写张纸条或日程，痕迹会自然出现在这里</div></div>';
   }
   feed.innerHTML=h;
   feed.onclick=function(e){
@@ -39435,7 +39506,7 @@ function __tpBindBg(){
   var body=$("tp-body"),file=$("tp-bg-file");
   var imp=$("tp-bg-import"),rst=$("tp-bg-reset");
   if(!body)return;
-  try{if(state&&state.settings&&state.settings.tpBgPhoto)body.style.backgroundImage="url("+state.settings.tpBgPhoto+")";}catch(_eBg){}
+  try{if(state&&state.settings&&state.settings.tpBgPhoto){body.style.backgroundImage="url("+state.settings.tpBgPhoto+")";body.classList.add("has-photo");}}catch(_eBg){}
   if(imp)imp.onclick=function(){if(file)file.click();};
   if(rst)rst.onclick=function(){body.style.backgroundImage="";body.classList.remove("has-photo");if(file)file.value="";try{state.settings.tpBgPhoto="";save();}catch(_eR){}};
   if(file)file.onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){body.style.backgroundImage="url("+ev.target.result+")";body.classList.add("has-photo");try{state.settings.tpBgPhoto=ev.target.result;save();}catch(_eS){}};r.readAsDataURL(f);};
@@ -39708,6 +39779,8 @@ window.__cp2Activate=__cp2Activate;
   }
   if(card){
     card.addEventListener("click",function(e){
+      /* 刚退出组件编辑态（点完成）的短冷却内，同一根手指的落点不再打开倒数日编辑弹层，避免误触跳到别的界面 */
+      if(window.__homeExitGuard && Date.now()<window.__homeExitGuard){return;}
       // photo area tap directly changes photo
       if(e.target.closest("#cp2-count-photo")){
         window.__pickLocalFile("image/*",function(files){var f=files&&files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var raw=String(rd.result);state.profile.cpPhoto=raw;try{__mediaVaultPut("profile:cpPhoto",raw);}catch(_){}try{if(window.__e11MediaAutoSave)window.__e11MediaAutoSave("photo");}catch(_){}renderCouple();cq(raw).then(function(c){if(state.profile.cpPhoto===raw)state.profile.cpPhoto=c;try{__mediaVaultPut("profile:cpPhoto",c);}catch(_){}save();renderCouple();if(typeof preloadCp2Images==="function")preloadCp2Images();});};rd.readAsDataURL(f);});
@@ -39716,7 +39789,7 @@ window.__cp2Activate=__cp2Activate;
       openEdit();
     });
   }
-  if($("cp2-edit-cancel"))$("cp2-edit-cancel").addEventListener("click",function(){$("cp2-edit-overlay").classList.remove("show");});
+  if($("cp2-edit-cancel"))$("cp2-edit-cancel").addEventListener("click",function(e){e.stopPropagation();$("cp2-edit-overlay").classList.remove("show");window.__homeExitGuard=Date.now()+250;});
   $("cp2-edit-overlay").addEventListener("click",function(e){if(e.target===e.currentTarget)$("cp2-edit-overlay").classList.remove("show");});
   if($("cp2-edit-photo"))$("cp2-edit-photo").addEventListener("click",function(){window.__nativePick("file-cp2-photo");});
   $("file-cp2-photo").addEventListener("change",function(e){
@@ -39725,12 +39798,14 @@ window.__cp2Activate=__cp2Activate;
       try{if(window.__e11MediaAutoSave)window.__e11MediaAutoSave("photo");}catch(_){}
       renderCouple();cq(raw).then(function(c){if(state.profile.cpPhoto===raw)state.profile.cpPhoto=c;try{__mediaVaultPut("profile:cpPhoto",c);}catch(_){}save();renderCouple();if(typeof preloadCp2Images==="function")preloadCp2Images();toast("照片已更换");});};rd.readAsDataURL(f);e.target.value="";
   });
-  if($("cp2-edit-save"))$("cp2-edit-save").addEventListener("click",function(){
+  if($("cp2-edit-save"))$("cp2-edit-save").addEventListener("click",function(e){
+    e.stopPropagation();
     state.profile.cpTitle=$("cp2-edit-title").value.trim();
     var dv=$("cp2-edit-date").value;
     if(dv)state.profile.anniv=dv;
     save();try{if(window.__e11PersistNow)window.__e11PersistNow();}catch(_){}renderCouple();toast("已保存");
     $("cp2-edit-overlay").classList.remove("show");
+    window.__homeExitGuard=Date.now()+250;
   });
 })();
 // 照片框（大图16:9 + 小图1:1）+ 一行字：点照片换图，点文字编辑
@@ -40106,7 +40181,7 @@ window.__dockTopPx=function(){
       })(tc[i]);
     }
   }
-  if(document.getElementById("cp2-done"))document.getElementById("cp2-done").addEventListener("click",function(){setEditing(false);saveLayout();});
+  if(document.getElementById("cp2-done"))document.getElementById("cp2-done").addEventListener("click",function(){setEditing(false);saveLayout();try{window.__homeExitGuard=Date.now()+300;}catch(_){}});
   if(document.getElementById("cp2-recover"))document.getElementById("cp2-recover").addEventListener("click",function(){renderRecover();if(overlay)overlay.style.display="flex";});
   if(document.getElementById("cp2-reset-layout"))document.getElementById("cp2-reset-layout").addEventListener("click",function(){
     state.cp2Layout=state.cp2Layout||{};state.cp2Layout.layout="classic";state.cp2Layout.widgets={};state.cp2Layout.deleted=[];
@@ -40776,7 +40851,7 @@ window.__fitLastDpr=window.__fitLastDpr||(window.devicePixelRatio||1);
 /* 页面切换后的短时间点击保护：只拦主页/字卡页背景卡片，不影响聊天和设置 */
 document.addEventListener("pointerdown",function(e){
   try{
-    if(Date.now()>=(window.__navClickGuard||0))return;
+    if(Date.now()>=(window.__navClickGuard||0)&&Date.now()>=(window.__homeExitGuard||0))return;
     var t=e.target;
     /* 返回键、顶栏、底栏永远放行：以前整页 420ms 防误触把「返回」也拦住，
        从加号进字卡后立刻点返回会以为按钮坏了。 */
@@ -40790,7 +40865,7 @@ document.addEventListener("pointerdown",function(e){
 },true);
 document.addEventListener("click",function(e){
   try{
-    if(Date.now()>=(window.__navClickGuard||0))return;
+    if(Date.now()>=(window.__navClickGuard||0)&&Date.now()>=(window.__homeExitGuard||0))return;
     var t=e.target;
     /* 返回键、顶栏、底栏永远放行：以前整页 420ms 防误触把「返回」也拦住，
        从加号进字卡后立刻点返回会以为按钮坏了。 */
@@ -40930,6 +41005,61 @@ setInterval(function(){try{
     try{save();if(window.__flushSave)window.__flushSave(true);}catch(e){try{save();}catch(_){}}
   }
 
+  /* ===== 应用图标 / 组件封面：换图与恢复（与主页一同一套交互） ===== */
+  function dockApps(){ return ["me-nav-music","me-nav-settings"].map(function(id){return document.getElementById(id);}).filter(Boolean); }
+  function icons(){ return widgets().filter(function(el){return el.classList&&el.classList.contains("me-app");}).concat(dockApps()); }
+  function h3IconStore(){ state.home3Icons=state.home3Icons||{all:"",byId:{}}; state.home3Icons.byId=state.home3Icons.byId||{}; return state.home3Icons; }
+  function applyHome3Icons(){
+    var obj=h3IconStore(),all=obj.all||"";
+    icons().forEach(function(el){
+      var ic=el.querySelector(".me-app-ic");if(!ic)return;
+      var id=el.id||"";
+      var one=(obj.byId&&id&&obj.byId[id])||"";
+      var want=one||all;
+      var svg=ic.querySelector("svg.me-app-img");
+      var img=ic.querySelector("img.me-app-img");
+      if(want){
+        if(!img){img=document.createElement("img");img.className="me-app-img fill";ic.appendChild(img);}
+        if(img.getAttribute("src")!==want)img.src=want;
+        img.style.display="";
+        if(svg)svg.style.display="none";
+      }else{
+        if(img)img.remove();
+        if(svg)svg.style.display="";
+      }
+    });
+  }
+  function h3Persist(){ try{save();if(window.__flushSave)window.__flushSave(true);}catch(e){try{save();}catch(_){}} }
+  var _iconFile=null;
+  function pickIcon(cb){
+    if(!_iconFile){
+      _iconFile=document.createElement("input");_iconFile.type="file";_iconFile.accept="image/*";_iconFile.style.display="none";
+      document.body.appendChild(_iconFile);
+    }
+    var inp=_iconFile;
+    inp.value="";
+    inp.onchange=function(){
+      var f=inp.files&&inp.files[0];if(!f)return;
+      var rd=new FileReader();
+      rd.onload=function(){
+        var raw=String(rd.result);
+        try{
+          if(window.__shrinkImg){window.__shrinkImg(raw,256,0.85).then(function(small){cb(small||raw);}).catch(function(){cb(raw);});}
+          else cb(raw);
+        }catch(_){cb(raw);}
+      };
+      rd.onerror=function(){};
+      rd.readAsDataURL(f);
+    };
+    inp.click();
+  }
+  function setIconOne(id,url){
+    var obj=h3IconStore();
+    obj.byId[id]=url;
+    applyHome3Icons();h3Persist();
+    try{if(typeof toast==="function")toast("已换好这个图标");}catch(_){}
+  }
+
   widgets().forEach(function(el){
     var rz=document.createElement("div");rz.className="h3-resize";el.appendChild(rz);el.classList.add("h3-widget");
     el.addEventListener("pointerdown",function(e){
@@ -40969,27 +41099,59 @@ setInterval(function(){try{
   window.addEventListener("pointerup",function(){if(active&&cur){active=false;cur=null;saveHome3();}});
   window.addEventListener("pointercancel",function(){if(active&&cur){active=false;cur=null;}});
 
-  // 编辑态下拦截组件上的点击，避免误触发跳转
-  page.addEventListener("click",function(e){if(editing){e.preventDefault();e.stopPropagation();}},true);
+  // 编辑态下拦截组件上的点击：点应用图标 = 单独换这一张图，避免误触发跳转
+  page.addEventListener("click",function(e){
+    if(!editing)return;
+    e.preventDefault();e.stopPropagation();
+    var app=e.target.closest?e.target.closest(".me-app"):null;
+    if(app&&!e.target.closest(".h3-resize")){pickIcon(function(url){setIconOne(app.id,url);});}
+  },true);
 
   if(BAR){
     var done=document.getElementById("h3-done");
-    if(done)done.addEventListener("click",function(){setEditing(false);});
+    if(done)done.addEventListener("click",function(){setEditing(false);try{window.__homeExitGuard=Date.now()+300;}catch(_){}});
     var reset=document.getElementById("h3-reset-layout");
     if(reset)reset.addEventListener("click",function(){
       state.home3Layout.widgets={};
       widgets().forEach(clearSize);
       saveHome3();
-      try{if(typeof toast==="function")toast("已复原默认大小");}catch(_){}
+      try{if(typeof toast==="function")toast("已恢复默认大小");}catch(_){}
+    });
+    var resetApp=document.getElementById("h3-reset-app");
+    if(resetApp)resetApp.addEventListener("click",function(){
+      state.home3Icons={all:"",byId:{}};
+      applyHome3Icons();h3Persist();
+      try{if(typeof toast==="function")toast("应用图标已恢复默认");}catch(_){}
+    });
+    var resetImg=document.getElementById("h3-reset-img");
+    if(resetImg)resetImg.addEventListener("click",function(){
+      try{state.profile=state.profile||{};state.profile.cpPhoto="";state.profile.cpRecord="";state.profile.calPhoto="";}catch(_){}
+      h3Persist();
+      try{if(typeof renderCouple==="function")renderCouple();}catch(_){}
+      try{if(typeof renderCalendarPage==="function")renderCalendarPage();}catch(_){}
+      try{if(typeof toast==="function")toast("组件照片已恢复默认");}catch(_){}
     });
   }
   // 点空白区域退出编辑
   page.addEventListener("pointerdown",function(e){
     if(editing&&!e.target.closest("[data-h3]")&&!e.target.closest("#h3-editbar"))setEditing(false);
   });
+  /* dock 音乐 / 设置：长按换这张应用图标（与网格图标同一套存储与恢复） */
+  dockApps().forEach(function(app){
+    var lt=null;
+    app.addEventListener("pointerdown",function(){
+      app.dataset.lf="0";
+      lt=setTimeout(function(){lt=null;app.dataset.lf="1";try{pickIcon(function(url){setIconOne(app.id,url);});}catch(_){}},480);
+    });
+    ["pointerup","pointerleave","pointercancel"].forEach(function(ev){app.addEventListener(ev,function(){if(lt){clearTimeout(lt);lt=null;}});});
+    app.addEventListener("click",function(e){
+      if(app.dataset.lf==="1"){e.preventDefault();e.stopPropagation();app.dataset.lf="0";}
+    },true);
+  });
 
   window.__applyHome3=applyHome3;
-  applyHome3();
+  window.__applyHome3Icons=applyHome3Icons;
+  applyHome3();applyHome3Icons();
 })();
 
 // 页码圆点：原来在第二页内容末尾，会被固定栏盖住/裁掉点不到 → 改为固定显示在固定栏上方
@@ -41424,8 +41586,10 @@ setTimeout(function(){
       if(xi){if(state.me1AppSize){var _s3=state.me1AppSize+'px';xi.style.width=xi.style.height=_s3;xi.style.maxWidth=xi.style.maxHeight=_s3;}else{xi.style.width=xi.style.height='';xi.style.maxWidth=xi.style.maxHeight='';}}
     });
   }
-  /* 应用图标：既能一键换全部，也能每个应用各换一张（六个图标互不影响） */
-  var ICON_SEL='.me-app .me-app-img';
+  /* 应用图标：既能一键换全部，也能每个应用各换一张（六个图标互不影响）。
+     只作用主页一 #me-page-1；dock 音乐/设置归 home3 体系，不能在这里给它的 svg 加 fill，
+     否则原音符/齿轮会被 .fill 撑满放大。 */
+  var ICON_SEL='#me-page-1 .me-app .me-app-img';
   function iconList(){return Array.prototype.slice.call(document.querySelectorAll(ICON_SEL));}
   function origMap(){
     var m=null;try{m=JSON.parse(localStorage.getItem("me1OrigIcons")||"null");}catch(e){}
@@ -41569,7 +41733,7 @@ setTimeout(function(){
   /* v44-236b64：这条编辑条在窄屏/大字号下会被挤成「一字一行」，看起来字都不见了。
      改成不换行 + 允许自动折行排两行 + 左右留 10px 边距，任何字号都看得清。 */
   /* v44-236b66：编辑条挪到底部固定栏的位置（原来贴在顶部，会挡住状态栏/被挤成两行） */
-  bar.style.cssText='position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147482000;display:none;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);padding:8px 10px;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.16);max-width:calc(100vw - 20px);box-sizing:border-box;';
+  bar.style.cssText='position:fixed;left:50%;bottom:calc(138px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147482000;display:none;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);padding:8px 10px;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.16);max-width:calc(100vw - 20px);box-sizing:border-box;';
   var _barBtn=(id,label,bg,fg,strong)=>'<button id="'+id+'" style="border:none;background:'+bg+';padding:7px 12px;border-radius:14px;font-size:12px;font-weight:600;color:'+fg+';white-space:nowrap;flex:0 0 auto;line-height:1.2;min-width:0;">'+label+'</button>';
   /* v44-236b71：按用户要求恢复完整文字。窄屏放得下就一行，放不下自动折两行，不再压成竖排。 */
   bar.innerHTML=_barBtn("me1-reset-img","恢复图片","rgba(0,0,0,.06)","#333")
@@ -41625,7 +41789,7 @@ setTimeout(function(){
     if(items.indexOf(el)>=0)return;
     el.addEventListener('pointerdown',function(e){
       if(e.target&&e.target.closest&&e.target.closest('.cp2-resize'))return;
-      if(el.closest&&el.closest('#me-page-3'))return;
+      if(el.closest&&(el.closest('#me-page-3')||el.closest('#me-dock-wrap')))return;
       clearTimeout(longTimer);
       window.__me1PressX=e.clientX;window.__me1PressY=e.clientY;
       longTimer=setTimeout(function(){
@@ -41737,7 +41901,7 @@ setTimeout(function(){
     state.me1AppIcons={all:"",byId:{}};
     try{
       var map=origMap();
-      document.querySelectorAll('#me-page-1 .me-app .me-app-img, #me-dock-bar .me-app .me-app-img').forEach(function(im){
+      document.querySelectorAll('#me-page-1 .me-app .me-app-img').forEach(function(im){
         im.classList.remove("fill");
         var app=im.closest?im.closest('.me-app'):null;var id=app?app.id:"";
         var o=(id&&map[id])||im.getAttribute('data-orig-src')||"";
@@ -41751,9 +41915,10 @@ setTimeout(function(){
   document.getElementById('me1-done').addEventListener('click',function(){setEditing(false);});
   document.addEventListener('click',function(e){
     if(editing&&e.target&&e.target.closest&&e.target.closest('.me-app')){
-      e.stopImmediatePropagation();e.preventDefault();
-      /* 编辑模式下点某个应用 = 只换这一个应用的图标 */
       var app=e.target.closest('.me-app');
+      /* 只换主页一应用；dock 音乐/设置由 home3 体系长按换图，不在此处理 */
+      if(!app||!app.closest||!app.closest('#me-page-1'))return;
+      e.stopImmediatePropagation();e.preventDefault();
       if(!e.target.closest('.cp2-resize'))pickImage(function(url){setIconOne(app.id,url);});
     }
   },true);
@@ -46741,6 +46906,8 @@ body.ui-dark.e11-set-open::before{background:#000000!important;}
   document.addEventListener("click",function(e){
     var t=e.target&&e.target.closest?e.target.closest("#me-nav-settings,#plus-settings,#me-nav-chat,#me-nav-moments,#me-nav-letter,#me-nav-note,#me-nav-music"):null;
     if(!t)return;
+    /* dock 长按换图标后，本次点击不要再跳转 */
+    if((t.id==="me-nav-music"||t.id==="me-nav-settings")&&t.dataset.lf==="1"){t.dataset.lf="0";try{e.preventDefault();e.stopPropagation();}catch(_){}return;}
     /* v43-183n：加号刚打开时系统补发的 click 会落到「设置」上；这条捕获监听
        比加号面板自己的监听更早，必须在入口这里也拦住。 */
     if(t.id==="plus-settings"&&window.__plusGhostBlock){try{e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}catch(_){}return;}
@@ -47915,8 +48082,8 @@ body.ui-dark.e11-set-open::before{background:#000000!important;}
     if(!card)return;
     openSheet(card.getAttribute("data-pl"));
   });
-  /* 播放状态变化时只刷新顶部“正在听”，不整页重建。 */
-  setInterval(syncNow,700);
+  /* 播放状态变化时只刷新顶部“正在听”，不整页重建；后台页签跳过，减少空转。 */
+  setInterval(function(){if(document.hidden)return;syncNow();},700);
 })();
 </script>
 
