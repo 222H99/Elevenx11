@@ -358,7 +358,7 @@ try{window.__iosConfirm=__iosConfirm;}catch(e){}
 })();
 </script>
 <script>
-window.__E11_BUILD="2026-12-05v166-1c9f56f";
+window.__E11_BUILD="2026-12-05v167-c2b6684";
 /* b146：在任何 showView 覆盖之前，先把“上次退出时停留的页面”记下来。
    否则启动流程会先写一次 view-me，等 __bootView 再读时已经变成主页了。 */
 try{
@@ -1570,7 +1570,7 @@ document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="app-build" content="2026-12-05v166-1c9f56f">
+<meta name="app-build" content="2026-12-05v167-c2b6684">
 <style id="global-fs">/* ===== 全局字号：设置里的「字体大小」作用于全站所有文字 ===== */
 body{font-size:calc(16px * var(--fs));}body.fs-1 .top-caret,
 body.fs-2 .top-caret,
@@ -31485,15 +31485,14 @@ function __sigOfList(arr){
    一渲染就 ReferenceError，整页空白。这里补成安全的空字符串。 */
 function __meName(){try{return (state.me&&state.me.name)||(state.profile&&(state.profile.myName||state.profile.nameMe))||"我";}catch(e){return "我";}}
 function __partName(){try{return (state.partner&&state.partner.name)||"对方";}catch(e){return "对方";}}
-/* v43-209：名字只留一套真相。设置页、资料卡、主页、聊天、信件、留言都读 state.me.name /
-   state.partner.name，编辑任意一处都写回同一组字段，避免“这里改了那里没变”。 */
+/* 名字分三套独立：聊天名 state.me.name / state.partner.name；主页名 profile.mpName /
+   partnerMpName（myDisplayName/partnerDisplayName 镜像）；桌面卡片名 cpMeName/cpPartnerName；
+   音乐名 musicMeName/musicPartnerName。各入口只写自己那套，互不回写，避免“这里改了那里跟着变”。 */
 window.__e11SetMeName=function(v){
   try{
     var n=String(v==null?"":v).trim()||"我";
     state.me=state.me||{};state.me.name=n;state.me.__nameEdited=1;
     state.profile=state.profile||{};
-    state.profile.myDisplayName=n;
-    state.profile.mpName=n;
     state.profile.__ts=Date.now();
     return n;
   }catch(_eMeName){return "我";}
@@ -31503,8 +31502,6 @@ window.__e11SetPartnerName=function(v){
     var n=String(v==null?"":v).trim()||"对方";
     state.partner=state.partner||{};state.partner.name=n;state.partner.__nameEdited=1;
     state.profile=state.profile||{};
-    state.profile.partnerDisplayName=n;
-    state.profile.partnerMpName=n;
     state.profile.__ts=Date.now();
     return n;
   }catch(_ePartName){return "对方";}
@@ -34849,8 +34846,8 @@ function flushBioForm(){
   const fl=Math.max(0,parseInt($("bio-followers").value)||0);
   const fg=Math.max(0,parseInt($("bio-following").value)||0);
   const bio=$("bio-text").value.trim();
-  if(bioSeg==="me"){p.mpName=nm;p.myDisplayName=nm;p.handle=hd;p.followers=fl;p.following=fg;p.bio=bio;try{window.__e11SetMeName(nm);}catch(_){}}
-  else{p.partnerMpName=nm;p.partnerDisplayName=nm;p.partnerHandle=hd;p.partnerFollowers=fl;p.partnerFollowing=fg;p.partnerBio=bio;try{window.__e11SetPartnerName(nm);}catch(_){}}
+  if(bioSeg==="me"){p.mpName=nm;p.myDisplayName=nm;p.handle=hd;p.followers=fl;p.following=fg;p.bio=bio;}
+  else{p.partnerMpName=nm;p.partnerDisplayName=nm;p.partnerHandle=hd;p.partnerFollowers=fl;p.partnerFollowing=fg;p.partnerBio=bio;}
   /* v44-236b63：主页名字/个性签名一改就写「名字锁」，之后云端或旧备份都盖不回去 */
   try{window.__e11NameLockWrite&&window.__e11NameLockWrite();}catch(_){}
 }
@@ -38528,10 +38525,7 @@ try{
   var _nt=null;
   function _meDraftSync(full){
     var _nm=$("me-name-edit").value.trim();
-    /* v43-236b31：以前只写 profile.mpName，state.me.name 没跟着改。
-       主页/桌面卡片、聊天抬头、信件读的是 me.name，重开后就退回旧名字。 */
-    try{if(window.__e11SetMeName)window.__e11SetMeName(_nm);}catch(_){}
-    state.me=state.me||{};state.me.name=_nm;
+    /* 主页昵称只写主页字段 mpName/myDisplayName，不回写聊天名 state.me.name。 */
     state.profile.mpName=_nm;
     state.profile.myDisplayName=_nm;
     state.profile.handle=$("me-handle-edit").value.trim();
@@ -38562,8 +38556,6 @@ try{
 }catch(e){}
 $("me-edit-save").addEventListener("click",()=>{
   var _svNm=$("me-name-edit").value.trim();
-  try{if(window.__e11SetMeName)window.__e11SetMeName(_svNm);}catch(_){}
-  state.me=state.me||{};state.me.name=_svNm;
   state.profile.mpName=_svNm;state.profile.myDisplayName=_svNm;
   state.profile.handle=$("me-handle-edit").value.trim();
   state.profile.region=$("me-region-edit").value.trim();
