@@ -1334,9 +1334,26 @@ img{display:block}
     var d=e.data; if(!d)return;
     if(d.type==='buji-theme'){applyTheme(d);if(typeof d.togetherDays==='number'){window.__e11TogetherDays=d.togetherDays;try{if(typeof panoUpdateClock==='function')panoUpdateClock();}catch(_){}}}
     if(d.type==='buji-foreground')__bujiSetForeground(!!d.on);
+    if(d.type==='buji-close-overlay')__bujiCloseAllOverlays();
   });
+  /* 离开布叽岛时：关掉所有内部浮层并解锁滚动，避免浮层/定时器残留导致重进后页面乱跳、退不出 */
+  function __bujiCloseAllOverlays(){
+    try{ if(typeof closeSheet==='function') closeSheet(); }catch(_e1){}
+    try{ if(typeof hideAdopt==='function') hideAdopt(); }catch(_e2){}
+    try{ if(typeof closeBath==='function') closeBath(); }catch(_e3){}
+    try{ clearTimeout(ADOPT&&ADOPT.timer); }catch(_e4){}
+    try{ clearTimeout(toastTimer); }catch(_e5){}
+    try{ clearTimeout(bubbleTimer); }catch(_e6){}
+    try{ var t=document.getElementById('toast'); if(t) t.classList.remove('show'); }catch(_e7){}
+    try{ var bb=document.querySelector('.bubble'); if(bb) bb.classList.remove('show'); }catch(_e8){}
+    try{ document.body.classList.remove('locked'); }catch(_e9){}
+  }
   /* 离开 / 回到布叽岛：暂停或恢复背景音，避免退出小屋后音乐还在响 */
+  window.__bujiActive=true;
   function __bujiSetForeground(on){
+    window.__bujiActive=!!on;
+    /* 离开小岛时彻底关掉所有内部浮层，避免保活后后台定时器再把满屏宠物屋弹出来 */
+    if(!on){ try{__bujiCloseAllOverlays();}catch(_eCloseOnBg){} }
     var gf=document.getElementById('globeFrame');
     if(!gf||!gf.contentWindow)return;
     try{
@@ -1836,6 +1853,7 @@ function bubble(text){
 }
 function idleBubble(){
   if(!S.pet) return;
+  if(window.__bujiActive===false) return;
   const lines = [];
   if(S.stats.full < 25) lines.push('肚子咕咕叫了', '想吃小饼干');
   if(S.stats.clean < 25) lines.push('想洗香香', '毛毛有点乱');
@@ -2556,6 +2574,7 @@ function resetHouseFlow(){
 function flashPartner(text){}
 function autoPartner(){
   if(!pet() || !S.auto || document.hidden) return;
+  if(window.__bujiActive===false) return;
   if(document.getElementById('overlay').classList.contains('open')) return;
   if(document.getElementById('bathScreen').classList.contains('open')) return;
   if(document.getElementById('adoptOverlay').classList.contains('hidden')===false) return;
@@ -2606,6 +2625,7 @@ function maybeAutoAdopt(){
     done=!!localStorage.getItem('e11_globe_setup_done');
   }catch(e){}
   if(seen||!done) return;
+  if(window.__bujiActive===false) return;
   showAdopt();
   try{ localStorage.setItem('e11_adopt_seen','1'); }catch(e){}
 }
@@ -2636,7 +2656,7 @@ function init(){
   });
   window.addEventListener('beforeunload',save);
   window.addEventListener('beforeunload',panoSaveState);
-  document.addEventListener('visibilitychange',()=>{ if(document.hidden){ save(); panoSaveState(); } });
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden){ save(); panoSaveState(); try{__bujiCloseAllOverlays();}catch(_eVisClose){} } });
 }
 window.addEventListener('DOMContentLoaded',init);
 
