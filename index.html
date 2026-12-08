@@ -358,7 +358,7 @@ try{window.__iosConfirm=__iosConfirm;}catch(e){}
 })();
 </script>
 <script>
-window.__E11_BUILD="2026-12-08v251-200135";
+window.__E11_BUILD="2026-12-08v255-210430";
 /* b146：在任何 showView 覆盖之前，先把“上次退出时停留的页面”记下来。
    否则启动流程会先写一次 view-me，等 __bootView 再读时已经变成主页了。 */
 try{
@@ -1667,7 +1667,7 @@ document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="app-build" content="2026-12-08v251-200135">
+<meta name="app-build" content="2026-12-08v255-210430">
 <style id="global-fs">/* ===== 全局字号：设置里的「字体大小」作用于全站所有文字 ===== */
 body{font-size:calc(16px * var(--fs));}body.fs-1 .top-caret,
 body.fs-2 .top-caret,
@@ -3333,6 +3333,8 @@ setTimeout(function(){
           <button class="switch on" id="sw-partner-quote"></button></div>
         <div class="set-row"><span class="set-label">主动消息标注<div class="set-sub">对方主动发的消息下方显示"主动"，可关闭</div></span>
           <button class="switch on" id="sw-active-tag"></button></div>
+        <div class="set-row"><span class="set-label">显示聊天时间<div class="set-sub">关掉后日期分隔和每条消息下方的时间都隐藏</div></span><button class="switch on" id="sw-chat-time"></button></div>
+        <div class="set-row"><span class="set-label">聊天打字机<div class="set-sub">新收到和刚发出的文字逐字打出；关掉后消息整条出现</div></span><button class="switch on" id="sw-typewriter"></button></div>
         <div class="set-row"><span class="set-label">收到消息提示音</span><div class="snd-ops"><button class="small-btn ghost" id="btn-recv-snd-test">试听</button><button class="small-btn ghost" id="btn-recv-snd-up">上传</button><button class="switch on" id="sw-recv-snd"></button></div></div>
         <div class="set-row"><span class="set-label">收到提示音音量</span><div class="snd-vol"><input id="set-recv-snd-vol" type="range" min="0" max="100" step="1" value="90"><span class="snd-vol-val" id="recv-snd-vol-val">90%</span></div></div>
         <div class="set-row"><span class="set-label">发送消息提示音</span><div class="snd-ops"><button class="small-btn ghost" id="btn-send-snd-test">试听</button><button class="small-btn ghost" id="btn-send-snd-up">上传</button><button class="switch on" id="sw-send-snd"></button></div></div>
@@ -3569,8 +3571,6 @@ setTimeout(function(){
         <div class="set-row" style="display:none!important;"><span class="set-label">日记：TA 套用我的内页<div class="set-sub">3% 概率，TA 那半页会用你设置的内页图片；关掉后永远用自己的纸</div></span><button class="switch on" id="sw-diary-skin"></button></div>
                 <div class="set-row" style="display:none!important;"><span class="set-label">日记：对方每页字卡数<div class="set-sub">TA 写一页时随机抽几句，1–50 句</div></span><input class="set-input" id="set-diary-cards" type="number" min="1" max="50" value="11"></div>
         <div class="set-row"><span class="set-label">聊天页显示头像<div class="set-sub">关掉后聊天页和导出的长图都不显示头像</div></span><button class="switch on" id="sw-chat-avatar"></button></div>
-        <div class="set-row"><span class="set-label">显示聊天时间<div class="set-sub">关掉后日期分隔和每条消息下方的时间都隐藏</div></span><button class="switch on" id="sw-chat-time"></button></div>
-        <div class="set-row"><span class="set-label">聊天打字机<div class="set-sub">新收到和刚发出的文字逐字打出；关掉后消息整条出现</div></span><button class="switch on" id="sw-typewriter"></button></div>
         <div class="set-row"><span class="set-label">头像大小<div class="set-sub">聊天里双方头像的尺寸</div></span><input type="range" id="set-chat-av" min="20" max="48" step="2" style="flex:1;max-width:140px;margin-left:auto;"><button class="small-btn ghost" id="reset-chat-av" style="font-size:12px;padding:6px 10px;flex:0 0 auto;">恢复默认</button></div>
         <div class="set-row"><span class="set-label">消息框大小<div class="set-sub">文字气泡的字号与内边距</div></span><input type="range" id="set-chat-bub" min="80" max="140" step="5" style="flex:1;max-width:140px;margin-left:auto;"><button class="small-btn ghost" id="reset-chat-bub" style="font-size:12px;padding:6px 10px;flex:0 0 auto;">恢复默认</button></div>
         <div class="set-row"><span class="set-label">表情包大小<div class="set-sub">聊天里发出的表情包宽度（80~280 像素），面板格子不受影响</div></span><input type="range" id="set-emoji-size" min="80" max="280" step="4" style="flex:1;max-width:140px;margin-left:auto;"><button class="small-btn ghost" id="reset-emoji-size" style="font-size:12px;padding:6px 10px;flex:0 0 auto;">恢复默认</button></div>
@@ -6005,9 +6005,14 @@ setTimeout(function(){
         out[k]=arr;
       });
       out.letters=out.letters.slice(-400);out.guestbook=out.guestbook.slice(-600);out.moments=out.moments.slice(-400);
-      var txt=JSON.stringify(out);
+      /* 图片本体在主库(IndexedDB)，这份本机冗余备份不内联 data: 图，避免动态/信件/留言把 localStorage 配额撑爆；找回时由主库/云端补图。 */
+      var _stripImg=function(k,v){
+        if(typeof v==="string"&&(v.slice(0,5)==="data:"||v.indexOf("data:image")>=0))return "";
+        return v;
+      };
+      var txt=JSON.stringify(out,_stripImg);
       if(txt.length>1600000){
-        out.guestbook=out.guestbook.slice(-300);out.letters=out.letters.slice(-200);out.moments=out.moments.slice(-200);txt=JSON.stringify(out);
+        out.guestbook=out.guestbook.slice(-300);out.letters=out.letters.slice(-200);out.moments=out.moments.slice(-200);txt=JSON.stringify(out,_stripImg);
       }
       localStorage.setItem(window.__E11_SOCIAL_KEY,txt);return true;
     }catch(_){return false;}
@@ -7697,7 +7702,7 @@ setTimeout(function(){
           if(cloud&&__e11CloudWins(cloud,local,cloudTs,localTs)){
             setWait("正在恢复你的云端存档","只恢复这个账号自己的数据，不会碰其他账号。");
             return applySnapshot(cloud).then(function(){
-              localStorage.setItem(LS_OWNER,session.user.id);
+              try{localStorage.setItem(LS_OWNER,session.user.id);}catch(_eOwnerLs){}
               /* 成功从云端恢复后解除“只清本机”闸门，否则之后启动/同步仍按重置态处理，看起来像没恢复。 */
               try{localStorage.removeItem("e11.resetLocalOnly.v1");}catch(_eClrReset){}
               window.__e11CloudStatus="已同步";setAction(null);__enterAfterAction();__e11RecoverToast(cloud&&cloud.state);return true;
@@ -8398,20 +8403,15 @@ function msgPreviewText(m){
 var ANNOUNCE={
   /* 只留这一版真正改动的几条，一屏读完 */
   ver:(function(){try{var m=document.querySelector('meta[name="app-build"]');return (m&&m.content)||BUILD;}catch(e){return BUILD;}})(),
-  date:"v251-200135",
-  time:"2026-12-08 20:01",
+  date:"v255-210430",
+  time:"2026-12-08 21:43",
   noticeKey:null,
-  lead:"一句话：清理了一批对不上的旧入口和残留死代码，各板块渲染更干净，功能不受影响。",
+  lead:"一句话：全面排查本地存储写入，空间紧张时自动腾退冗余备份，优先保住聊天记录和设置。",
   groups:[
-    {t:"清理",items:[
-      "移除了对不上的旧加号入口、旧导入按钮和已废弃的月历残留代码；设置里三处「离开补发上限」回显改用正确的控件。",
-      "其余动态生成的编辑按钮、信纸环境控件均保留，判断空值后再操作，不会出现空指针报错。",
-    ]},
-    {t:"功能",items:[
-      "双向禁言：你可在加号禁言 TA，TA 也可能按概率反过来禁你；被禁一方发不出消息，解禁后补发积压的话。",
-      "你被禁后在加号请求解除，TA 同意或拒绝都会弹窗反馈；你禁着 TA 时，TA 反过来请求解除，也会在你这边弹确认窗，可同意或拒绝。",
-      "解除两条路：禁言方手动解除，或被禁方在加号请求解除；主动禁言、拒绝解除、请求解除三个概率默认各 3%，设置「娱乐」里可调。",
-      "同频、日记补上独立红点，TA 更新后入口亮红点，点进去自动消除。",
+    {t:"修复",items:[
+      "本地存储写满时不再直接报错：先清可重建的冗余备份与缓存腾出位置，再写主记录；文字、设置优先保住。",
+      "动态/信件/留言、日记、照片等冗余备份不再把图片塞进本地小档，避免占满配额；超限时自动压缩或暂不备份。",
+      "补齐几处未保护的本地写入，配额紧张时不会中断当前操作或卡在等待页。",
     ]},
     {t:"说明",items:[
       "聊天记录、字卡、名字、背景、头像全部保留；网页与 APK 使用同一份主文件，覆盖安装无需卸载、不清本机数据。",
@@ -8974,7 +8974,7 @@ function defaultState(){
     messages:[],
     seq:0,
     drawSession:false,
-    muteByMe:false,muteMe:false,muteBacklogMe:[],muteAskPending:false
+    muteByMe:false,muteMe:false,muteBacklogMe:[],muteBacklogPartner:[],muteAskPending:false
   };
 }
 
@@ -9597,8 +9597,8 @@ function __e11DiarySnapshot(st){
   try{
     var d=(st||state||{}).diary;if(!d||!d.pages)return false;
     var payload=JSON.stringify({ts:Date.now(),sig:__e11DiarySig(d),diary:d});
-    if(payload.length>4500000)payload=JSON.stringify({ts:Date.now(),sig:__e11DiarySig(d),diary:{pages:d.pages,cover:d.cover||{}}});
-    if(payload.length>4500000)return false;
+    if(payload.length>1200000)payload=JSON.stringify({ts:Date.now(),sig:__e11DiarySig(d),diary:{pages:d.pages,cover:d.cover||{}}});
+    if(payload.length>1200000)return false;
     localStorage.setItem("e11.diaryBak.v1",payload);
     return true;
   }catch(_){return false;}
@@ -11182,6 +11182,24 @@ window.__e11WriteLocalFrom=function(obj){
     return __writeLocalSnapshot(JSON.stringify(_s));
   }catch(_){return false;}
 };
+/* v44-237：本地配额写满时的腾退救援。
+   主状态/设置/资料/账号是核心，一律不动；只清可由主库(IndexedDB)与主状态重建的冗余备份、缓存，
+   给主状态文字档腾出位置。清掉的冗余备份下次有改动会重新生成。 */
+function __e11FreeLocalQuota(){
+  try{
+    /* 顺序：先纯可再生缓存，再冗余备份；核心档(privateChat/settings/profile/keep4/owner/names/userLook/密码/会话)一律保留。 */
+    var _drop=["bigPending","cp2EmojiLib","cpPhotoBak","callSave","me1OrigIcons","me1Sizes",
+      "cp2Layout","cpPhotoSize","cp2PhotoUserSize","avatarBak2",
+      "e11.musicRoom","e11.socialBak.v1","e11.cardsBak.v1","e11.diaryBak.v1",
+      "e11.cfgBak.v1","e11.autoBk.v1","e11.bk.v139"];
+    _drop.forEach(function(k){
+      try{localStorage.removeItem(k);}catch(_){}
+    });
+    try{sessionStorage.removeItem("privateChat__emergency");}catch(_){}
+    return true;
+  }catch(_){return false;}
+}
+window.__e11FreeLocalQuota=__e11FreeLocalQuota;
 function __writeLocalSnapshot(sig){
   /* v43-229：保存方式改成和稳定版 bp109 一样——每次改动除了写 IndexedDB，
      还同步把“去图后的整份 state（图片是 bigref 引用）”写进 localStorage 的 privateChat。
@@ -11345,10 +11363,17 @@ function __flushSave(immediate){
       try{
         localStorage.setItem("privateChat",j.replace(/"data:[^"]*"/g,'""'));
       }catch(_e2){
+        var _lite={};for(var _k in state){if(_k==="skin"||_k==="musicBgImg"||_k==="momBgImg")continue;_lite[_k]=state[_k];}
+        var _liteTxt=JSON.stringify(_lite).replace(/"data:[^"]*"/g,'""');
         try{
-          var _lite={};for(var _k in state){if(_k==="skin"||_k==="musicBgImg"||_k==="momBgImg")continue;_lite[_k]=state[_k];}
-          localStorage.setItem("privateChat",JSON.stringify(_lite).replace(/"data:[^"]*"/g,'""'));
-        }catch(_e3){try{toast("浏览器本地存储写入失败（"+((_e3&&_e3.name)||"未知")+"），请先导出备份");}catch(_){}}
+          localStorage.setItem("privateChat",_liteTxt);
+        }catch(_e3){
+          /* 配额满：先清可由主库重建的冗余备份/缓存腾位置，再写一次极简文字档；仍失败才提示导出。 */
+          try{__e11FreeLocalQuota();}catch(_eFq){}
+          try{
+            localStorage.setItem("privateChat",_liteTxt);
+          }catch(_e3b){try{toast("浏览器本地存储写入失败（"+((_e3b&&_e3b.name)||"未知")+"），请先导出备份");}catch(_){}}
+        }
       }
     }
   }
@@ -12462,6 +12487,7 @@ function migrate(s){
   if(s.muteByMe===undefined)s.muteByMe=false;
   if(s.muteMe===undefined)s.muteMe=false;
   if(!Array.isArray(s.muteBacklogMe))s.muteBacklogMe=[];
+  if(!Array.isArray(s.muteBacklogPartner))s.muteBacklogPartner=[];
   if(s.muteAskPending===undefined)s.muteAskPending=false;
   /* 互斥保护：两个标记同时为真时，以「我禁言 TA」优先 */
   if(s.muteByMe&&s.muteMe)s.muteMe=false;
@@ -12987,7 +13013,7 @@ async function init(){
      否则关网页会用默认空档覆盖上一份快照，表现就是“资料/聊天又丢了”。 */
   try{window.__viewReady=1;window.__stateReady=1;}catch(e){}
   /* v43-111：首屏稳定后再合并其它登录作用域的库，避免启动黑屏。 */
-  try{setTimeout(function(){try{var run=function(){try{window.__e11MergeDbScopes&&window.__e11MergeDbScopes().then(function(n){if(n)try{toast("已合并本机其它登录状态的数据");}catch(_){}});}catch(_){}};if(window.requestIdleCallback)requestIdleCallback(run,{timeout:3000});else run();}catch(_){}},2800);}catch(_){}
+  try{setTimeout(function(){try{var run=function(){try{window.__e11MergeDbScopes&&window.__e11MergeDbScopes().then(function(n){if(n)try{toast("已合并本机其它登录状态的数据");}catch(_){}}).catch(function(){});}catch(_){}};if(window.requestIdleCallback)requestIdleCallback(run,{timeout:3000});else run();}catch(_){}},2800);}catch(_){}
   /* 有坏掉的历史表情时才读备份，正常启动不多花时间 */
   try{setTimeout(function(){try{window.__e11RepairSentEmojiFromAll&&window.__e11RepairSentEmojiFromAll();}catch(_){}},3000);}catch(_){}
   /* v44-236b138：把聊天页被键盘/表情面板带歪的内联几何全部收回。
@@ -17178,7 +17204,7 @@ function showRecalledText(txt,anchorEl){
       var wrap=document.createElement("div");
       wrap.className="msg-row partner rv-item";
       wrap.style.opacity="0.9";
-      var av=state.partner.avatar||"";
+      var av=__avatarPick("partner");
       wrap.innerHTML='<img class="msg-avatar" decoding="async" src="'+__blobUrl(av)+'" alt=""><div class="msg-col"><div class="bubble" style="border-style:dashed;">'+esc(txt)+'</div><div class="meta"><span class="rv-tag">已撤回的原文</span></div></div>';
       if(anchorEl.parentNode)anchorEl.parentNode.insertBefore(wrap,anchorEl.nextSibling);
       if(wrap.scrollIntoView)try{wrap.scrollIntoView({block:"nearest"});}catch(e){}
@@ -19007,7 +19033,7 @@ function redpacketRowHTML(r){
   if(!r||typeof r!=="object")return "";
   const out=r.dir==="out";
   const side=out?"me":"partner";
-  const av=out?state.me.avatar:state.partner.avatar;
+  const av=__avatarPick(out?"me":"partner");
   const nm=out?state.me.name:state.partner.name;
   const stTxt=out?(r.status==="claimed"?"已领取":(r.status==="declined"?"对方拒领":"等待对方领取")):(r.status==="claimed"?"已领取":(r.status==="declined"?"已拒领":"去领取"));
   return '<div class="msg-row '+side+'" data-rp="'+r.id+'"><img class="msg-avatar" decoding="async" src="'+__blobUrl(av)+'" alt="">'
@@ -19024,7 +19050,7 @@ function surveyRowHTML(m){
   const s=surveyOf(m);if(!s)return '';
   const side=m.from==="me"?"me":"partner";
   const isMe=m.from==="me";
-  const av=isMe?state.me.avatar:state.partner.avatar;
+  const av=__avatarPick(isMe?"me":"partner");
   const nm=isMe?state.me.name:state.partner.name;
   const qs=s.questions||[];
   const answered=!!s.answeredBy;
@@ -19165,7 +19191,7 @@ function pushMsg(from,type,text,opts){
   /* 新消息必须排在所有已存在消息之后，否则恢复备份里有时钟超前的旧消息时，
      新发/新收的消息会被排到它前面，聊天页看起来就是“新消息怎么都看不到”。 */
   if(_msgTime<_maxPrevT)_msgTime=_maxPrevT;
-  const m={id:id,from:from,type:type,text:text,src:opts.src||"",w:Number(opts.w)||0,h:Number(opts.h)||0,dur:opts.dur||0,sched:!!opts.sched,time:_msgTime,quoteId:opts.quoteId||null,kind:opts.kind||"",active:!!opts.active,catchup:!!opts.catchup,read:from!=="me",seen:from==="me",unread:from==="partner",recalled:false,momentId:opts.momentId||"",commentId:opts.commentId||"",entryId:opts.entryId||"",ttsText:opts.ttsText||"",sttText:opts.sttText||"",voice:opts.voice||"",inv:opts.inv||"",concatMake:!!opts.concatMake};
+  const m={id:id,from:from,type:type,text:text,src:opts.src||"",w:Number(opts.w)||0,h:Number(opts.h)||0,dur:opts.dur||0,sched:!!opts.sched,time:_msgTime,quoteId:opts.quoteId||null,kind:opts.kind||"",active:!!opts.active,catchup:!!opts.catchup,read:from!=="me",seen:from==="me"||!!opts.catchup,unread:from==="partner"&&!opts.catchup,recalled:false,momentId:opts.momentId||"",commentId:opts.commentId||"",entryId:opts.entryId||"",ttsText:opts.ttsText||"",sttText:opts.sttText||"",voice:opts.voice||"",inv:opts.inv||"",concatMake:!!opts.concatMake};
   state.messages.push(m);
   try{window.__e11ChatLogPut&&window.__e11ChatLogPut(m);}catch(_eChatLog){}
   try{
@@ -19231,8 +19257,18 @@ function __muteDir(){
 }
 function __muteByMeLocked(){return !!state.muteByMe;}  /* TA 被我禁，TA 发不出 */
 function __muteOnMeLocked(){return !!state.muteMe;}   /* 我被 TA 禁，我发不出 */
+/* 我方被 TA 禁言时，非文本入口统一拦截：提示并阻止发出（文本走 sendMyText 入 backlog） */
+function __muteOnMeBlocked(){
+  if(!__muteOnMeLocked())return false;
+  try{toast("TA 已把你禁言，暂时发不出消息");}catch(_){}
+  return true;
+}
 function __mutePersist(){
-  try{state.muteBacklogMe=Array.isArray(state.muteBacklogMe)?state.muteBacklogMe:[];save();}catch(_){}
+  try{
+    state.muteBacklogMe=Array.isArray(state.muteBacklogMe)?state.muteBacklogMe:[];
+    state.muteBacklogPartner=Array.isArray(state.muteBacklogPartner)?state.muteBacklogPartner:[];
+    save();
+  }catch(_){}
 }
 /* 同步聊天页 UI：输入拦截、发送钮；禁言提示走聊天流居中 sys，不再占用顶栏胶囊 */
 function __applyMuteUI(){
@@ -19246,14 +19282,39 @@ function __applyMuteUI(){
   if(st){st.innerHTML="";st.classList.remove("on","has-mute");}
 }
 /* 被禁言期间被拦住的我方消息，暂存到 backlog，解禁后补发 */
-function __muteQueueMe(text){try{state.muteBacklogMe.push(text);__mutePersist();}catch(_){}}
+function __muteQueueMe(text){
+  try{
+    text=String(text==null?"":text);
+    if(!text)return;
+    if(!Array.isArray(state.muteBacklogMe))state.muteBacklogMe=[];
+    state.muteBacklogMe.push(text);
+    __mutePersist();
+  }catch(_){}
+}
+/* TA 被我禁期间没发出来的话，攒到 partner backlog，解禁后按攒下的条数补 */
+function __muteQueuePartner(text){
+  try{
+    text=String(text==null?"":text);
+    if(!text)return;
+    if(!Array.isArray(state.muteBacklogPartner))state.muteBacklogPartner=[];
+    state.muteBacklogPartner.push(text);
+    __mutePersist();
+  }catch(_){}
+}
 /* 解禁后补发 */
 function __muteReleaseBacklog(dir){
   if(dir==="byMe"){
-    var pool=(typeof cardPool==="function")?cardPool():[];
     var picks=[];
-    var n=1+Math.floor(Math.random()*3);
-    for(var i=0;i<n&&pool.length;i++){var c=pool[Math.floor(Math.random()*pool.length)];if(c&&c.text)picks.push(c.text);}
+    /* 先把禁言期间攒下的话全补上来 */
+    var bkp=(state.muteBacklogPartner||[]).slice();
+    state.muteBacklogPartner=[];__mutePersist();
+    bkp.forEach(function(t){if(t)picks.push(t);});
+    /* 攒下的为空（旧档/没攒到）再从字卡池随机兜底 1~3 条 */
+    if(!picks.length){
+      var pool=(typeof cardPool==="function")?cardPool():[];
+      var n=1+Math.floor(Math.random()*3);
+      for(var i=0;i<n&&pool.length;i++){var c=pool[Math.floor(Math.random()*pool.length)];if(c&&c.text)picks.push(c.text);}
+    }
     picks.forEach(function(text,k){
       setTimeout(function(){var id=pushMsg("partner","text",text);try{__appendChatMsg(id);}catch(e){renderChat();}save();},320*(k+1));
     });
@@ -19261,7 +19322,11 @@ function __muteReleaseBacklog(dir){
     var bk=(state.muteBacklogMe||[]).slice();
     state.muteBacklogMe=[];__mutePersist();
     bk.forEach(function(text,k){
-      setTimeout(function(){var id=pushMsg("me","text",text,{catchup:true});try{__appendChatMsg(id);}catch(e){renderChat();}save();},320*(k+1));
+      setTimeout(function(){
+        var id=pushMsg("me","text",text,{catchup:true});
+        try{__appendChatMsg(id);}catch(e){renderChat();}
+        save();__mutePersist();
+      },320*(k+1));
     });
   }
 }
@@ -19707,6 +19772,7 @@ if(!window.__stickerTapBound){window.__stickerTapBound=true;document.addEventLis
   openStickerView(im.src);
 },true);}
 function sendMyEmoji(src,w,h,emojiId){
+  if(__muteOnMeBlocked())return;
   if(!src||src.slice(0,8)===__BIG_REF){try{toast("这张表情图已失效，删除后重新导入一次就好");}catch(e){}return;}
   const id=pushMsg("me","image","",{src:src,quoteId:quoteTarget,kind:"emoji",w:Number(w)||0,h:Number(h)||0,emojiId:String(emojiId||"")});
   clearQuote();
@@ -19820,6 +19886,7 @@ function renderPokeLib(){
     const txt=list[Number(el.getAttribute("data-poke-use"))];
     $("poke-overlay").classList.remove("show");
     if(pokeSide==="mine"){
+      if(__muteOnMeBlocked())return;
       var _pk=pushMsg("me","poke",txt);try{__appendChatMsg(_pk);}catch(e){renderChat();}save();
       if(probPct("socialProbPat")){clearTimeout(pokeTimer);pokeTimer=setTimeout(()=>{const t=(pokeLib().partner||[])[Math.floor(Math.random()*(pokeLib().partner.length||1))]||"";var _pk2=pushMsg("partner","poke",t);try{__appendChatMsg(_pk2);}catch(e){renderChat();}save();},800+Math.random()*1500);}
       toast("拍了拍对方");
@@ -19832,6 +19899,7 @@ function renderPokeLib(){
   }));
 }
 function pokeMyPartner(){
+  if(__muteOnMeBlocked())return;
   const _ml=(pokeLib().mine||[]);const _mt=_ml.length?_ml[Math.floor(Math.random()*_ml.length)]:"";
   var _pkm=pushMsg("me","poke",_mt);
   try{__appendChatMsg(_pkm);}catch(e){renderChat();}save();
@@ -19939,6 +20007,15 @@ function scheduleActiveMsg(){
       /* 我禁着 TA：TA 按设定概率来请求解除，弹确认窗（同意/拒绝） */
       var _ask=Math.min(100,Math.max(0,Number(state.settings.muteAskProb)||0));
       if(!state.muteAskPending && Math.random()*100<_ask){try{__partnerAskRelease();}catch(_){}}
+      /* 禁言期间本该主动发来的话攒进 backlog，解禁后按攒下的条数补；封顶 20 条防队列膨胀 */
+      try{
+        var _bt=partnerActiveMsgText();
+        if(_bt){
+          if(!Array.isArray(state.muteBacklogPartner))state.muteBacklogPartner=[];
+          if(state.muteBacklogPartner.length<20)state.muteBacklogPartner.push(_bt);
+          __mutePersist();
+        }
+      }catch(_){}
       activeMsgTimer=setTimeout(tick,Math.max(30000,Math.round(rand(mn*60000,mx*60000))));return;
     }
     if(__muteOnMeLocked()){
@@ -27161,7 +27238,7 @@ function updateNewBadge(){
     if(_vcR&&_vcR.classList.contains("open")){newR=0;newRext=0;}
     else{
       var _rpUnread=(state.redpackets||[]).filter(function(r){return r&&r.dir==="in"&&r.status!=="claimed"&&r.status!=="declined";}).length;
-      var _msgUnread=(state.messages||[]).filter(function(m){return m&&m.from==="partner"&&m.unread===true&&(m.type==="text"||m.type==="image"||m.type==="voice"||m.type==="rp"||m.type==="survey"||m.type==="song");}).length;
+      var _msgUnread=(state.messages||[]).filter(function(m){return m&&m.from==="partner"&&m.seen!==true&&m.unread===true&&(m.type==="text"||m.type==="image"||m.type==="voice"||m.type==="rp"||m.type==="survey"||m.type==="song");}).length;
       newR=_msgUnread+_rpUnread+newRext;
     }
   }catch(e){}
@@ -28336,6 +28413,7 @@ $("plus-mute").addEventListener("click",()=>{
 /* 发图片：一次一张，保持原来的大图消息 */
 $("file-chat-img").addEventListener("change",e=>{
   const f=e.target.files[0];if(!f)return;
+  if(__muteOnMeBlocked()){e.target.value="";return;}
   const r=new FileReader();
   r.onload=()=>{gCompress(r.result,640,0.66).then(d=>{
     /* 先量出真实宽高再入库：聊天行先按比例占好位置，解码完不会把整列顶一下。 */
@@ -30019,6 +30097,7 @@ var _163Warmed=false;
     __pushSongToPartner(song);
   }
   function __pushSongToPartner(song,note){
+    if(__muteOnMeBlocked())return;
     song=__spNormSong(song);
     if(!__songName(song))return;
     var _note=String(note==null?((document.getElementById("sp-note")||{}).value||""):note).trim().slice(0,60);
@@ -32104,6 +32183,7 @@ try{
 function sendDrawingToChat(){
   /* 防重复：连点两次"发送到聊天"或事件被触发两次时，只发一条 */
   if(sendDrawingToChat._lock)return;
+  if(__muteOnMeBlocked())return;
   if(!game.strokes.length){toast("先画一点再发送吧");return;}
   /* 发送前按当前真实尺寸重排一次画布：避免键盘/旋转后 CSS 已变大，
      backing store 还是上一次的小尺寸，截出来就是缩小版或裁切版 */
@@ -32165,6 +32245,7 @@ function sendDrawingToChat(){
   toast("画已发送到聊天");
 }
 function sendDrawInvite(){
+  if(__muteOnMeBlocked())return;
   const id=pushMsg("me","invite","",{inv:"draw"});
   const m=msgById(id);if(m){m.inv="draw";m.status="pending";}
   save();try{__appendChatMsg(id);}catch(e){renderChat();}
@@ -35328,7 +35409,7 @@ function __momentRepostHTML(m){
   if(!m||!m.repostOf)return "";
   var o=(state.moments||[]).filter(function(x){return x.id===m.repostOf;})[0];
   if(!o)return '<div class="moment-repost missing">原动态已删除</div>';
-  var oav=o.from==="me"?(state.me.avatar||""):(state.partner.avatar||"");
+  var oav=__avatarPick(o.from==="me"?"me":"partner");
   var onm=authorName(o.from);
   var oimg=o.img?'<div class="mr-img"><img src="'+esc(__blobUrl(o.img))+'" alt="" loading="lazy" decoding="async"></div>':'';
   var otxt=o.text?'<div class="mr-text">'+esc(o.text)+'</div>':'';
@@ -35336,7 +35417,8 @@ function __momentRepostHTML(m){
 }
 /* 单条动态卡片的 HTML（整页渲染和“只刷新一张卡”共用同一份模板） */
 function __momentCardHTML(m){
-  const av=m.from==="me"?state.me.avatar:state.partner.avatar;
+  /* 头像跟聊天气泡走同一套（__avatarPick）：跟随聊天头像设置与本机备份兜底，不另取 raw 字段 */
+  const av=__avatarPick(m.from==="me"?"me":"partner");
   const nm=authorName(m.from);
   const op=m.from==="partner"?" data-openp='1'":"";
   /* 图片如果是 data:base64，直接塞进 HTML 会让每张卡的内联字符串涨到 1~2MB，
@@ -38050,6 +38132,8 @@ function __cpPhotoBakSync(){
     if(!o.cpPhotoCard&&!o.cpPhotoSub&&!o.cpRecord)return false;
     var str=JSON.stringify(o);
     if(window.__cpPhotoBakLast===str)return false;
+    /* 三张照片偏大时不再往本机备份塞：本体在主库(IndexedDB)，避免这份冗余备份撑爆 localStorage 配额。 */
+    if(str.length>700000)return false;
     window.__cpPhotoBakLast=str;
     try{localStorage.setItem("cpPhotoBak",str);}catch(_){}
     return true;
@@ -41132,6 +41216,7 @@ try{sessionStorage.setItem("elevenSiteOpen","1");}catch(e){}
     return "";
   }
   function sendVoiceBlob(blob,ms,stt){
+    if(__muteOnMeBlocked())return;
     if(!blob||blob.size<900){toast("太短了，按住多说一会儿");return;}
     var fr=new FileReader();
     fr.onerror=function(){toast("语音保存失败，再试一次");};
@@ -42287,6 +42372,7 @@ try{sessionStorage.setItem("elevenSiteOpen","1");}catch(e){}
       go.style.cssText="flex:none;border:0;border-radius:11px;padding:8px 12px;background:#fff;color:#111;font:700 12px -apple-system,sans-serif";
       go.onclick=function(){
         try{
+          if(!/^https?:\/\//i.test(apkUrl||"")){try{toast("暂无更新安装包");}catch(_){}return;}
           window.__e11PendingApk=null;
           /* v43-209：下载覆盖安装前先强制落盘离站快照，最后几条聊天/字卡不会被新进程吞掉 */
           try{window.__e11ExitSave&&window.__e11ExitSave(state,true);}catch(_upSave){}
@@ -42294,7 +42380,7 @@ try{sessionStorage.setItem("elevenSiteOpen","1");}catch(e){}
           if(window.AndroidUI&&typeof AndroidUI.downloadApk==="function")AndroidUI.downloadApk(apkUrl);
           else if(window.AndroidUI&&typeof AndroidUI.openUrl==="function")AndroidUI.openUrl(apkUrl);
           else location.href=apkUrl;
-        }catch(e){try{location.href=apkUrl;}catch(_){}}
+        }catch(e){try{if(/^https?:\/\//i.test(apkUrl||""))location.href=apkUrl;}catch(_){}}
       };
       var x=document.createElement("button");x.textContent="×";
       x.style.cssText="flex:none;border:0;background:transparent;color:#fff;font:400 18px -apple-system,sans-serif;padding:2px 4px";
@@ -42437,10 +42523,13 @@ try{sessionStorage.setItem("elevenSiteOpen","1");}catch(e){}
       if(cmp>0){
         if(apkMode()){
           var apkUrl=info.apk||"";
-          if(!apkUrl){var vm=/v(\d+)-(\d+)/.exec(info.build||"");if(vm)apkUrl="https://github.com/222H99/Elevenx11/releases/tag/v"+vm[1]+"-"+vm[2];}
+          /* v44-236b253：只认 version.json 里回填的合法 http(s) 安装包地址；
+             不再兜底拼 GitHub releases 页——该地址会被网关拦成 403 整页，
+             本地/离线环境也没有可下载的线上包，直接停在当前页提示即可。 */
+          var _safeUrl=/^https?:\/\//i.test(apkUrl);
           /* v43-236b36：按用户要求取消自动弹出的更新条；只保留设置里手动「检查更新」 */
           if(manual){
-            if(apkUrl){
+            if(apkUrl&&_safeUrl){
               window.__e11PendingApk=null;
               try{toast("发现新版本 "+info.build+"，正在下载更新…");}catch(_){}
               try{var _apkBar=document.getElementById("apk-update-bar");if(_apkBar)_apkBar.style.display="none";}catch(_){}
@@ -42451,9 +42540,9 @@ try{sessionStorage.setItem("elevenSiteOpen","1");}catch(e){}
                 if(window.AndroidUI&&typeof AndroidUI.downloadApk==="function")AndroidUI.downloadApk(apkUrl);
                 else if(window.AndroidUI&&typeof AndroidUI.openUrl==="function")AndroidUI.openUrl(apkUrl);
                 else location.href=apkUrl;
-              }catch(_){try{location.href=apkUrl;}catch(__){}}
+              }catch(_){try{if(/^https?:\/\//i.test(apkUrl||""))location.href=apkUrl;}catch(__){}}
             }else{
-              try{toast("发现新版本 "+info.build+"，请到发布页下载安装包");}catch(_){}
+              try{toast("已是最新版本（"+local+"）");}catch(_){}
             }
           }
         }else if(manual){
@@ -42810,6 +42899,10 @@ body.ui-dark #view-music-home.myh-bg-light{--myh-ink:#f2f2f7;--myh-sub:rgba(235,
         var _desk=w>=700&&window.matchMedia&&window.matchMedia("(hover:hover) and (pointer:fine)").matches;
         window.__deskFixed=!!_desk;
         if(_desk){
+          /* v44-236b253：桌面窗口尺寸没变就不再重写舞台位置/缩放，
+             避免 visualViewport 残值或重复 resize 触发整站二次缩放、画面来回跳动。 */
+          var _deskSig="desk|"+w+"x"+h;
+          if(window.__uiSig===_deskSig)return;
           /* v43-29：桌面永远按 430×860 的竖屏设计稿排布，窗口变矮时只做整体等比缩放，
              不再改 root 的宽高，所以图标、照片框、聊天行不会跟着窗口高度重新排版。
              窗口足够高时 scale=1，仍是 430×860 的手机窗口。 */
@@ -42827,7 +42920,7 @@ body.ui-dark #view-music-home.myh-bg-light{--myh-ink:#f2f2f7;--myh-sub:rgba(235,
           if(_app){_app.style.position="absolute";_app.style.top="0";_app.style.width=dw+"px";_app.style.height=dh+"px";_app.style.maxWidth="none";_app.style.minHeight="0";_app.style.left="0";_app.style.transform="none";_app.style.boxShadow="none";}
           document.documentElement.style.setProperty("--ui-k","1");
           document.documentElement.style.setProperty("--ui-inv-k","1");
-          window.__uiScale=1;window.__uiSig="desk|"+w+"x"+h;
+          window.__uiScale=1;window.__uiSig=_deskSig;
           return;
         }
       }catch(_eDesk){}
@@ -45315,7 +45408,7 @@ body.ui-dark #view-music-home.myh-bg-light{--myh-ink:#f2f2f7;--myh-sub:rgba(235,
     "通知与后台":"notify","免打扰":"notify",
     "聊天回复":"chat","撤回与已读不回":"chat","贴表情（Tapback）":"chat","主动发消息":"chat",
     "主页回复":"social","主动发动态":"social","主动评论":"social","留言回复":"social","主动发留言":"social",
-    "信件回复":"letters","主动回信件":"letters","问卷":"letters","红包":"letters",
+    "信件回复":"letters","主动回信件":"letters","问卷":"letters","红包":"letters","禁言":"letters",
     "听歌":"fun","画画":"fun","电话":"fun","拍一拍":"fun","音乐账号":"fun","同频":"fun","日记":"fun",
     "外观":"appearance","美化":"beautify",
     "自己的 AI 接口":"ai","世界书":"ai","自己的云端接口（存档）":"data","语音配置（云端 TTS）":"ai","语音转文字（听写）":"ai",
@@ -45404,7 +45497,7 @@ body.ui-dark #view-music-home.myh-bg-light{--myh-ink:#f2f2f7;--myh-sub:rgba(235,
     ]);
     /* 聊天 */
     splitGroup(panes.chat,"sw-auto",[
-      {t:"聊天回复",ids:["#sw-auto","#sw-read","#sw-partner-quote","#sw-active-tag"]},
+      {t:"聊天回复",ids:["#sw-auto","#sw-read","#sw-partner-quote","#sw-active-tag","#sw-chat-time","#sw-typewriter"]},
       {t:"回复节奏",ids:["#set-min-sec","#set-max-sec"]},
       {t:"回复内容",ids:["#set-reply-times","#sw-card-concat","#set-card-concat-prob","#set-card-concat-n"]},
       {t:"提示音",ids:["#sw-recv-snd","#set-recv-snd-vol","#sw-send-snd","#set-send-snd-vol"]},
@@ -45414,7 +45507,7 @@ body.ui-dark #view-music-home.myh-bg-light{--myh-ink:#f2f2f7;--myh-sub:rgba(235,
       {t:"撤回",ids:["#sw-recall","#set-prob-recall"]},
       {t:"已读不回",ids:["#set-prob-read-noreply","#sw-read-noreply-tag"]}
     ]);
-    splitGroup(panes.fun,"set-mute-me-prob",[
+    splitGroup(panes.letters,"set-mute-me-prob",[
       {t:"禁言",ids:["#set-mute-me-prob","#set-mute-reject-prob","#set-mute-ask-prob"]}
     ]);
     /* 社交与动态 */
@@ -45521,10 +45614,6 @@ body.ui-dark #view-music-home.myh-bg-light{--myh-ink:#f2f2f7;--myh-sub:rgba(235,
       {t:"说明与恢复",ids:["#btn-about","#btn-announce","#btn-autobk"]}
     ]);
     titleGroup(panes.general,"build-txt","版本");
-    /* 聊天时间开关归到聊天面板，方便在聊天相关设置里找到 */
-    try{var _tm=document.getElementById("sw-chat-time");if(_tm){var _tr=_tm.closest(".set-row");if(_tr&&panes.chat)panes.chat.appendChild(_tr);}}catch(_){}
-    /* 聊天打字机开关同样归到聊天面板 */
-    try{var _tw=document.getElementById("sw-typewriter");if(_tw){var _twr=_tw.closest(".set-row");if(_twr&&panes.chat)panes.chat.appendChild(_twr);}}catch(_){}
     /* 清掉没有行的空卡片 */
     Object.keys(panes).forEach(function(k){
       Array.prototype.slice.call(panes[k].querySelectorAll(".set-group")).forEach(function(g){
