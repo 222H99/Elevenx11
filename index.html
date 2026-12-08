@@ -358,7 +358,7 @@ try{window.__iosConfirm=__iosConfirm;}catch(e){}
 })();
 </script>
 <script>
-window.__E11_BUILD="2026-12-07v235-195743";
+window.__E11_BUILD="2026-12-08v251-200135";
 /* b146：在任何 showView 覆盖之前，先把“上次退出时停留的页面”记下来。
    否则启动流程会先写一次 view-me，等 __bootView 再读时已经变成主页了。 */
 try{
@@ -836,7 +836,19 @@ body.e11-kb-on #view-chat .bottombar{padding-bottom:8px !important;}.bottombar{
   background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
   border-radius:22px;min-height:40px;padding:0 4px;margin:0 2px;
   border:1px solid rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
-}.dnd-col{max-height:190px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:4px;}.dnd-col .dnd-item{display:block;width:100%;border:none;background:transparent;padding:9px 0;font-size:15px;color:var(--ttext);text-align:center;border-radius:8px;}.dnd-col .dnd-item.on{background:var(--accent);color:#fff;font-weight:700;}.quote-input{
+}/* ===== 双向禁言：备注标签 / 输入锁定 ===== */
+.mute-tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:2px 9px;border-radius:999px;line-height:1.3;}
+.mute-tag.byMe{background:rgba(255,149,0,.14)!important;color:#FF9500!important;}
+.mute-tag.onMe{background:rgba(255,59,48,.12)!important;color:#FF3B30!important;}
+/* 状态行被主题隐藏或压色时，禁言标签仍独立可见 */
+.top-status.has-mute{display:inline-flex!important;align-items:center;visibility:visible;}
+body.chat-theme-ios6c #view-chat .top-status.has-mute{display:inline-flex!important;}
+body.chat-theme-wechat #view-chat .top-status.has-mute{display:inline-flex!important;}
+.input-wrap.locked{background:#F2F2F4;border-color:#E5E5EA;}
+.input-wrap.locked .msg-input{color:#8E8E93;}
+.send-btn.disabled{opacity:.45;}
+.plus-item.mute-off .pi-ic{background:rgba(255,59,48,.10);color:#FF3B30;}
+.dnd-col{max-height:190px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:4px;}.dnd-col .dnd-item{display:block;width:100%;border:none;background:transparent;padding:9px 0;font-size:15px;color:var(--ttext);text-align:center;border-radius:8px;}.dnd-col .dnd-item.on{background:var(--accent);color:#fff;font-weight:700;}.quote-input{
   display:none;align-items:center;gap:6px;background:#DEDEE3;border-radius:14px 14px 2px 2px;
   padding:6px 10px;margin:6px 4px 0;font-size:13px;color:var(--ttext);
 }.quote-input.show{display:flex;}.quote-input .qi-label{font-size:11px;color:#8E8E93;flex:0 0 auto;}.quote-input .qi-text{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.quote-input .qi-close{width:20px;height:20px;border:none;background:transparent;color:#8E8E93;cursor:pointer;flex:0 0 auto;display:flex;align-items:center;justify-content:center;}.msg-input{border:none;outline:none;background:transparent;flex:1;min-width:0;font-size:16px;padding:8px 10px;color:var(--ttext);resize:none;max-height:96px;-webkit-touch-callout:none;-webkit-user-select:text;user-select:text;min-height:22px;line-height:1.35;}.msg-input::placeholder{color:#C7C7CC;}.mini-player{position:fixed;left:50%;top:64%;transform:translate(-50%,-50%);width:min(252px,84vw);z-index:10050;display:none;border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(255,255,255,.28));backdrop-filter:blur(30px) saturate(170%);-webkit-backdrop-filter:blur(30px) saturate(170%);border:1px solid rgba(255,255,255,.65);box-shadow:0 10px 34px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.45);padding:13px 15px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;}.mini-player.show{display:block;}.mini-player.dragging{cursor:grabbing;box-shadow:0 14px 40px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.9);}.mini-player .mp-head{display:flex;align-items:center;justify-content:space-between;gap:9px;}.mini-player .mp-disc{width:36px;height:36px;border-radius:50%;background:#111;flex:0 0 auto;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.15);}.mini-player .mp-disc img{width:100%;height:100%;object-fit:cover;}.mini-player .mp-disc{position:relative;}.mini-player .mp-pause-ic{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;background:rgba(0,0,0,.38);border-radius:50%;}.mini-player .mp-disc.spin{animation:discSpin 6s linear infinite;will-change:transform;-webkit-animation:discSpin 6s linear infinite;}.mini-player .mp-disc .mp-dic{font-size:16px;color:#fff;display:flex;align-items:center;justify-content:center;width:100%;height:100%;}.mini-player .mp-name{font-size:14px;font-weight:600;color:#2c2c2e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;margin-right:6px;}.mini-player .mp-artist{font-size:11px;color:#8e8e93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;}.mini-player .mp-close{border:none;background:none;color:rgba(60,60,66,.75);font-size:18px;line-height:1;padding:0 2px;cursor:pointer;}.mini-player .mp-collapse{border:none;background:none;color:rgba(60,60,66,.7);font-size:13px;line-height:1;padding:0 2px;cursor:pointer;flex:0 0 auto;}.mini-player.collapsed{width:auto;padding:0;border-radius:50%;}.mini-player.collapsed .mp-name,.mini-player.collapsed .mp-artist,.mini-player.collapsed .mp-collapse,.mini-player.collapsed .mp-close,.mini-player.collapsed .mp-prog,.mini-player.collapsed .mp-ctl{display:none;}.mini-player.collapsed .mp-head{gap:0;margin:0;padding:0;}.mini-player.collapsed .mp-disc{width:46px;height:46px;margin:0;box-shadow:none;border:none;}.mini-player .mp-prog{display:flex;align-items:center;gap:6px;font-size:10px;color:#6c6c70;margin-top:9px;}.mini-player .mp-bar{flex:1;height:4px;border-radius:2px;background:rgba(0,0,0,.12);overflow:hidden;}.mini-player .mp-fill{height:100%;width:0;background:linear-gradient(90deg,#6BA8FF,#3478F6);border-radius:2px;}.mini-player .mp-ctl{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:10px;}.mini-player .mp-c{border:none;background:transparent;color:#3a3a3c;font-size:18px;cursor:pointer;letter-spacing:-1px;padding:2px;line-height:1;}.mini-player .mp-c:active{opacity:.5;}.mini-player .mp-play{border:none;background:transparent;color:#2c2c2e;font-size:20px;cursor:pointer;line-height:1;padding:2px 6px;}.send-btn{
@@ -1099,7 +1111,37 @@ input[type=file][hidden]{display:block !important;position:fixed !important;left
   max-width:520px;width:100%;background:var(--field);border-radius:16px 16px 0 0;padding:8px 0 calc(8px + env(safe-area-inset-bottom));
 }.sheet-grip{width:40px;height:4px;border-radius:2px;background:#D1D1D6;margin:6px auto 10px;}/* 红包金额输入会弹数字键盘：弹层自身限高并允许滚动，键盘收起/弹起时不会把确认按钮挤出屏幕 */
 #redpacket-sheet{max-height:calc(100% - 8px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}/* ➕ 菜单仿微信：图标网格 */
-#plus-sheet{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--field);max-height:calc(100% - env(safe-area-inset-top) - 8px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}.plus-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px;padding:6px 14px 12px;}.plus-item{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:none;padding:0;cursor:pointer;}.pi-ic{position:relative;width:52px;height:52px;border-radius:50%;background:var(--card,#fff);display:flex;align-items:center;justify-content:center;color:var(--ttext);box-shadow:0 1px 3px rgba(0,0,0,.07);}.pi-ic .icon{width:25px;height:25px;}.pi-ic .ndot{position:absolute;top:2px;right:2px;}.pi-lab{font-size:11px;color:#8E8E93;white-space:nowrap;}.sheet-item{padding:14px 18px;font-size:16px;text-align:center;cursor:pointer;color:var(--accent);}.sheet-item.danger{color:var(--danger);}.sheet-item+ .sheet-item{border-top:1px solid var(--line);}.sheet-item:active{background:var(--panel);}/* 消息操作仿 iMessage：贴着被长按的那条，小圆角浮层，不再整块底部菜单 */
+#plus-sheet{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--field);max-height:calc(100% - env(safe-area-inset-top) - 8px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}.plus-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px;padding:6px 14px 12px;}.plus-item{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:none;padding:0;cursor:pointer;}.pi-ic{position:relative;width:52px;height:52px;border-radius:50%;background:var(--card,#fff);display:flex;align-items:center;justify-content:center;color:var(--ttext);box-shadow:0 1px 3px rgba(0,0,0,.07);}.pi-ic .icon{width:25px;height:25px;}.pi-ic .ndot{position:absolute;top:2px;right:2px;}.pi-lab{font-size:11px;color:#8E8E93;white-space:nowrap;}
+/* 感知弹窗：ins 简约细描边宽短版 */
+.sense-mask{position:absolute;inset:0;z-index:60;background:rgba(24,24,30,.22);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:22px;}
+.sense-mask.show{display:flex;}
+.sense-modal{width:100%;max-width:304px;background:var(--card,#fff);border:1px solid var(--line);border-radius:20px;padding:15px;box-shadow:0 10px 30px rgba(120,130,145,.10);max-height:100%;overflow:hidden;}
+.sense-head{display:flex;align-items:center;gap:10px;margin-bottom:11px;}
+.sense-av{width:32px;height:32px;border-radius:50%;flex:0 0 auto;background:var(--panel);border:1px solid var(--line);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#8E8E93;}
+.sense-av-img{width:100%;height:100%;object-fit:cover;display:none;}
+.sense-av svg{width:19px;height:19px;}
+.sense-dot{position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;border:2px solid var(--card,#fff);background:#5BBE78;}
+.sense-dot.away{background:#E8B25C;}
+.sense-dot.busy{background:#E8829A;}
+.sense-meta{min-width:0;flex:1;}
+.sense-name{font-size:13.5px;font-weight:600;color:var(--ttext);letter-spacing:.1px;}
+.sense-handle{font-size:11px;color:var(--tmute,#8E8E93);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sense-close{width:27px;height:27px;border:1px solid var(--line);background:var(--card,#fff);border-radius:50%;flex:0 0 auto;color:#9A9AA0;font-size:12px;cursor:pointer;}
+.sense-mood{margin-bottom:11px;}
+.sense-mood-line{font-size:14.5px;font-weight:600;line-height:1.5;color:var(--ttext);}
+.sense-mood-sub{font-size:11px;color:var(--tmute,#8E8E93);margin-top:3px;line-height:1.5;}
+.sense-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.sense-cell{background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;padding:10px;}
+.sense-cell.wide{grid-column:1 / -1;}
+.sense-ct{font-size:10px;color:var(--tmute,#8E8E93);margin-bottom:5px;display:flex;align-items:center;gap:5px;font-weight:500;}
+.sense-ct svg{width:13px;height:13px;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;stroke:#A6A6AD;}
+.sense-line{font-size:13px;font-weight:500;line-height:1.5;color:var(--ttext);}
+.sense-line.big{font-size:17px;font-weight:600;}
+.sense-meta{font-size:10.5px;color:var(--tmute,#8E8E93);margin-top:4px;line-height:1.5;}
+.sense-meta b{font-weight:600;color:var(--ttext);opacity:.7;}
+.sense-dir{margin-left:auto;font-size:10px;font-weight:500;color:var(--tmute,#8E8E93);border:1px solid var(--line);padding:3px 10px;border-radius:999px;}
+.sense-btn{margin-top:11px;width:100%;border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--card,#fff);color:var(--ttext);font-size:12px;font-weight:500;letter-spacing:.5px;cursor:pointer;}
+.sense-btn:active{opacity:.65;}.sheet-item{padding:14px 18px;font-size:16px;text-align:center;cursor:pointer;color:var(--accent);}.sheet-item.danger{color:var(--danger);}.sheet-item+ .sheet-item{border-top:1px solid var(--line);}.sheet-item:active{background:var(--panel);}/* 消息操作仿 iMessage：贴着被长按的那条，小圆角浮层，不再整块底部菜单 */
 #overlay{background:rgba(0,0,0,.12);align-items:flex-start;justify-content:flex-start;}/* v43-183g：仿 IG 长按菜单，一行图标胶囊；文字只留给读屏，不再堆两列大块 */
 #overlay #sheet{position:absolute;width:auto;max-width:calc(100% - 20px);padding:5px 6px;display:flex;flex-wrap:nowrap;align-items:stretch;gap:2px;border-radius:18px;background:rgba(250,250,252,.94);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:0 12px 34px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.9);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;}#overlay #sheet::-webkit-scrollbar{display:none;}body.ui-dark #overlay #sheet{background:rgba(38,38,42,.95);box-shadow:0 12px 34px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12);}#overlay #sheet .sheet-grip{display:none;}#overlay #sheet .sheet-item{padding:4px 1px 3px;min-height:0;width:48px;height:52px;flex:0 0 48px;font-size:10px;line-height:1;border:0;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--ttext);}#overlay #sheet .sheet-item .icon{width:19px!important;height:19px!important;margin:0!important;vertical-align:0!important;flex:0 0 19px;}#overlay #sheet .sheet-item .si-txt{display:block;font-size:10px;line-height:1;font-weight:500;letter-spacing:0;white-space:nowrap;max-width:46px;overflow:hidden;}#overlay #sheet .sheet-item.danger{color:#ff3b30;}#overlay #sheet .sheet-item.danger:active{background:rgba(255,59,48,.16);}#overlay #sheet #act-cancel{display:none!important;}#overlay #sheet .sheet-item:active{background:rgba(120,120,128,.16);}.edit-sheet-title{font-size:15px;font-weight:600;color:var(--ttext);margin:2px 2px 10px;}.edit-actions{display:flex;gap:10px;margin-top:12px;}.edit-actions .small-btn{flex:1;}.toast{
   position:absolute;left:50%;bottom:24%;transform:translateX(-50%) translateY(20px);z-index:80;
@@ -1333,7 +1375,7 @@ o{opacity:1;transform:translateY(0);}}
   border:1px solid var(--glassborder,rgba(255,255,255,.22));box-shadow:0 10px 28px rgba(0,0,0,.06);}.qa-head{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ttext);opacity:.6;margin-bottom:8px;}.qa-lock{font-size:12px;}.qa-q{font-size:15px;color:var(--ttext);line-height:1.5;word-break:break-word;white-space:pre-wrap;background:var(--glassinner,rgba(255,255,255,.14));border-radius:14px;padding:10px 12px;}.qa-a{margin-top:10px;border-top:1px dashed rgba(255,255,255,.3);padding-top:10px;}.qa-a-label{font-size:11px;color:var(--ttext);opacity:.5;margin-bottom:5px;}.qa-a-text{font-size:15px;color:var(--ttext);line-height:1.5;word-break:break-word;}.qa-a-meta{font-size:11px;color:var(--sub,#8E8E93);margin-top:7px;}.qa-card[data-gbreply]{cursor:pointer;}.qa-reply-hint{color:var(--accent);opacity:.9;}.qa-reply-form{margin-top:10px;display:flex;gap:8px;align-items:center;}.qa-reply-form .text-input{flex:1;width:100%;min-width:0;box-sizing:border-box;border:none;background:var(--field,#fff);border-radius:14px;padding:8px 12px;font-size:13px;color:var(--ttext);}.qa-reply-form .qa-reply-send{border:none;background:linear-gradient(135deg,#3478F6,#5AC8FA);color:#fff;border-radius:14px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;flex:0 0 auto;}.qa-del{position:absolute;z-index:3;top:8px;right:10px;border:none;background:rgba(0,0,0,.20);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:50%;width:24px;height:24px;color:#fff;font-size:13px;cursor:pointer;line-height:1;display:flex;align-items:center;justify-content:center;}.gb-answered{position:relative;z-index:1;font-size:13px;font-weight:600;color:var(--ttext);opacity:.8;margin:12px 14px 8px;}.gb-input-field{flex:1;position:relative;display:flex;align-items:center;min-width:0;}.gb-input #btn-note-send{flex:0 0 auto;white-space:nowrap;}.gb-counter{position:absolute;right:10px;bottom:5px;font-size:10px;color:var(--ttext);opacity:.5;pointer-events:none;}#view-guestbook .note-list{display:flex;flex-direction:column;}#view-guestbook .qa-list{flex:none;}#view-guestbook .empty-hint{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:180px;}.gb-newbar{position:sticky;top:0;z-index:3;flex:none;margin:2px 0 10px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:600;color:var(--accent);background:var(--glass,rgba(255,255,255,.85));-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);border:1px solid var(--glassborder,rgba(255,255,255,.3));border-radius:20px;padding:8px 14px;box-shadow:0 4px 14px rgba(0,0,0,.12);cursor:pointer;text-align:center;}.qa-flash{animation:qaFlash 1.6s ease;}@keyframes qaFlash{0%{box-shadow:0 0 0 0 var(--accent);}40%{box-shadow:0 0 0 5px var(--accent);}100%{box-shadow:0 0 0 0 transparent;}}/* ===== 主页（仿INS）===== */
 .moment-feed{display:flex;flex-direction:column;gap:14px;padding-bottom:16px;}#view-game .v-head{position:relative;z-index:3;background:transparent;border-bottom:none;}#view-moments .v-head{position:relative;z-index:3;background:transparent;border-bottom:none;}#view-cards .v-head,#view-beautify .v-head,#view-world .v-head,#view-buji .v-head,#view-tongpin .v-head,#view-redpacket .v-head,#view-couple .v-head{position:relative;z-index:3;background:transparent;border-bottom:none;box-shadow:none;}#view-moments #btn-moments-back{background:rgba(255,255,255,.45);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border-radius:50%;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 2px 8px rgba(0,0,0,.05);}#view-moments #btn-moment-post{background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border-radius:16px;color:var(--accent);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 8px rgba(0,0,0,.05);}.mom-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--mom-bg,linear-gradient(180deg,var(--bg),var(--bg)));box-shadow:inset 0 1px 0 rgba(255,255,255,.35);}#view-moments .v-body{position:relative;z-index:1;overflow-anchor:none;}/* ===== 个人主页（锁屏后入口，iOS 桌面小组件风） ===== */
 .me-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--me-bg,#e8ecf2);}#view-me .v-head{position:relative;z-index:5;background:transparent;border-bottom:none;box-shadow:none;color:var(--ttext);}.me-topbar{position:relative;z-index:5;display:flex;align-items:center;justify-content:center;padding:calc(16px + var(--safe-top,0px)) 18px 8px;}.me-title{font-size:clamp(15px,4.2vw,17px);font-weight:500;color:var(--ttext);letter-spacing:.5px;}.me-bgdot{position:fixed;right:18px;top:calc(16px + var(--safe-top,0px));width:36px;height:36px;border-radius:50%;border:none;background:none;color:var(--ttext);font-size:clamp(11px,3.2vw,13px);letter-spacing:2px;line-height:1;cursor:pointer;z-index:999;touch-action:manipulation;}.me-scroll{position:relative;z-index:1;flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:4px 0 calc(132px + env(safe-area-inset-bottom));}/* v43-183g：主页内容超出时优先滚动，不再把整页缩成小号；给底部 Dock 留出滚动余量 */
-#view-me .me-scroll.fit-scroll{padding-bottom:calc(132px + env(safe-area-inset-bottom));}#view-me .me-scroll.fit-scroll .me-pager{flex:0 0 auto;}.me-bg-sec{font-size:clamp(11px,3.2vw,13px);font-weight:500;color:var(--sub,#7c7f95);margin-bottom:2px;}.me-widget{position:relative;width:100%;max-width:88vw;margin:clamp(14px,4vw,18px) auto clamp(8px,2.5vw,12px);border-radius:clamp(22px,6vw,28px);overflow:hidden;display:flex;flex-direction:column;align-items:center;border:1px solid var(--glassborder,rgba(255,255,255,.6));box-shadow:none;cursor:pointer;color:var(--ttext);}.me-w-top{position:relative;width:100%;height:clamp(130px,38vw,170px);background:var(--me-bg,#e8ecf2);background-size:cover;background-position:center;}.me-avwrap{position:relative;width:clamp(82px,24vw,96px);height:clamp(82px,24vw,96px);margin:calc(-1*clamp(46px,13vw,52px)) auto 0;z-index:2;}.me-av{width:clamp(82px,24vw,96px);height:clamp(82px,24vw,96px);border-radius:50%;object-fit:cover;border:3px solid var(--glassborder,rgba(255,255,255,.9));box-shadow:0 6px 18px rgba(0,0,0,.22);background:var(--panel);cursor:pointer;}.me-av-edit{position:absolute;right:-6px;bottom:0;width:26px;height:26px;border-radius:50%;background:var(--accent,#3478F6);color:#fff;font-size:clamp(10px,3vw,12px);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.2);}.me-w-bot{width:100%;padding:10px 18px 26px;text-align:center;background:transparent;}.me-handle{font-size:clamp(11px,3.2vw,13px);font-weight:400;color:var(--ttext);opacity:.8;margin-top:2px;}.me-name{font-size:clamp(18px,5.2vw,22px);font-weight:400;color:var(--ttext);letter-spacing:.3px;}.me-sign{font-size:clamp(12px,3.6vw,14px);color:var(--ttext);opacity:.72;margin-top:5px;line-height:1.5;word-break:break-word;}.me-region{font-size:clamp(12px,3.6vw,14px);color:var(--ttext);opacity:.58;margin-top:3px;}.me-edit{position:absolute;top:12px;right:12px;border:none;background:var(--glassinner,rgba(255,255,255,.55));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--accent,#3478F6);font-size:clamp(12px,3.4vw,13px);padding:6px 12px;border-radius:16px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.8);}.me-showcase{position:relative;z-index:2;width:100%;max-width:calc(100vw - 44px);margin:22px auto 0;display:flex;gap:10px;align-items:stretch;}.me-pager{display:flex;width:100%;margin:0 auto;overflow-x:scroll;overflow-y:hidden;z-index:2;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;flex:0 0 auto;}.me-pager::-webkit-scrollbar{display:none;width:0;height:0;}.me-page{flex:0 0 100%;min-width:100%;width:100%;scroll-snap-align:center;scroll-snap-stop:always;}.me-page-inner{max-width:calc(100vw - 24px);margin:0 auto;padding:0 12px;}#me-page-1 .me-page-inner{min-height:calc(100svh - 110px);display:flex;flex-direction:column;}.me-side{flex:1 1 auto;min-width:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,66px);gap:10px 8px;align-items:start;justify-items:center;align-content:start;}#me-page-1 .me-page-inner{overflow-x:clip;}.me-app{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:100%;background:none;border:none;padding:0;cursor:pointer;width:100%;position:relative;z-index:2;-webkit-appearance:none;appearance:none;touch-action:manipulation;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;}.me-app.lf-fired .me-app-ic{animation:h3Jiggle .16s ease-in-out infinite;}.me-app *{pointer-events:none;}.me-app-ic{position:relative;width:100%;aspect-ratio:1 / 1;height:auto;max-width:50px;max-height:50px;flex:0 0 auto;margin:0 auto;border-radius:15px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;background:rgba(255,255,255,.30);-webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);border:1px solid rgba(255,255,255,.85);box-shadow:0 6px 16px rgba(120,130,145,.14),inset 0 1px 0 rgba(255,255,255,.95);}.me-badge{position:absolute;top:-3px;right:-3px;min-width:15px;height:15px;border-radius:8px;background:#FF3B30;color:#fff;font-size:10px;line-height:15px;text-align:center;padding:0 4px;font-weight:600;pointer-events:none;box-shadow:0 0 0 2px rgba(255,255,255,.9);}.me-app-img{width:min(30px,72%);height:min(30px,72%);object-fit:contain;}.me-app-ic.no-frame{background:transparent;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;}.me-app-img.fill{position:absolute;inset:0;box-sizing:border-box;width:100%!important;height:100%!important;object-fit:cover;border-radius:inherit;}/* 换入图片后，卡片自身的半透明白底/描边/阴影去掉，图片即卡片，真正撑满无留白 */
+#view-me .me-scroll.fit-scroll{padding-bottom:calc(132px + env(safe-area-inset-bottom));}#view-me .me-scroll.fit-scroll .me-pager{flex:0 0 auto;}.me-bg-sec{font-size:clamp(11px,3.2vw,13px);font-weight:500;color:var(--sub,#7c7f95);margin-bottom:2px;}.me-widget{position:relative;width:100%;max-width:88vw;margin:clamp(14px,4vw,18px) auto clamp(8px,2.5vw,12px);border-radius:clamp(22px,6vw,28px);overflow:hidden;display:flex;flex-direction:column;align-items:center;border:1px solid var(--glassborder,rgba(255,255,255,.6));box-shadow:none;cursor:pointer;color:var(--ttext);}.me-w-top{position:relative;width:100%;height:clamp(130px,38vw,170px);background:var(--me-bg,#e8ecf2);background-size:cover;background-position:center;}.me-avwrap{position:relative;width:clamp(82px,24vw,96px);height:clamp(82px,24vw,96px);margin:calc(-1*clamp(46px,13vw,52px)) auto 0;z-index:2;}.me-av{width:clamp(82px,24vw,96px);height:clamp(82px,24vw,96px);border-radius:50%;object-fit:cover;border:3px solid var(--glassborder,rgba(255,255,255,.9));box-shadow:0 6px 18px rgba(0,0,0,.22);background:var(--panel);cursor:pointer;}.me-av-edit{position:absolute;right:-6px;bottom:0;width:26px;height:26px;border-radius:50%;background:var(--accent,#3478F6);color:#fff;font-size:clamp(10px,3vw,12px);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.2);}.me-w-bot{width:100%;padding:10px 18px 26px;text-align:center;background:transparent;}.me-handle{font-size:clamp(11px,3.2vw,13px);font-weight:400;color:var(--ttext);opacity:.8;margin-top:2px;}.me-name{font-size:clamp(18px,5.2vw,22px);font-weight:400;color:var(--ttext);letter-spacing:.3px;}.me-sign{font-size:clamp(12px,3.6vw,14px);color:var(--ttext);opacity:.72;margin-top:5px;line-height:1.5;word-break:break-word;}.me-region{font-size:clamp(12px,3.6vw,14px);color:var(--ttext);opacity:.58;margin-top:3px;}.me-edit{position:absolute;top:12px;right:12px;border:none;background:var(--glassinner,rgba(255,255,255,.55));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--accent,#3478F6);font-size:clamp(12px,3.4vw,13px);padding:6px 12px;border-radius:16px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.8);}.me-showcase{position:relative;z-index:2;width:100%;max-width:calc(100vw - 44px);margin:22px auto 0;display:flex;gap:10px;align-items:stretch;}.me-pager{display:flex;width:100%;margin:0 auto;overflow-x:scroll;overflow-y:hidden;z-index:2;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;flex:0 0 auto;}.me-pager::-webkit-scrollbar{display:none;width:0;height:0;}.me-page{flex:0 0 100%;min-width:100%;width:100%;scroll-snap-align:center;scroll-snap-stop:always;}.me-page-inner{max-width:calc(100vw - 24px);margin:0 auto;padding:0 12px;}#me-page-1 .me-page-inner{min-height:calc(100svh - 110px);display:flex;flex-direction:column;}#me-page-1 .me-showcase{margin-top:auto;}.me-side{flex:1 1 auto;min-width:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,66px);gap:10px 8px;align-items:start;justify-items:center;align-content:start;}#me-page-1 .me-page-inner{overflow-x:clip;}.me-app{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:100%;background:none;border:none;padding:0;cursor:pointer;width:100%;position:relative;z-index:2;-webkit-appearance:none;appearance:none;touch-action:manipulation;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;}.me-app.lf-fired .me-app-ic{animation:h3Jiggle .16s ease-in-out infinite;}.me-app *{pointer-events:none;}.me-app-ic{position:relative;width:100%;aspect-ratio:1 / 1;height:auto;max-width:50px;max-height:50px;flex:0 0 auto;margin:0 auto;border-radius:15px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;background:rgba(255,255,255,.30);-webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);border:1px solid rgba(255,255,255,.85);box-shadow:0 6px 16px rgba(120,130,145,.14),inset 0 1px 0 rgba(255,255,255,.95);}.me-badge{position:absolute;top:-3px;right:-3px;min-width:15px;height:15px;border-radius:8px;background:#FF3B30;color:#fff;font-size:10px;line-height:15px;text-align:center;padding:0 4px;font-weight:600;pointer-events:none;box-shadow:0 0 0 2px rgba(255,255,255,.9);}.me-app-img{width:min(30px,72%);height:min(30px,72%);object-fit:contain;}.me-app-ic.no-frame{background:transparent;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;}.me-app-img.fill{position:absolute;inset:0;box-sizing:border-box;width:100%!important;height:100%!important;object-fit:cover;border-radius:inherit;}/* 换入图片后，卡片自身的半透明白底/描边/阴影去掉，图片即卡片，真正撑满无留白 */
 .me-app-ic.has-img{background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;}#me-page-1,#me-page-2,#me-page-3{opacity:var(--page-op,1);}/* ===== v44-236b239：桌面三 · 真实时间/日历/照片框（倒数日+唱片迁入） ===== */
 .cal-inner{max-width:calc(100vw - 24px);margin:0 auto;padding:0 12px;min-height:calc(100svh - 110px);}.cal-card{position:relative;width:100%;max-width:100%;margin:8px auto 0;padding:12px 12px 8px;box-sizing:border-box;border-radius:24px;aspect-ratio:1000 / 430;background:rgba(255,255,255,.70);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.68);box-shadow:0 18px 42px rgba(20,30,50,.12),inset 0 1px 0 rgba(255,255,255,.92);color:var(--ttext,#111);}.cal-card.diary-card{display:flex!important;flex-direction:column;align-items:stretch!important;aspect-ratio:auto!important;padding:0!important;overflow:hidden!important;background:var(--card,linear-gradient(180deg,rgba(255,255,255,.96),rgba(249,249,251,.94)));border:1px solid var(--line,rgba(255,255,255,.9));border-radius:clamp(20px,5.4vw,24px);box-shadow:0 12px 30px rgba(120,130,145,.14),inset 0 1px 0 rgba(255,255,255,.98);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);}.cal-layout{display:flex;align-items:stretch;gap:12px;}.cal-left{flex:0 0 44%;min-width:0;display:flex;flex-direction:column;justify-content:flex-start;}.cal-dateblock{width:100%;min-width:0;padding:0;}.cal-date-row{display:flex;align-items:flex-start;gap:9px;min-width:0;}.cal-bigdate{font-size:58px;line-height:.86;font-weight:800;letter-spacing:-3px;font-variant-numeric:tabular-nums;}.cal-minicols{display:flex;align-items:stretch;gap:8px;padding:1px 0 0 8px;border-left:1px solid rgba(0,0,0,.12);}.cal-minicol{writing-mode:vertical-rl;text-orientation:upright;font-size:12px;font-weight:700;line-height:1.12;letter-spacing:1px;}.cal-subrow{display:none;}.cal-lunar{color:var(--ttext,#111);opacity:.52;}.cal-week{padding-left:8px;border-left:1px solid rgba(0,0,0,.12);}.cal-week{color:#E5484D;}.cal-monthblock{flex:1;min-width:0;padding-left:12px;border-left:1px solid rgba(0,0,0,.10);display:flex;flex-direction:column;justify-content:flex-start;}.cal-month{font-size:13px;font-weight:800;color:#E5484D;text-align:center;margin-bottom:3px;letter-spacing:.5px;}.cal-weekrow,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);}.cal-weekrow{margin-bottom:2px;}.cal-wday{text-align:center;font-size:9px;font-weight:700;color:var(--ttext,#111);opacity:.48;padding:1px 0 2px;}.cal-wday.sun{color:#E5484D;opacity:.9;}.cal-cell{height:19px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:500;color:var(--ttext,#111);border-radius:50%;font-variant-numeric:tabular-nums;}.cal-cell.other{opacity:.24;font-weight:400;}.cal-cell.sun{color:#E5484D;}.cal-cell.today{background:#E5484D;color:#fff;font-weight:800;box-shadow:0 2px 8px rgba(229,72,77,.32);}.cal-event{display:flex;align-items:center;gap:4px;margin-top:6px;font-size:9px;font-weight:600;color:var(--ttext,#111);opacity:.62;}.cal-event .dot{width:4px;height:4px;border-radius:50%;background:#E5484D;flex:0 0 auto;}.cal-caption{text-align:center;font-size:10px;font-weight:600;color:var(--ttext,#111);opacity:.55;margin:7px 0 0;letter-spacing:3px;}.cal-pair{display:flex;justify-content:center;align-items:flex-start;gap:12px;margin:10px auto 0;width:100%;max-width:323px;}#me-page-3 #cp2-record,#me-page-3 #cp2-count-card{position:relative!important;left:auto!important;top:auto!important;flex:1 1 0;width:auto!important;max-width:150px!important;height:auto!important;aspect-ratio:1/1;margin:0!important;}#me-page-3 #cp2-record{border-radius:50%;}#me-page-3 #cp2-count-card{border-radius:20px;}/* 第二页：左倒数日+左下两应用 / 右上四应用+右照片框 */
 .p3-layout{display:flex;gap:14px;align-items:stretch;justify-content:center;padding-top:20px;box-sizing:border-box;}.p3-col{flex:1 1 0;max-width:162px;display:flex;flex-direction:column;gap:14px;}.p3-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;}#me-page-3 .p3-col #cp2-count-card,#me-page-3 .p3-col #cp2-record{position:relative!important;left:auto!important;top:auto!important;width:100%!important;max-width:none!important;height:auto!important;flex:0 0 auto!important;align-self:stretch;aspect-ratio:1/1;margin:0!important;}/* 左下、右下两组整体往下让一点，缓解上半部分拥挤 */
@@ -1575,11 +1617,42 @@ body.ui-dark #diary-reply-sheet .dr-sub{color:#3B3025!important;}body.ui-dark #d
 .tp-banner-line-input{margin:11px auto 0;display:block;width:100%;border:1px solid var(--line,#EFEFF2);background:var(--bg,#fff);color:var(--ttext,#111);font-size:13px;padding:8px 12px;border-radius:10px;font-family:inherit;text-align:center;}
 .tp-song{display:flex;gap:14px;align-items:center;}.tp-disc{width:48px;height:48px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;position:relative;}.tp-disc-ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 200deg,#5b5660,#2f2c33,#5b5660,#2f2c33,#5b5660);animation:tpDiscSpin 6s linear infinite;}.tp-disc::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:var(--field,#fff);border:3px solid #3a3640;z-index:2;}.tp-disc span{position:relative;z-index:2;color:#fff;font-size:12px;}.tp-song-main{flex:1 1 auto;min-width:0;}.tp-song-name{font-size:15px;font-weight:600;color:var(--ttext,#111);}.tp-song-artist{font-size:12px;color:var(--sub,#8E8E93);margin-top:4px;}.tp-song-note{font-size:12px;color:var(--sub,#8E8E93);margin-top:10px;padding-top:10px;border-top:1px solid var(--line,#E5E5EA);line-height:1.55;}@keyframes tpDiscSpin{to{transform:rotate(360deg);}}/* 阅读 */
 .tp-read-top{display:flex;align-items:center;gap:9px;}.tp-read-label{font-size:12px;font-weight:600;color:var(--sub,#8E8E93);}.tp-read-quote{font-size:15px;line-height:1.6;margin-top:11px;padding-left:12px;border-left:2px solid #7d96b8;color:var(--ttext,#111);}.tp-read-meta{display:flex;align-items:center;gap:8px;margin-top:11px;}/* 同频：他视角聊天记录截图卡（话 + 图片融合成一张） */
-.tp-shot-top{display:flex;align-items:center;gap:9px;}.tp-shot-label{font-size:12px;font-weight:600;color:var(--sub,#8E8E93);}.tp-shot-shot{margin-top:11px;background:var(--bg,#F2F2F7);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;}.tp-shot-row{display:flex;align-items:flex-end;gap:7px;}.tp-shot-row.right{justify-content:flex-end;}.tp-shot-row.left{justify-content:flex-start;}.tp-shot-av{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:0 0 auto;background:var(--panel,#eee);}.tp-shot-av-fallback{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#fff;}.tp-shot-b{max-width:72%;padding:7px 11px;border-radius:13px;font-size:13px;line-height:1.45;word-break:break-word;}.tp-shot-row.right .tp-shot-b{background:var(--mybubble,var(--accent));color:var(--mytext,#fff);border-bottom-right-radius:4px;}.tp-shot-row.left .tp-shot-b{background:var(--partbubble,#fff);color:var(--parttext,#111);border-bottom-left-radius:4px;}.tp-shot-quote{font-size:15px;line-height:1.6;margin-top:12px;padding-left:12px;border-left:2px solid #7d96b8;color:var(--ttext,#111);}.tp-shot-meta{display:flex;align-items:center;gap:8px;margin-top:11px;}.tp-pull{margin-top:10px;font-size:12px;color:var(--sub,#8E8E93);background:var(--soft,rgba(120,110,130,.09));border-radius:11px;padding:9px 11px;line-height:1.5;}/* 图片 */
+.tp-shot-top{display:flex;align-items:center;gap:9px;}.tp-shot-label{font-size:12px;font-weight:600;color:var(--sub,#8E8E93);}.tp-shot-shot{margin-top:11px;background:var(--bg,#F2F2F7);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;}.tp-shot-row{display:flex;align-items:flex-end;gap:7px;}.tp-shot-row.right{justify-content:flex-end;}.tp-shot-row.left{justify-content:flex-start;}.tp-shot-av{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:0 0 auto;background:var(--panel,#eee);}.tp-shot-av-fallback{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#fff;}.tp-shot-b{max-width:72%;padding:7px 11px;border-radius:13px;font-size:13px;line-height:1.45;word-break:break-word;}.tp-shot-row.right .tp-shot-b{background:var(--mybubble,var(--accent));color:var(--mytext,#fff);border-bottom-right-radius:4px;}.tp-shot-row.left .tp-shot-b{background:var(--partbubble,#fff);color:var(--parttext,#111);border-bottom-left-radius:4px;}.tp-shot-quote{font-size:15px;line-height:1.6;margin-top:12px;padding-left:12px;border-left:2px solid #7d96b8;color:var(--ttext,#111);}.tp-shot-meta{display:flex;align-items:center;gap:8px;margin-top:11px;}.tp-pull{margin-top:10px;font-size:12px;color:var(--sub,#8E8E93);background:var(--soft,rgba(120,110,130,.09));border-radius:11px;padding:9px 11px;line-height:1.5;}/* 动态里的聊天记录截图卡：左我(灰)右TA(蓝)，时间在气泡外 */
+.ms-shot{margin:0 14px;background:var(--bg,#F2F2F7);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:9px;}.ms-shot-row{display:flex;align-items:flex-end;gap:7px;}.ms-shot-row.left{justify-content:flex-start;}.ms-shot-row.right{justify-content:flex-end;}.ms-shot-col{display:flex;flex-direction:column;gap:3px;max-width:72%;}.ms-shot-av{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:0 0 auto;background:var(--panel,#eee);}.ms-shot-av-fb{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#fff;}.ms-shot-b{padding:7px 11px;border-radius:13px;font-size:13px;line-height:1.45;word-break:break-word;}.ms-shot-row.left .ms-shot-b{background:var(--partbubble,#E9E9EB);color:var(--parttext,#111);border-bottom-left-radius:4px;}.ms-shot-row.right .ms-shot-b{background:var(--mybubble,#3478F6);color:var(--mytext,#fff);border-bottom-right-radius:4px;}.ms-shot-time{font-size:10px;opacity:.55;color:var(--sub,#8E8E93);line-height:1;}.ms-shot-row.left .ms-shot-time{text-align:left;}.ms-shot-row.right .ms-shot-time{text-align:right;}body.ui-dark .ms-shot-row.left .ms-shot-b{background:#2C2C2E!important;color:#EDEDED!important;}/* 图片 */
 .tp-pic-head{display:flex;align-items:center;gap:9px;}.tp-pic-label{font-size:12px;font-weight:600;color:var(--sub,#8E8E93);}.tp-photo{margin-top:11px;border-radius:15px;height:130px;background:var(--soft,rgba(120,110,130,.09));display:flex;align-items:center;justify-content:center;font-size:40px;position:relative;overflow:hidden;}.tp-photo .tp-stay{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.45);color:#fff;}/* 等待 */
-.tp-wait{display:flex;align-items:center;gap:13px;}.tp-wait-main{flex:1 1 auto;min-width:0;}.tp-wait-title{font-size:14px;font-weight:600;color:var(--ttext,#111);display:flex;align-items:center;gap:7px;}.tp-pulse{width:7px;height:7px;border-radius:50%;background:#7d96b8;display:inline-block;}.tp-wait-sub{font-size:12px;color:var(--sub,#8E8E93);margin-top:4px;}/* 锁定 */
+.tp-wait{display:flex;align-items:center;gap:13px;}.tp-wait-main{flex:1 1 auto;min-width:0;}.tp-wait-title{font-size:14px;font-weight:600;color:var(--ttext,#111);display:flex;align-items:center;gap:7px;}.tp-pulse{width:7px;height:7px;border-radius:50%;background:#7d96b8;display:inline-block;}.tp-wait-sub{font-size:12px;color:var(--sub,#8E8E93);margin-top:4px;}
+/* 小动作 */
+.tp-gesture{display:flex;gap:13px;}
+.tp-gesture-badge{width:40px;height:40px;border-radius:12px;flex:0 0 auto;background:var(--soft,rgba(120,110,130,.09));color:var(--sub,#8E8E93);display:flex;align-items:center;justify-content:center;}
+.tp-gesture-badge svg{width:19px;height:19px;}
+.tp-gesture-main{flex:1 1 auto;min-width:0;}
+.tp-gesture-text{font-size:15px;font-weight:600;line-height:1.5;color:var(--ttext,#111);}
+.tp-gesture-sub{font-size:12px;color:var(--sub,#8E8E93);margin-top:5px;}
+/* 默契提问卡 */
+.tp-ask{display:flex;gap:13px;}
+.tp-ask-badge{width:40px;height:40px;border-radius:12px;flex:0 0 auto;background:var(--soft,rgba(120,110,130,.09));color:var(--sub,#8E8E93);display:flex;align-items:center;justify-content:center;}
+.tp-ask-badge svg{width:19px;height:19px;}
+.tp-ask-main{flex:1 1 auto;min-width:0;}
+.tp-ask-label{font-size:11px;font-weight:600;color:#7d96b8;letter-spacing:.3px;}
+.tp-ask-q{font-size:15px;font-weight:600;line-height:1.5;margin-top:4px;color:var(--ttext,#111);}
+.tp-ask-sub{font-size:12px;color:var(--sub,#8E8E93);margin-top:5px;}
+.tp-ask-btn{margin-top:12px;width:100%;border:none;background:var(--soft,rgba(120,110,130,.09));color:var(--ttext,#111);border-radius:12px;padding:11px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;}
+.tp-ask-btn.done{color:var(--sub,#8E8E93);background:var(--soft,rgba(120,110,130,.09));cursor:default;}
+.tp-reply{margin-top:12px;display:none;flex-direction:column;gap:8px;}
+.tp-reply.show{display:flex;}
+.tp-reply input{width:100%;min-width:0;border:1px solid var(--line,#E5E5EA);background:var(--bg,#F7F7F9);border-radius:12px;padding:10px 12px;font-size:16px;font-family:inherit;outline:none;color:var(--ttext,#111);}
+.tp-reply input::placeholder{color:#B2B2B8;}
+.tp-reply-actions{display:flex;justify-content:flex-end;gap:8px;}
+.tp-reply-send{border:none;background:var(--ttext,#1A1A1E);color:#fff;border-radius:12px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;}
+.tp-reply-cancel{width:38px;border:1px solid var(--line,#E5E5EA);background:var(--field,#fff);color:var(--sub,#8E8E93);border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;}
+.tp-reply-cancel svg{width:15px;height:15px;}
+.tp-reply-done{margin-top:11px;display:none;align-items:flex-start;gap:8px;font-size:13px;line-height:1.5;}
+.tp-reply-done.show{display:flex;}
+.tp-reply-done .who{flex:0 0 auto;color:#c98a98;font-weight:600;}
+.tp-reply-done .txt{min-width:0;color:var(--ttext,#111);}
+/* 锁定 */
 .tp-lock-top{display:flex;align-items:center;gap:13px;}.tp-lock-info{flex:1 1 auto;min-width:0;}.tp-lock-title{font-size:15px;font-weight:600;color:var(--ttext,#111);}.tp-lock-sub{font-size:12px;color:var(--sub,#8E8E93);margin-top:4px;line-height:1.5;}.tp-lock-btn{margin-top:14px;width:100%;border:1px solid #7d96b8;background:transparent;color:#7d96b8;border-radius:14px;padding:12px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:7px;}.tp-lock-btn svg{width:15px;height:15px;}.tp-lock-state{margin-top:10px;font-size:12px;color:var(--sub,#8E8E93);text-align:center;}/* 纸条：活页纸 */
-.tp-paper{position:relative;width:100%;background:#fffdf5;border:1px solid var(--line,#E5E5EA);border-left:3px solid #c98a98;border-radius:10px;padding:19px 17px 15px 30px;box-shadow:0 2px 10px rgba(120,110,95,.08);transform:rotate(-1.2deg);}body.ui-dark .tp-paper{background:#161616;}.tp-paper::before{content:"";position:absolute;left:10px;top:16px;bottom:16px;width:10px;background-image:radial-gradient(circle 3.5px at 5px 14px, var(--bg,#000) 3.5px, transparent 4.2px);background-repeat:repeat-y;background-size:10px 27px;}.tp-paper-clip{position:absolute;top:-11px;right:18px;width:34px;height:34px;transform:rotate(12deg);}.tp-paper-clip svg{width:100%;height:100%;}.tp-paper-tape{position:absolute;left:20px;bottom:-8px;width:52px;height:16px;background:rgba(215,163,175,.13);border:1px solid rgba(215,163,175,.13);clip-path:polygon(0 0,100% 0,100% 100%,92% 80%,84% 100%,76% 80%,68% 100%,60% 80%,52% 100%,44% 80%,36% 100%,28% 80%,20% 100%,12% 80%,4% 100%,0 80%);}.tp-paper-text{font-size:14px;color:var(--ttext,#111);line-height:1.65;}.tp-paper-meta{font-size:11px;color:var(--sub,#8E8E93);margin-top:9px;display:flex;justify-content:space-between;}.tp-empty{padding:64px 28px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;}.tp-empty-ic{font-size:30px;opacity:.35;}.tp-empty-t{font-size:15px;color:var(--ttext,#111);font-weight:400;}.tp-empty-s{font-size:12px;color:var(--sub,#8E8E93);line-height:1.6;max-width:240px;}/* 背景条 */
+.tp-paper{position:relative;width:100%;background:var(--field,#fff);border:1px solid var(--line,#E5E5EA);border-left:2px solid #c98a98;border-radius:16px;padding:16px 16px 13px;box-shadow:0 1px 3px rgba(20,20,30,.05);}body.ui-dark .tp-paper{background:#161616;}.tp-paper-text{font-size:14px;color:var(--ttext,#111);line-height:1.65;}.tp-paper-meta{font-size:11px;color:var(--sub,#8E8E93);margin-top:9px;display:flex;justify-content:space-between;}.tp-empty{padding:64px 28px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;}.tp-empty-ic{font-size:30px;opacity:.35;}.tp-empty-t{font-size:15px;color:var(--ttext,#111);font-weight:400;}.tp-empty-s{font-size:12px;color:var(--sub,#8E8E93);line-height:1.6;max-width:240px;}/* 背景条 */
 .tp-bgbar{margin:22px 2px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;}.tp-bg-label{font-size:11px;color:var(--sub,#8E8E93);margin-right:2px;}.tp-bg-btn{border:1px solid var(--line,#E5E5EA);background:var(--field,#fff);color:var(--sub,#8E8E93);border-radius:999px;padding:7px 13px;font-size:12px;cursor:pointer;font-family:inherit;}.tp-write-bar{margin:22px 2px 0;}.tp-write-btn{width:100%;border:1px solid var(--line,#E5E5EA);background:var(--field,#fff);color:var(--accent);border-radius:16px;padding:14px 10px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;box-shadow:0 2px 10px rgba(120,110,95,.08);display:flex;align-items:center;justify-content:center;gap:7px;}.tp-write-btn svg{width:16px;height:16px;flex:0 0 auto;}/* 同频深色兜底（不依赖聊天页纯黑覆盖） */
 body.ui-dark .tp-card{background:#1c1c1e;border-color:#2c2c2e;}body.ui-dark .tp-chip{background:rgba(255,255,255,.08);color:rgba(255,255,255,.55);}body.ui-dark .tp-song-note,body.ui-dark .tp-pull{color:rgba(255,255,255,.55);border-color:#2c2c2e;}body.ui-dark .tp-date-pill{color:#e8a9b6;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);}body.ui-dark .tp-axis{border-left-color:rgba(255,255,255,.16);}body.ui-dark .tp-year{color:rgba(255,255,255,.55);}body.ui-dark .tp-paper{background:#161616;}body.ui-dark .tp-bg-btn{background:#1c1c1e;color:rgba(255,255,255,.55);border-color:#2c2c2e;}body.ui-dark .tp-lock-title,body.ui-dark .tp-song-name,body.ui-dark .tp-read-quote,body.ui-dark .tp-wait-title{color:#f2f2f2;}body.ui-dark .tp-item.part .tp-trip-what{color:#9db8d8;}body.ui-dark .tp-item.me .tp-trip-what{color:#e2aab6;}body.ui-dark .tp-trip-place{color:rgba(255,255,255,.5);}body.ui-dark .tp-paper-text{color:#f2f2f2;}body.ui-dark .tp-write-btn{color:#f2f2f2;border-color:#2c2c2e;background:#1c1c1e;}body.ui-dark .tp-banner{background:#1f1f22;border-color:#2e2e33;}body.ui-dark .tp-banner-names{color:#f2f2f2;}body.ui-dark .tp-banner-line{background:transparent;color:rgba(255,255,255,.55);}body.ui-dark .tp-banner-days{color:rgba(255,255,255,.5);}
 
@@ -1594,7 +1667,7 @@ document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="app-build" content="2026-12-07v235-195743">
+<meta name="app-build" content="2026-12-08v251-200135">
 <style id="global-fs">/* ===== 全局字号：设置里的「字体大小」作用于全站所有文字 ===== */
 body{font-size:calc(16px * var(--fs));}body.fs-1 .top-caret,
 body.fs-2 .top-caret,
@@ -2695,8 +2768,8 @@ setTimeout(function(){
                 <span id="cp2-count-date-label" style="font-size:8px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4);"></span>
               </div>
             </div>
-        <div class="p3-grid2"><button class="me-app" id="me-nav-diary" type="button" data-h3="app-diary"><span class="me-app-ic"><svg class="me-app-img" viewBox="0 0 24 24"><use xlink:href="#i-note" href="#i-note"></use></svg></span><span class="me-app-lb">日记</span></button><button class="me-app" id="me-nav-beautify" type="button" data-h3="app-beautify"><span class="me-app-ic"><svg class="me-app-img" viewBox="0 0 24 24"><use xlink:href="#i-pen" href="#i-pen"></use></svg></span><span class="me-app-lb">美化</span></button></div>
-        <div class="p3-grid2"><button class="me-app" id="me-nav-buji" type="button" data-h3="app-buji"><span class="me-app-ic"><svg class="me-app-img" viewBox="0 0 24 24"><use xlink:href="#i-paw" href="#i-paw"></use></svg></span><span class="me-app-lb">布叽岛</span></button><button class="me-app" id="me-nav-tongpin" type="button" data-h3="app-tongpin"><span class="me-app-ic"><svg class="me-app-img" viewBox="0 0 24 24"><use xlink:href="#i-house" href="#i-house"></use></svg></span><span class="me-app-lb">同频</span></button></div>
+        <div class="p3-grid2"><button class="me-app" id="me-nav-diary" type="button" data-h3="app-diary"><span class="me-app-ic"><svg class="me-app-img" viewBox="0 0 24 24"><use xlink:href="#i-note" href="#i-note"></use></svg><span class="me-badge hidden" id="badge-diary"></span></span><span class="me-app-lb">日记</span></button><button class="me-app" id="me-nav-beautify" type="button" data-h3="app-beautify"><span class="me-app-ic"><svg class="me-app-img" viewBox="0 0 24 24"><use xlink:href="#i-pen" href="#i-pen"></use></svg></span><span class="me-app-lb">美化</span></button></div>
+        <div class="p3-grid2"><button class="me-app" id="me-nav-buji" type="button" data-h3="app-buji"><span class="me-app-ic"><svg class="me-app-img" viewBox="0 0 24 24"><use xlink:href="#i-paw" href="#i-paw"></use></svg></span><span class="me-app-lb">布叽岛</span></button><button class="me-app" id="me-nav-tongpin" type="button" data-h3="app-tongpin"><span class="me-app-ic"><svg class="me-app-img" viewBox="0 0 24 24"><use xlink:href="#i-house" href="#i-house"></use></svg><span class="me-badge hidden" id="badge-tongpin"></span></span><span class="me-app-lb">同频</span></button></div>
       </div>
       <div class="p3-col">
         <div class="p3-grid2"><button class="me-app" id="me-nav-world" type="button" data-h3="app-world"><span class="me-app-ic"><svg class="me-app-img" viewBox="0 0 24 24"><use xlink:href="#i-book" href="#i-book"></use></svg></span><span class="me-app-lb">世界书</span></button><button class="me-app" id="me-nav-cards" type="button" data-h3="app-cards"><span class="me-app-ic"><svg class="me-app-img" viewBox="0 0 24 24"><use xlink:href="#i-card" href="#i-card"></use></svg></span><span class="me-app-lb">字卡库</span></button><button class="me-app" id="me-nav-fav" type="button" data-h3="app-fav"><span class="me-app-ic"><svg class="me-app-img" viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><span class="me-app-lb">收藏</span></button><button class="me-app" id="me-nav-search" type="button" data-h3="app-search"><span class="me-app-ic"><svg class="me-app-img" viewBox="0 0 24 24"><use xlink:href="#i-search" href="#i-search"></use></svg></span><span class="me-app-lb">搜索</span></button></div>
@@ -2984,6 +3057,20 @@ setTimeout(function(){
           <button class="small-btn" id="btn-tp-doings-add" style="min-width:66px;padding:0 10px;">添加</button>
         </div>
         <div class="lt-tpl-list" id="tp-doings-list"></div>
+        <div class="sec-label" style="font-size:13px;margin:14px 0 6px;">默契问题</div>
+        <div class="add-group-row" style="margin-bottom:8px;">
+          <input class="text-input" id="tp-questions-input" placeholder="如：今天也有一点点想我吗？" maxlength="40" style="flex:1;min-width:0;width:auto;">
+          <button class="small-btn ghost" id="btn-tp-questions-batch" style="min-width:52px;padding:0 10px;">批量</button>
+          <button class="small-btn" id="btn-tp-questions-add" style="min-width:66px;padding:0 10px;">添加</button>
+        </div>
+        <div class="lt-tpl-list" id="tp-questions-list"></div>
+        <div class="sec-label" style="font-size:13px;margin:14px 0 6px;">小动作</div>
+        <div class="add-group-row" style="margin-bottom:8px;">
+          <input class="text-input" id="tp-gestures-input" placeholder="如：靠在你肩上歇了一会儿" maxlength="24" style="flex:1;min-width:0;width:auto;">
+          <button class="small-btn ghost" id="btn-tp-gestures-batch" style="min-width:52px;padding:0 10px;">批量</button>
+          <button class="small-btn" id="btn-tp-gestures-add" style="min-width:66px;padding:0 10px;">添加</button>
+        </div>
+        <div class="lt-tpl-list" id="tp-gestures-list"></div>
         <div class="sec-label" style="font-size:13px;margin:14px 0 6px;">字卡</div>
         <div class="set-sub" style="font-size:12px;color:#8E8E93;margin:0 0 8px;">同频里的引文、纸条直接使用聊天字卡，无需单独添加；下面是当前聊天字卡预览。</div>
         <div class="lt-tpl-list" id="tp-card-preview"></div>
@@ -3267,6 +3354,7 @@ setTimeout(function(){
       <div class="set-group">
         <div class="set-row"><span class="set-label">行程锁定概率（%）<div class="set-sub">TA 当天行程随机锁住一段时间的概率；0 表示不锁</div></span><input class="set-input" id="set-tp-lock-prob" type="number" min="0" max="100" value="3"></div>
         <div class="set-row"><span class="set-label">同意查看概率（%）<div class="set-sub">你请求查看被锁行程后，TA 同意解锁的概率；0 表示一直拒绝</div></span><input class="set-input" id="set-tp-agree-prob" type="number" min="0" max="100" value="3"></div>
+        <div class="set-row"><span class="set-label">默契提问概率（%）<div class="set-sub">TA 当天留一张想问你的小问题卡的概率；0 表示不出提问卡</div></span><input class="set-input" id="set-tp-ask-prob" type="number" min="0" max="100" value="3"></div>
       </div>
       <!-- 日记 -->
       <div class="set-sec-title">日记</div>
@@ -3294,7 +3382,7 @@ setTimeout(function(){
       <!-- 主动发动态 -->
       <div class="set-sec-title">主动发动态</div>
       <div class="set-group"></div>
-      <div class="set-group"><div class="set-row"><span class="set-label">主动发动态概率（%）<div class="set-sub">他主动发新动态</div></span><input class="set-input" id="set-prob-moments" type="number" min="0" max="100" value="15"></div><div class="set-row"><span class="set-label">转发我的动态概率（%）<div class="set-sub">他转发我的一条动态并配字卡文案；0 表示不转发</div></span><input class="set-input" id="set-prob-repost" type="number" min="0" max="100" value="3"></div><div class="set-row"><span class="set-label">收藏动态概率（%）<div class="set-sub">他自己的动态和我的动态，各自按这个概率被他收藏</div></span><input class="set-input" id="set-prob-fav-moment" type="number" min="0" max="100" value="3"></div><div class="set-row"><span class="set-label">动态最快间隔（分钟）</span><input class="set-input" id="set-moments-min-min" type="number" min="1" max="1440" step="1" value="1"></div><div class="set-row"><span class="set-label">动态最慢间隔（分钟）</span><input class="set-input" id="set-moments-max-min" type="number" min="1" max="1440" step="1" value="5"></div><div class="set-row"><span class="set-label">动态 · 字卡数最少<div class="set-sub">每条动态用几张字卡</div></span><input class="set-input" id="set-active-moments-count-min" type="number" min="1" max="20" value="1"></div><div class="set-row"><span class="set-label">动态 · 字卡数最多</span><input class="set-input" id="set-active-moments-count-max" type="number" min="1" max="20" value="3"></div><div class="set-row"><span class="set-label">动态 · 条数最少<div class="set-sub">一次触发发几条动态</div></span><input class="set-input" id="set-moment-burst-min" type="number" min="1" value="1"></div><div class="set-row"><span class="set-label">动态 · 条数最多<div class="set-sub">填多少就发多少，不设上限</div></span><input class="set-input" id="set-moment-burst-max" type="number" min="1" value="1"></div><div class="set-row"><span class="set-label">离开补发 · 每小时上限<div class="set-sub">离开/切后台回来，动态每小时最多补几条；填 0 表示不补发</div></span><input class="set-input" id="set-catch-moments-per-hour" type="number" min="0" max="60" value="3"></div>
+      <div class="set-group"><div class="set-row"><span class="set-label">主动发动态概率（%）<div class="set-sub">他主动发新动态</div></span><input class="set-input" id="set-prob-moments" type="number" min="0" max="100" value="15"></div><div class="set-row"><span class="set-label">转发我的动态概率（%）<div class="set-sub">他转发我的一条动态并配字卡文案；0 表示不转发</div></span><input class="set-input" id="set-prob-repost" type="number" min="0" max="100" value="3"></div><div class="set-row"><span class="set-label">聊天记录配图概率（%）<div class="set-sub">他发动态时截一段我们的真实聊天记录当配图；0 表示不配</div></span><input class="set-input" id="set-prob-shot" type="number" min="0" max="100" value="3"></div><div class="set-row"><span class="set-label">收藏动态概率（%）<div class="set-sub">他自己的动态和我的动态，各自按这个概率被他收藏</div></span><input class="set-input" id="set-prob-fav-moment" type="number" min="0" max="100" value="3"></div><div class="set-row"><span class="set-label">动态最快间隔（分钟）</span><input class="set-input" id="set-moments-min-min" type="number" min="1" max="1440" step="1" value="1"></div><div class="set-row"><span class="set-label">动态最慢间隔（分钟）</span><input class="set-input" id="set-moments-max-min" type="number" min="1" max="1440" step="1" value="5"></div><div class="set-row"><span class="set-label">动态 · 字卡数最少<div class="set-sub">每条动态用几张字卡</div></span><input class="set-input" id="set-active-moments-count-min" type="number" min="1" max="20" value="1"></div><div class="set-row"><span class="set-label">动态 · 字卡数最多</span><input class="set-input" id="set-active-moments-count-max" type="number" min="1" max="20" value="3"></div><div class="set-row"><span class="set-label">动态 · 条数最少<div class="set-sub">一次触发发几条动态</div></span><input class="set-input" id="set-moment-burst-min" type="number" min="1" value="1"></div><div class="set-row"><span class="set-label">动态 · 条数最多<div class="set-sub">填多少就发多少，不设上限</div></span><input class="set-input" id="set-moment-burst-max" type="number" min="1" value="1"></div><div class="set-row"><span class="set-label">离开补发 · 每小时上限<div class="set-sub">离开/切后台回来，动态每小时最多补几条；填 0 表示不补发</div></span><input class="set-input" id="set-catch-moments-per-hour" type="number" min="0" max="60" value="3"></div>
       </div>
       <!-- 主动评论 -->
       <div class="set-sec-title">主动评论</div>
@@ -3331,6 +3419,10 @@ setTimeout(function(){
       <!-- 画画 -->
       <div class="set-sec-title">画画</div>
       <div class="set-group"><div class="set-row"><span class="set-label">他邀请我一起画画概率（%）<div class="set-sub">每 15 分钟最多抽一次；设 0 就不再邀请</div></span><input class="set-input" id="set-draw-invite" type="number" min="0" max="100" value="15"></div><div class="set-row"><span class="set-label">他拒绝画画邀请概率（%）</span><input class="set-input" id="set-draw-decline" type="number" min="0" max="100" value="40"></div>
+      </div>
+      <!-- 禁言 -->
+      <div class="set-sec-title">禁言</div>
+      <div class="set-group"><div class="set-row"><span class="set-label">TA 主动禁言我概率（%）<div class="set-sub">TA 突然把我禁言，我就发不出消息</div></span><input class="set-input" id="set-mute-me-prob" type="number" min="0" max="100" value="3"></div><div class="set-row"><span class="set-label">拒绝解除禁言概率（%）<div class="set-sub">我请求解除后，TA 拒绝放行的概率；其余会同意解禁</div></span><input class="set-input" id="set-mute-reject-prob" type="number" min="0" max="100" value="3"></div><div class="set-row"><span class="set-label">TA 请求解除禁言概率（%）<div class="set-sub">我禁着 TA 时，TA 反过来请求放出来的概率</div></span><input class="set-input" id="set-mute-ask-prob" type="number" min="0" max="100" value="3"></div>
       </div>
       <!-- 电话 -->
       <div class="set-sec-title">电话</div>
@@ -4288,6 +4380,7 @@ setTimeout(function(){
       <div class="sheet-grip"></div>
       <div class="plus-grid">
         <button class="plus-item" id="plus-poke"><span class="pi-ic"><svg class="icon"><use xlink:href="#i-tap"/></svg></span><span class="pi-lab">拍一拍</span></button>
+        <button class="plus-item" id="plus-sense"><span class="pi-ic"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/></svg></span><span class="pi-lab">感知</span></button>
         <button class="plus-item" id="plus-active"><span class="pi-ic"><svg class="icon"><use xlink:href="#i-dots"/></svg></span><span class="pi-lab">主动来消息</span></button>
         <button class="plus-item" id="plus-image"><span class="pi-ic"><svg class="icon"><use xlink:href="#i-image"/></svg></span><span class="pi-lab">发图片</span></button>
         <button class="plus-item" id="plus-survey"><span class="pi-ic"><svg class="icon"><use xlink:href="#i-survey"/></svg></span><span class="pi-lab">问卷</span></button>
@@ -4295,8 +4388,62 @@ setTimeout(function(){
         <button class="plus-item" id="plus-diary" style="display:none!important;"><span class="pi-ic"><svg class="icon"><use xlink:href="#i-note"/></svg></span><span class="pi-lab">日记本</span></button>
         <button class="plus-item" id="plus-game"><span class="pi-ic"><svg class="icon"><use xlink:href="#i-paint"/></svg></span><span class="pi-lab">接力画画</span></button>
         <button class="plus-item" id="plus-music"><span class="pi-ic"><svg class="icon"><use xlink:href="#i-music"/></svg></span><span class="pi-lab">一起听</span></button>
+        <button class="plus-item" id="plus-mute"><span class="pi-ic"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><line x1="15" y1="9" x2="21" y2="15"/><line x1="21" y1="9" x2="15" y2="15"/></svg></span><span class="pi-lab" id="plus-mute-lab">禁言 TA</span></button>
         <button class="plus-item" id="plus-settings"><span class="pi-ic"><svg class="icon"><use xlink:href="#i-gear"/></svg></span><span class="pi-lab">设置</span></button>
       </div>
+    </div>
+  </div>
+  <div class="sense-mask" id="sense-mask">
+    <div class="sense-modal">
+      <div class="sense-head">
+        <div class="sense-av">
+          <img id="sense-av-img" alt="" class="sense-av-img">
+          <svg id="sense-av-fb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>
+          <span class="sense-dot" id="sense-dot"></span>
+        </div>
+        <div class="sense-meta">
+          <div class="sense-name" id="sense-name">对方</div>
+          <div class="sense-handle"><span id="sense-handle-txt">@···</span> · <span id="sense-status">在线</span></div>
+        </div>
+        <button class="sense-close" id="sense-close" aria-label="关闭">✕</button>
+      </div>
+      <div class="sense-mood">
+        <div class="sense-mood-line" id="sense-mood-line">--</div>
+        <div class="sense-mood-sub" id="sense-mood-sub">--</div>
+      </div>
+      <div class="sense-grid">
+        <div class="sense-cell">
+          <div class="sense-ct"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>时间</div>
+          <div class="sense-line big" id="sense-time">--:--</div>
+          <div class="sense-meta" id="sense-time-meta">--</div>
+        </div>
+        <div class="sense-cell">
+          <div class="sense-ct"><svg viewBox="0 0 24 24"><path d="M17 18a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 6.5 18Z"/></svg>天气</div>
+          <div class="sense-line" id="sense-weather-line">--</div>
+          <div class="sense-meta" id="sense-weather-meta">--</div>
+        </div>
+        <div class="sense-cell wide">
+          <div class="sense-ct"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13 13l-4.5 2.5L11 11z"/></svg>距离<span class="sense-dir" id="sense-dist-dir">—</span></div>
+          <div class="sense-line" id="sense-dist-line">--</div>
+          <div class="sense-meta" id="sense-dist-meta">--</div>
+        </div>
+        <div class="sense-cell">
+          <div class="sense-ct"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2.5"/><path d="M22 10v4"/><path d="M6 10v4"/></svg>电量</div>
+          <div class="sense-line" id="sense-bat-line">--</div>
+          <div class="sense-meta" id="sense-bat-meta">--</div>
+        </div>
+        <div class="sense-cell">
+          <div class="sense-ct"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/></svg>在意</div>
+          <div class="sense-line" id="sense-care-line">--</div>
+          <div class="sense-meta" id="sense-care-meta">--</div>
+        </div>
+        <div class="sense-cell wide">
+          <div class="sense-ct"><svg viewBox="0 0 24 24"><path d="M9.5 14.5a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1 1"/><path d="M14.5 9.5a5 5 0 0 0-7.1 0l-2 2a5 5 0 0 0 7.1 7.1l1-1"/></svg>联结</div>
+          <div class="sense-line" id="sense-link-line">--</div>
+          <div class="sense-meta" id="sense-link-meta">--</div>
+        </div>
+      </div>
+      <button class="sense-btn" id="sense-shuffle">换一组状态</button>
     </div>
   </div>
   <div class="overlay" id="poke-overlay">
@@ -6753,7 +6900,10 @@ setTimeout(function(){
         st.skin=st.skin||{};
         /* v43-128：本机美化如果比云端新，整份本机皮肤优先；云端只补本机缺的字段。
            以前固定“美化以云端为准”，更新后第一次拉云端旧档就会把刚换的配色/气泡冲回默认。 */
-        var _lk={dark:_localSkin.dark,themeMode:_localSkin.themeMode};
+        var _deepRestore=!!(snap&&snap.deep);
+        /* 手动深度恢复存档时，深浅/主题模式以备份为准，不用本机当前值盖回；
+           云端合并仍保留本机深浅（设备偏好）。 */
+        var _lk=_deepRestore?{}:{dark:_localSkin.dark,themeMode:_localSkin.themeMode};
         var _lkt=Number(_localSkin.__ts)||0,_ckt=Number(st.skin.__ts)||0;
         if(_lkt>_ckt+1000){
           st.skin=Object.assign({},st.skin,_localSkin,_lk);
@@ -8248,18 +8398,23 @@ function msgPreviewText(m){
 var ANNOUNCE={
   /* 只留这一版真正改动的几条，一屏读完 */
   ver:(function(){try{var m=document.querySelector('meta[name="app-build"]');return (m&&m.content)||BUILD;}catch(e){return BUILD;}})(),
-  date:"v235-195743",
-  time:"2026-12-07 19:57",
+  date:"v251-200135",
+  time:"2026-12-08 20:01",
   noticeKey:null,
-  lead:"一句话：新增聊天打字机，自己和对方发来的文字都逐字慢慢打出，可在设置里随时关闭。",
+  lead:"一句话：清理了一批对不上的旧入口和残留死代码，各板块渲染更干净，功能不受影响。",
   groups:[
-    {t:"新增",items:[
-      "聊天双方的文字消息逐字出现，语速放慢，像对方正在一句句打过来。",
-      "设置 → 聊天里新增「聊天打字机」开关，关掉后消息立即整条显示。",
+    {t:"清理",items:[
+      "移除了对不上的旧加号入口、旧导入按钮和已废弃的月历残留代码；设置里三处「离开补发上限」回显改用正确的控件。",
+      "其余动态生成的编辑按钮、信纸环境控件均保留，判断空值后再操作，不会出现空指针报错。",
+    ]},
+    {t:"功能",items:[
+      "双向禁言：你可在加号禁言 TA，TA 也可能按概率反过来禁你；被禁一方发不出消息，解禁后补发积压的话。",
+      "你被禁后在加号请求解除，TA 同意或拒绝都会弹窗反馈；你禁着 TA 时，TA 反过来请求解除，也会在你这边弹确认窗，可同意或拒绝。",
+      "解除两条路：禁言方手动解除，或被禁方在加号请求解除；主动禁言、拒绝解除、请求解除三个概率默认各 3%，设置「娱乐」里可调。",
+      "同频、日记补上独立红点，TA 更新后入口亮红点，点进去自动消除。",
     ]},
     {t:"说明",items:[
-      "只作用于刚发/刚收到的文字；历史消息、图片、表情、语音和带引用的消息不受影响。",
-      "开关状态会随存档保留，更新后不用重新设置。",
+      "聊天记录、字卡、名字、背景、头像全部保留；网页与 APK 使用同一份主文件，覆盖安装无需卸载、不清本机数据。",
     ]},
   ],
   items:[],
@@ -8785,7 +8940,7 @@ function defaultState(){
     version:2,
     me:{name:"我",avatar:avatarSvg("#A5A5B0"),photos:[]},
     partner:{name:"对方",avatar:avatarSvg("#5AC8FA")},
-    settings:{showChatAvatar:true,showChatTime:true,chatTypewriter:true,dndOn:false,dndStart:"23:00",dndEnd:"07:00",autoReply:true,cardConcatOn:false,cardConcatProb:20,cardConcatN:3,partnerQuote:true,readReceipt:true,replyProb:100,emojiProb:20,replyTimes:1,maxDelaySec:12,minDelaySec:2,socialMinSec:60,socialMaxSec:300,replyGroupId:null,socialProbLetter:15,socialProbNote:15,socialProbMoments:15,socialProbCall:5,socialProbPat:5,socialProbRedpacket:10,socialProbSurvey:15,callMissProb:5,surveyMinSec:2,surveyMaxSec:60,replyLetterProb:60,replyLetterMinSec:60,replyLetterMaxSec:3600,letterMinSec:60,letterMaxSec:300,drawDeclineProb:40,drawInviteProb:15,socialProbMusic:15,socialProbSongPush:3,socialProbTaFavorite:3,musicDeclineProb:30,socialProbMusicNext:3,socialProbMusicPause:3,socialProbMusicReserve:3,socialMsgMin:1,socialMsgMax:5,momentsMinMin:1,momentsMinMax:5,noteMinMin:1,noteMaxMin:5,activeNoteCountMin:1,activeNoteCountMax:3,activeLetterCountMin:1,activeLetterCountMax:3,activeMomentsCountMin:1,activeMomentsCountMax:3,momentFavProb:3,socialProbMomentComment:15,commentCardMin:1,commentCardMax:2,commentNMin:1,commentNMax:3,commentMinMin:1,commentMaxMin:5,socialProbReplyComment:80,replyCommentCardMin:1,replyCommentCardMax:2,replyCommentNMin:1,replyCommentNMax:1,replyCommentMinMin:1,replyCommentMaxMin:5,noteBurstMin:1,noteBurstMax:1,momentBurstMin:1,momentBurstMax:1,letterBurstMin:1,letterBurstMax:1,replyNoteCardMin:8,replyNoteCardMax:15,replyNoteNMin:1,replyNoteNMax:1,keepAlive:false,entryPwd:"p1:1jdgfyk-1312ccg",unlocked:false,gbPrompt:"你说 我在听",catchMomentsPerHour:3,catchCommentPerHour:3,catchNotePerHour:3,commentPickMin:2,commentPickMax:3,commentPerPostMax:3,letterCatchMax:5,emojiSteal:true,emojiStealProb:5,musicMode:"order",sealX:0,sttLang:"zh-CN",voiceStt:true,tpLockProb:3,tpAgreeProb:3,tpBgPhoto:"",diaryLockProb:3,diaryAgreeProb:3},
+    settings:{showChatAvatar:true,showChatTime:true,chatTypewriter:true,dndOn:false,dndStart:"23:00",dndEnd:"07:00",autoReply:true,cardConcatOn:false,cardConcatProb:20,cardConcatN:3,partnerQuote:true,readReceipt:true,replyProb:100,emojiProb:20,replyTimes:1,maxDelaySec:12,minDelaySec:2,socialMinSec:60,socialMaxSec:300,replyGroupId:null,socialProbLetter:15,socialProbNote:15,socialProbMoments:15,socialProbCall:5,socialProbPat:5,socialProbRedpacket:10,socialProbSurvey:15,callMissProb:5,surveyMinSec:2,surveyMaxSec:60,replyLetterProb:60,replyLetterMinSec:60,replyLetterMaxSec:3600,letterMinSec:60,letterMaxSec:300,drawDeclineProb:40,drawInviteProb:15,socialProbMusic:15,socialProbSongPush:3,socialProbTaFavorite:3,musicDeclineProb:30,socialProbMusicNext:3,socialProbMusicPause:3,socialProbMusicReserve:3,socialMsgMin:1,socialMsgMax:5,momentsMinMin:1,momentsMinMax:5,noteMinMin:1,noteMaxMin:5,activeNoteCountMin:1,activeNoteCountMax:3,activeLetterCountMin:1,activeLetterCountMax:3,activeMomentsCountMin:1,activeMomentsCountMax:3,momentFavProb:3,momentShotProb:3,socialProbMomentComment:15,commentCardMin:1,commentCardMax:2,commentNMin:1,commentNMax:3,commentMinMin:1,commentMaxMin:5,socialProbReplyComment:80,replyCommentCardMin:1,replyCommentCardMax:2,replyCommentNMin:1,replyCommentNMax:1,replyCommentMinMin:1,replyCommentMaxMin:5,noteBurstMin:1,noteBurstMax:1,momentBurstMin:1,momentBurstMax:1,letterBurstMin:1,letterBurstMax:1,replyNoteCardMin:8,replyNoteCardMax:15,replyNoteNMin:1,replyNoteNMax:1,keepAlive:false,entryPwd:"p1:1jdgfyk-1312ccg",unlocked:false,gbPrompt:"你说 我在听",catchMomentsPerHour:3,catchCommentPerHour:3,catchNotePerHour:3,commentPickMin:2,commentPickMax:3,commentPerPostMax:3,letterCatchMax:5,emojiSteal:true,emojiStealProb:5,musicMode:"order",sealX:0,sttLang:"zh-CN",voiceStt:true,tpLockProb:3,tpAgreeProb:3,tpAskProb:3,tpBgPhoto:"",diaryLockProb:3,diaryAgreeProb:3,muteMeProb:3,muteRejectProb:3,muteAskProb:3},
     profile:{bio:"",cover:"",handle:"kkcyunhy",followers:6329,following:17,mpName:"wxhggxhwm",partnerMpName:"jsndxhyyx",partnerHandle:"",partnerFollowers:0,partnerFollowing:0,partnerBio:"",partnerCover:"",mpDist:0,mpDur:"5小时20分钟",mpAv1:"",mpAv2:"",region:""},
     skin:{accent:"#3478F6",bg:"#ffffff",mybubble:"#3478F6",partbubble:"#E9E9EB",topbar:"#ffffff",bottombar:"#ffffff",themeMode:"auto",dark:false,bgImage:"",bubbleStyle:"classic",chatTheme:"",customBubbleCSS:"",myTextColor:"",partTextColor:"",mybubbleDark:"",partbubbleDark:"",gbBg:0,gbImage:"",ltBg:0,ltImage:"",momBg:0,momImage:"",gameBg:0,gameImage:"",meBg:0,meImage:"",meTopBg:0,meTopImage:""},
     groups:[g],
@@ -8818,7 +8973,8 @@ function defaultState(){
     musicBg:0,musicBgImg:"",musicBio:"",musicRoomLine:"",musicPlayCount:0,musicDiscBgImg:"",musicDiscInnerImg:"",musicCoverImg:"",musicPlaylistCover:"",musicTaPlaylistCover:"",musicCur:-1,musicTogetherSeconds:0,musicReservation:null,musicVol:0.8,musicLoop:false,miniPos:null,miniCollapsed:false,
     messages:[],
     seq:0,
-    drawSession:false
+    drawSession:false,
+    muteByMe:false,muteMe:false,muteBacklogMe:[],muteAskPending:false
   };
 }
 
@@ -12296,8 +12452,19 @@ function migrate(s){
   if(s.settings.replyTimes===undefined||!(Number(s.settings.replyTimes)>=1))s.settings.replyTimes=1;
   if(s.settings.tpLockProb===undefined||!(Number(s.settings.tpLockProb)>=0))s.settings.tpLockProb=3;
   if(s.settings.tpAgreeProb===undefined||!(Number(s.settings.tpAgreeProb)>=0))s.settings.tpAgreeProb=3;
+  if(s.settings.tpAskProb===undefined||!(Number(s.settings.tpAskProb)>=0))s.settings.tpAskProb=3;
+  if(!Array.isArray(s.tpNotes))s.tpNotes=[];
   if(s.settings.diaryLockProb===undefined||!(Number(s.settings.diaryLockProb)>=0))s.settings.diaryLockProb=3;
   if(s.settings.diaryAgreeProb===undefined||!(Number(s.settings.diaryAgreeProb)>=0))s.settings.diaryAgreeProb=3;
+  if(s.settings.muteMeProb===undefined||!(Number(s.settings.muteMeProb)>=0))s.settings.muteMeProb=3;
+  if(s.settings.muteRejectProb===undefined||!(Number(s.settings.muteRejectProb)>=0))s.settings.muteRejectProb=3;
+  if(s.settings.muteAskProb===undefined||!(Number(s.settings.muteAskProb)>=0))s.settings.muteAskProb=3;
+  if(s.muteByMe===undefined)s.muteByMe=false;
+  if(s.muteMe===undefined)s.muteMe=false;
+  if(!Array.isArray(s.muteBacklogMe))s.muteBacklogMe=[];
+  if(s.muteAskPending===undefined)s.muteAskPending=false;
+  /* 互斥保护：两个标记同时为真时，以「我禁言 TA」优先 */
+  if(s.muteByMe&&s.muteMe)s.muteMe=false;
   if(typeof s.settings.tpBgPhoto!=="string")s.settings.tpBgPhoto="";
   if(!s.tpCards||typeof s.tpCards!=="object")s.tpCards={places:[],doings:[],reads:[],notes:[],pics:[]};
   ["places","doings","reads","notes","pics"].forEach(function(k){if(!Array.isArray(s.tpCards[k]))s.tpCards[k]=[];});
@@ -12319,6 +12486,7 @@ function migrate(s){
   if(s.settings.socialProbNote===undefined)s.settings.socialProbNote=15;
   if(s.settings.socialProbMoments===undefined)s.settings.socialProbMoments=15;
   if(s.settings.momentRepostProb===undefined)s.settings.momentRepostProb=3;
+  if(s.settings.momentShotProb===undefined)s.settings.momentShotProb=3;
   if(s.settings.momentFavProb===undefined)s.settings.momentFavProb=3;
   if(s.settings.socialProbCall===undefined)s.settings.socialProbCall=5;
   if(s.settings.callMissProb===undefined)s.settings.callMissProb=5;
@@ -12522,6 +12690,8 @@ function migrate(s){
   if(Array.isArray(s.messages)){
     s.messages.forEach(m=>{if(m&&m.type==="redpacket"){let r={};try{r=JSON.parse(m.text);}catch(e){r={};}s.redpackets.unshift({id:uid(),dir:m.from==="me"?"out":"in",amount:r.amount||"0.00",note:r.note||"红包",status:(r.opened?"claimed":"pending"),time:m.time});}});
     s.messages=s.messages.filter(m=>!m||m.type!=="redpacket");
+    /* 旧档/合并残留：已 seen 看过却还挂 unread 的对方消息，规整成已读，避免历史消息一进主页就挂红点 */
+    s.messages.forEach(m=>{if(m&&m.from==="partner"&&m.seen===true&&m.unread===true)m.unread=false;});
   }
   // 清理旧版自动注入的内置演示条目（与内置文案完全匹配的对方内容一律移除）
   if(Array.isArray(s.messages))s.messages=s.messages.filter(x=>!x||x.type!=="text"||x.text!=="在字卡板块给我准备一些回复吧，我会用它回你。");
@@ -15337,7 +15507,16 @@ try{
   }
 }catch(e){}
 /* 回前台 / 重新显示时补同步一次：系统顶栏有时要等一次页面活动才肯重新上色 */
-try{document.addEventListener("visibilitychange",function(){if(!document.hidden){try{__syncSysBar();}catch(e){}}});}catch(e){}
+try{document.addEventListener("visibilitychange",function(){if(!document.hidden){
+  try{
+    var _vcBack=document.getElementById("view-chat");
+    if(_vcBack&&_vcBack.classList.contains("open")){
+      /* 后台挂起期间收到的消息，回到前台还停在聊天页=已经看到，清掉未读避免退出后挂红点 */
+      try{__e11MarkChatRead();}catch(_){}
+    }
+  }catch(_eBackRead){}
+  try{__syncSysBar();}catch(e){}
+}});}catch(e){}
 try{window.addEventListener("pageshow",function(){try{__syncSysBar();}catch(e){}});}catch(e){}
 window.__syncSysBar=__syncSysBar;
 /* 禁止横屏：能锁就锁；部分浏览器/内置 WebView 不支持 screen.orientation.lock，
@@ -17434,6 +17613,7 @@ function __chatForceVisible(){
 }
 window.__chatForceVisible=__chatForceVisible;
 function renderChat(force){
+  try{__applyMuteUI();}catch(_eMuteUi){}
   try{__e11NormalizeMessages(state);}catch(_eNormChat){}
   try{
     if(!window.__avObserver&&window.MutationObserver){
@@ -19006,7 +19186,11 @@ function pushMsg(from,type,text,opts){
   }catch(e){}
   if(from==="partner"&&(type==="text"||type==="image"||type==="voice"||type==="rp"||type==="survey"||type==="song")){
     var _vc=document.getElementById("view-chat");
-    if(!(_vc&&_vc.classList.contains("open"))){updateNewBadge();}
+    var _chatVisible=!!(_vc&&_vc.classList.contains("open"))&&!document.hidden;
+    if(_chatVisible){
+      /* 人正停在聊天页且页面可见：这条已经被看到，直接记已读，退出后不再挂未读红点 */
+      m.seen=true;m.unread=false;
+    }else{updateNewBadge();}
   }
   /* 对方真的发来一条回复：把这条之前「我」的消息都记成已回复（用于区分「已读」和「已读不回」） */
   try{
@@ -19039,6 +19223,133 @@ function pushMsg(from,type,text,opts){
   if(!opts.quiet)maybeShowIncomingPop(m);
   return id;
 }
+/* ===== 双向禁言 ===== */
+function __muteDir(){
+  if(state.muteByMe)return "byMe";
+  if(state.muteMe)return "onMe";
+  return "none";
+}
+function __muteByMeLocked(){return !!state.muteByMe;}  /* TA 被我禁，TA 发不出 */
+function __muteOnMeLocked(){return !!state.muteMe;}   /* 我被 TA 禁，我发不出 */
+function __mutePersist(){
+  try{state.muteBacklogMe=Array.isArray(state.muteBacklogMe)?state.muteBacklogMe:[];save();}catch(_){}
+}
+/* 同步聊天页 UI：输入拦截、发送钮；禁言提示走聊天流居中 sys，不再占用顶栏胶囊 */
+function __applyMuteUI(){
+  var dir=__muteDir();
+  var inp=$("msg-input"),wrap=inp?inp.closest(".input-wrap"):null,send=$("btn-send");
+  var onMe=dir==="onMe";
+  if(inp){inp.disabled=onMe;inp.placeholder=onMe?"TA 已把你禁言，无法发送":"可按住 转文字";}
+  if(wrap)wrap.classList.toggle("locked",onMe);
+  if(send)send.classList.toggle("disabled",onMe);
+  var st=$("top-status-partner");
+  if(st){st.innerHTML="";st.classList.remove("on","has-mute");}
+}
+/* 被禁言期间被拦住的我方消息，暂存到 backlog，解禁后补发 */
+function __muteQueueMe(text){try{state.muteBacklogMe.push(text);__mutePersist();}catch(_){}}
+/* 解禁后补发 */
+function __muteReleaseBacklog(dir){
+  if(dir==="byMe"){
+    var pool=(typeof cardPool==="function")?cardPool():[];
+    var picks=[];
+    var n=1+Math.floor(Math.random()*3);
+    for(var i=0;i<n&&pool.length;i++){var c=pool[Math.floor(Math.random()*pool.length)];if(c&&c.text)picks.push(c.text);}
+    picks.forEach(function(text,k){
+      setTimeout(function(){var id=pushMsg("partner","text",text);try{__appendChatMsg(id);}catch(e){renderChat();}save();},320*(k+1));
+    });
+  }else if(dir==="onMe"){
+    var bk=(state.muteBacklogMe||[]).slice();
+    state.muteBacklogMe=[];__mutePersist();
+    bk.forEach(function(text,k){
+      setTimeout(function(){var id=pushMsg("me","text",text,{catchup:true});try{__appendChatMsg(id);}catch(e){renderChat();}save();},320*(k+1));
+    });
+  }
+}
+function __setMuteByMe(){
+  state.muteByMe=true;state.muteMe=false;state.muteAskPending=false;__mutePersist();
+  __applyMuteUI();
+  var id=pushMsg("partner","sys","TA 已被你禁言，暂时发不出消息");
+  try{__appendChatMsg(id);}catch(e){renderChat();}
+  save();
+}
+function __releaseByMe(){
+  state.muteByMe=false;__mutePersist();
+  __muteReleaseBacklog("byMe");
+  __applyMuteUI();
+  var id=pushMsg("me","sys","禁言已解除");
+  try{__appendChatMsg(id);}catch(e){renderChat();}
+  save();
+}
+/* onMe 请求解除：按拒绝概率拒绝；同意则解禁并补发；结果走弹窗 */
+function __muteModal(title,sub,buttons){
+  var m=document.getElementById("mute-modal");
+  if(!m){
+    m=document.createElement("div");
+    m.id="mute-modal";m.className="mt-modal";
+    m.innerHTML='<div class="mt-dialog" id="mute-dialog"></div>';
+    document.body.appendChild(m);
+  }
+  var d=document.getElementById("mute-dialog");
+  var html='<div class="mt-dtitle">'+title+'</div>';
+  if(sub)html+='<div class="mt-dsub">'+sub+'</div>';
+  html+='<div class="mt-drow">';
+  buttons.forEach(function(b,i){html+='<button class="'+b.cls+'" data-mi="'+i+'" type="button">'+b.label+'</button>';});
+  html+='</div>';
+  d.innerHTML=html;
+  m.classList.add("show");
+  Array.prototype.forEach.call(d.querySelectorAll("button"),function(btn){
+    btn.addEventListener("click",function(){
+      var b=buttons[Number(btn.getAttribute("data-mi"))];
+      if(b&&b.act)b.act();
+    });
+  });
+}
+function __muteModalClose(){var m=document.getElementById("mute-modal");if(m)m.classList.remove("show");}
+function __requestUnmute(){
+  var rej=Math.min(100,Math.max(0,Number(state.settings.muteRejectProb)||0));
+  if(Math.random()*100<rej){
+    __muteModal("TA 拒绝了","再等等吧，过一会儿可以再请求一次。",[
+      {cls:"pri",label:"知道了",act:function(){__muteModalClose();}}
+    ]);
+    var id=pushMsg("partner","sys","TA 拒绝了解除禁言，再等等吧");
+    try{__appendChatMsg(id);}catch(e){renderChat();}
+  }else{
+    state.muteMe=false;__mutePersist();
+    __muteReleaseBacklog("onMe");
+    __applyMuteUI();
+    var id2=pushMsg("me","sys","禁言已解除");
+    try{__appendChatMsg(id2);}catch(e){renderChat();}
+    __muteModal("已解除禁言","TA 把你放出来了，刚想说的话已经补上来了。",[
+      {cls:"pri",label:"好",act:function(){__muteModalClose();}}
+    ]);
+  }
+  save();
+}
+/* byMe：TA 被我禁后来请求解除，弹确认窗（同意 / 拒绝） */
+function __partnerAskRelease(){
+  if(!__muteByMeLocked()||state.muteAskPending)return;
+  state.muteAskPending=true;__mutePersist();
+  __muteModal("TA 请求解除禁言","TA 想重新和你说话，要放 TA 出来吗？",[
+    {cls:"ghost",label:"再禁一会儿",act:function(){
+      state.muteAskPending=false;__mutePersist();__muteModalClose();
+      var id=pushMsg("partner","sys","你拒绝了 TA 的解除请求");
+      try{__appendChatMsg(id);}catch(e){renderChat();}save();
+    }},
+    {cls:"pri",label:"同意解除",act:function(){
+      state.muteAskPending=false;__mutePersist();
+      __releaseByMe();__muteModalClose();
+    }}
+  ]);
+}
+/* TA 主动禁言我（由对方调度入口掷 muteMeProb 触发） */
+function __partnerMuteMe(){
+  if(state.muteByMe||state.muteMe)return;
+  state.muteMe=true;__mutePersist();
+  __applyMuteUI();
+  var id=pushMsg("partner","sys","TA 已把你禁言");
+  try{__appendChatMsg(id);}catch(e){renderChat();}
+  save();
+}
 function markRead(){
   let ch=false;
   state.messages.forEach(m=>{if(m&&m.from==="me"&&m.read!==true){m.read=true;ch=true;}});
@@ -19068,6 +19379,7 @@ function clearNoReply(mid){
 }
 function sendMyText(){
   const inp=$("msg-input");const t=inp.value.trim();if(!t)return;
+  if(__muteOnMeLocked()){__muteQueueMe(t);inp.value="";return;}
   const _id=pushMsg("me","text",t,{quoteId:quoteTarget});
   inp.value="";clearQuote();
   try{state.draftText="";localStorage.removeItem("draft.v1");}catch(e){}
@@ -19581,6 +19893,11 @@ var __rpeLastRun=0;
 function randomPartnerEvents(){
   /* 进入聊天页但用户还没点屏幕：不触发拍一拍/来电/邀请等随机事件 */
   if(window.__curView==="view-chat"&&!window.__chatUserActed)return;
+  /* 禁言：TA 被我禁则 TA 一切随机事件压下；未被禁时掷 TA 主动禁言我概率 */
+  if(__muteByMeLocked())return;
+  var _pm=Math.min(100,Math.max(0,Number(state.settings.muteMeProb)||0));
+  if(Math.random()*100<_pm){__partnerMuteMe();}
+  if(__muteOnMeLocked())return;
   try{
     var now=Date.now();
     var gap=Math.max(60000,(Number(state.settings.socialMsgMin)||1)*60000);
@@ -19618,6 +19935,15 @@ function scheduleActiveMsg(){
   // 聊天主动消息：完全关闭后重新打开不补发，只按设定间隔从现在开始计
   try{lastActiveMsgTime=Date.now();state.settings.lastActiveTime=lastActiveMsgTime;save();}catch(e){}
   const tick=()=>{
+    if(__muteByMeLocked()){
+      /* 我禁着 TA：TA 按设定概率来请求解除，弹确认窗（同意/拒绝） */
+      var _ask=Math.min(100,Math.max(0,Number(state.settings.muteAskProb)||0));
+      if(!state.muteAskPending && Math.random()*100<_ask){try{__partnerAskRelease();}catch(_){}}
+      activeMsgTimer=setTimeout(tick,Math.max(30000,Math.round(rand(mn*60000,mx*60000))));return;
+    }
+    if(__muteOnMeLocked()){
+      activeMsgTimer=setTimeout(tick,Math.max(30000,Math.round(rand(mn*60000,mx*60000))));return;
+    }
     const n=1+Math.floor(Math.random()*2); // 补发 1~2 条
     let got=false;
     const _ids=[];
@@ -19785,8 +20111,9 @@ function catchUpSocial(){
       if(!cards||!cards.length)continue;
       var _rp=__partnerRepostPayload(cards);
       var _pp=_rp||{text:joinCards(cards)};
-      if(!String(_pp.text||"").trim()&&!_pp.img&&!_pp.repostOf)continue;
-      var _newNm={id:uid(),from:"partner",text:_pp.text,img:_pp.img||"",repostOf:_pp.repostOf,likes:[],comments:[],time:mt[i],unread:true,unreadKind:"post"};
+      if(!_rp){try{var _shot2=__momentShotPayload();}catch(_eShot2){}if(_shot2)_pp={text:_shot2.text,shot:_shot2.shot};}
+      if(!String(_pp.text||"").trim()&&!_pp.img&&!_pp.repostOf&&!_pp.shot)continue;
+      var _newNm={id:uid(),from:"partner",text:_pp.text,img:_pp.img||"",repostOf:_pp.repostOf,shot:_pp.shot||undefined,likes:[],comments:[],time:mt[i],unread:true,unreadKind:"post"};
       state.moments.push(_newNm);
       try{__partnerFavChance(_newNm);}catch(_eFavCatch){}
       newM++;momAdd++;changed=true;
@@ -20427,6 +20754,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 let replyTimers=[];
 function scheduleReply(){
   // 每条消息独立安排一次回复，互不取消 → 发几条回复几条（1:1，聊天每发必回）
+  if(__muteByMeLocked())return;
   if(!state.settings.autoReply)return;
   /* 配了自己的 API 就走真实模型；没配/调用失败自动回退字卡，聊天不会卡住。 */
   try{if(!window.__e11ApiFallingBack&&window.__e11ApiSchedule&&window.__e11ApiReady&&window.__e11ApiReady()){if(window.__e11ApiSchedule())return;}}catch(_eApi){}
@@ -23742,6 +24070,7 @@ function bindSetting(){
   $("set-reply-times").value=state.settings.replyTimes;
   $("set-tp-lock-prob").value=state.settings.tpLockProb;
   $("set-tp-agree-prob").value=state.settings.tpAgreeProb;
+  $("set-tp-ask-prob").value=state.settings.tpAskProb;
   $("set-diary-lock-prob").value=state.settings.diaryLockProb;
   $("set-diary-agree-prob").value=Math.min(100,Math.max(0,100-(Number(state.settings.diaryAgreeProb)||0)));
   try{applyEmojiSize();}catch(e){}
@@ -23814,6 +24143,7 @@ function bindSetting(){
   $("set-prob-note").value=state.settings.socialProbNote;
   $("set-prob-moments").value=state.settings.socialProbMoments;
   if($("set-prob-repost"))$("set-prob-repost").value=(state.settings.momentRepostProb===undefined?3:state.settings.momentRepostProb);
+  if($("set-prob-shot"))$("set-prob-shot").value=(state.settings.momentShotProb===undefined?3:state.settings.momentShotProb);
   if($("set-prob-fav-moment"))$("set-prob-fav-moment").value=(state.settings.momentFavProb===undefined?3:state.settings.momentFavProb);
   if($("set-prob-moment-comment"))$("set-prob-moment-comment").value=state.settings.socialProbMomentComment;
 try{if($("set-prob-emoji-comment"))$("set-prob-emoji-comment").value=Number(state.settings.socialProbEmojiComment||0)||25;}catch(e){}
@@ -23838,6 +24168,9 @@ try{if($("set-prob-emoji-comment"))$("set-prob-emoji-comment").value=Number(stat
     if($("set-prob-recall")){ $("set-prob-recall").disabled=!_ron; $("set-prob-recall").style.opacity=_ron?"":"0.4"; }
   }
   if($("set-prob-read-noreply"))$("set-prob-read-noreply").value=Number(state.settings.readNoReplyProb||0);
+  if($("set-mute-me-prob"))$("set-mute-me-prob").value=(state.settings.muteMeProb===undefined?3:Number(state.settings.muteMeProb));
+  if($("set-mute-reject-prob"))$("set-mute-reject-prob").value=(state.settings.muteRejectProb===undefined?3:Number(state.settings.muteRejectProb));
+  if($("set-mute-ask-prob"))$("set-mute-ask-prob").value=(state.settings.muteAskProb===undefined?3:Number(state.settings.muteAskProb));
   $("set-prob-redpacket").value=state.settings.socialProbRedpacket;
   $("set-prob-survey").value=state.settings.socialProbSurvey;
   $("set-social-msg-min").value=state.settings.socialMsgMin;
@@ -23848,9 +24181,6 @@ try{if($("set-prob-emoji-comment"))$("set-prob-emoji-comment").value=Number(stat
   if($("set-note-max-min"))$("set-note-max-min").value=state.settings.noteMaxMin;
   $("set-active-note-count-min").value=state.settings.activeNoteCountMin;
   $("set-active-note-count-max").value=state.settings.activeNoteCountMax;
-  if($("set-catch-moments"))$("set-catch-moments").value=Number(state.settings.catchMomentsPerHour)||3;
-  if($("set-catch-comment"))$("set-catch-comment").value=Number(state.settings.catchCommentPerHour)||3;
-  if($("set-catch-note"))$("set-catch-note").value=Number(state.settings.catchNotePerHour)||3;
   $("set-active-letter-count-min").value=state.settings.activeLetterCountMin;
   $("set-active-letter-count-max").value=state.settings.activeLetterCountMax;
   $("set-active-moments-count-min").value=state.settings.activeMomentsCountMin;
@@ -24053,6 +24383,7 @@ $("set-partner-name").addEventListener("input",e=>{
 $("set-reply-times").addEventListener("change",e=>{state.settings.replyTimes=Math.max(1,Math.round(Number(e.target.value)||1));e.target.value=state.settings.replyTimes;save();});
 $("set-tp-lock-prob").addEventListener("change",e=>{state.settings.tpLockProb=Math.min(100,Math.max(0,Math.round(Number(e.target.value)||0)));e.target.value=state.settings.tpLockProb;save();});
 $("set-tp-agree-prob").addEventListener("change",e=>{state.settings.tpAgreeProb=Math.min(100,Math.max(0,Math.round(Number(e.target.value)||0)));e.target.value=state.settings.tpAgreeProb;save();});
+$("set-tp-ask-prob").addEventListener("change",e=>{state.settings.tpAskProb=Math.min(100,Math.max(0,Math.round(Number(e.target.value)||0)));e.target.value=state.settings.tpAskProb;save();});
 (function(){var dl=$("set-diary-lock-prob"),da=$("set-diary-agree-prob");
   if(dl)dl.addEventListener("change",e=>{state.settings.diaryLockProb=Math.min(100,Math.max(0,Math.round(Number(e.target.value)||0)));e.target.value=state.settings.diaryLockProb;save();});
   if(da)da.addEventListener("change",e=>{var rej=Math.min(100,Math.max(0,Math.round(Number(e.target.value)||0)));state.settings.diaryAgreeProb=100-rej;e.target.value=rej;save();});
@@ -24093,6 +24424,9 @@ $("sw-recall")&&$("sw-recall").addEventListener("click",function(e){
 bindProbInput("set-prob-read-noreply","readNoReplyProb","对方已读不回概率");
 bindProbInput("set-prob-redpacket","socialProbRedpacket","主动发红包概率");
 bindProbInput("set-prob-survey","socialProbSurvey","主动发问卷概率");
+bindProbInput("set-mute-me-prob","muteMeProb","TA 主动禁言我概率");
+bindProbInput("set-mute-reject-prob","muteRejectProb","拒绝解除禁言概率");
+bindProbInput("set-mute-ask-prob","muteAskProb","TA 请求解除禁言概率");
 $("set-social-msg-min").addEventListener("change",e=>{state.settings.socialMsgMin=Math.max(0,Math.min(1440,Number(e.target.value)||0));if(state.settings.socialMsgMax<state.settings.socialMsgMin){state.settings.socialMsgMax=state.settings.socialMsgMin;$("set-social-msg-max").value=state.settings.socialMsgMax;}e.target.value=state.settings.socialMsgMin;save();scheduleActiveMsg();});
 $("set-social-msg-max").addEventListener("change",e=>{state.settings.socialMsgMax=Math.max(0,Math.min(1440,Number(e.target.value)||0));if(state.settings.socialMsgMax<state.settings.socialMsgMin){state.settings.socialMsgMin=state.settings.socialMsgMax;$("set-social-msg-min").value=state.settings.socialMsgMin;}e.target.value=state.settings.socialMsgMax;save();scheduleActiveMsg();});
 $("set-moments-min-min").addEventListener("change",e=>{state.settings.momentsMinMin=Math.max(1,Math.min(1440,Number(e.target.value)||1));e.target.value=state.settings.momentsMinMin;if(state.settings.momentsMinMax<state.settings.momentsMinMin){state.settings.momentsMinMax=state.settings.momentsMinMin;$("set-moments-max-min").value=state.settings.momentsMinMax;}save();scheduleMoments();});
@@ -24342,7 +24676,7 @@ $("set-letter-catch-max")&&$("set-letter-catch-max").addEventListener("change",e
 $("set-letter-min-sec").addEventListener("change",e=>{state.settings.letterMinSec=Math.max(0,Math.round(Number(e.target.value)||0))*60;if(state.settings.letterMaxSec<state.settings.letterMinSec){state.settings.letterMaxSec=state.settings.letterMinSec;$("set-letter-max-sec").value=Math.round(state.settings.letterMaxSec/60);}e.target.value=Math.round(state.settings.letterMinSec/60);save();try{scheduleLetter();}catch(_){}});
 $("set-letter-max-sec").addEventListener("change",e=>{state.settings.letterMaxSec=Math.max(0,Math.round(Number(e.target.value)||0))*60;if(state.settings.letterMaxSec<state.settings.letterMinSec){state.settings.letterMinSec=state.settings.letterMaxSec;$("set-letter-min-sec").value=Math.round(state.settings.letterMinSec/60);}e.target.value=Math.round(state.settings.letterMaxSec/60);save();try{scheduleLetter();}catch(_){}});
 /* bug2：所有百分比概率输入实时保存，避免失焦前刷新丢失 */
-(function(){const M={"set-reply-prob":"replyProb","set-emoji-prob":"emojiProb","set-emoji-steal-prob":"emojiStealProb","set-reply-letter-prob":"replyLetterProb","set-prob-letter":"socialProbLetter","set-prob-note":"socialProbNote","set-prob-moments":"socialProbMoments","set-prob-moment-comment":"socialProbMomentComment","set-prob-repost":"momentRepostProb","set-prob-fav-moment":"momentFavProb","set-prob-call":"socialProbCall","set-call-miss":"callMissProb","set-call-hang":"callHangProb","set-rp-reject":"rpRejectProb","set-music-invite":"socialProbMusic","set-prob-pat":"socialProbPat","set-prob-redpacket":"socialProbRedpacket","set-prob-survey":"socialProbSurvey","set-draw-decline":"drawDeclineProb","set-draw-invite":"drawInviteProb","set-music-decline":"musicDeclineProb","set-ta-favorite":"socialProbTaFavorite","set-music-req-next":"socialProbMusicNext","set-music-req-pause":"socialProbMusicPause","set-music-req-reserve":"socialProbMusicReserve"};for(const id in M){const el=$(id);if(!el)continue;el.addEventListener("input",()=>{const v=Math.min(100,Math.max(0,Number(el.value)||0));state.settings[M[id]]=v;el.value=v;save();try{if(M[id]==="socialProbLetter")scheduleLetter();}catch(_eSch){}});}})();
+(function(){const M={"set-reply-prob":"replyProb","set-emoji-prob":"emojiProb","set-emoji-steal-prob":"emojiStealProb","set-reply-letter-prob":"replyLetterProb","set-prob-letter":"socialProbLetter","set-prob-note":"socialProbNote","set-prob-moments":"socialProbMoments","set-prob-moment-comment":"socialProbMomentComment","set-prob-repost":"momentRepostProb","set-prob-shot":"momentShotProb","set-prob-fav-moment":"momentFavProb","set-prob-call":"socialProbCall","set-call-miss":"callMissProb","set-call-hang":"callHangProb","set-rp-reject":"rpRejectProb","set-music-invite":"socialProbMusic","set-prob-pat":"socialProbPat","set-prob-redpacket":"socialProbRedpacket","set-prob-survey":"socialProbSurvey","set-draw-decline":"drawDeclineProb","set-draw-invite":"drawInviteProb","set-music-decline":"musicDeclineProb","set-ta-favorite":"socialProbTaFavorite","set-music-req-next":"socialProbMusicNext","set-music-req-pause":"socialProbMusicPause","set-music-req-reserve":"socialProbMusicReserve"};for(const id in M){const el=$(id);if(!el)continue;el.addEventListener("input",()=>{const v=Math.min(100,Math.max(0,Number(el.value)||0));state.settings[M[id]]=v;el.value=v;save();try{if(M[id]==="socialProbLetter")scheduleLetter();}catch(_eSch){}});}})();
 /* v43-126：设置页重新分板块。原来 3 页里“社交”塞了二十多项，
    现在按 基础 / 聊天 / 社交 / 接口 / 外观 / 数据 六页拆分；只移动节点，不重建控件。 */
 (function(){
@@ -24352,13 +24686,13 @@ $("set-letter-max-sec").addEventListener("change",e=>{state.settings.letterMaxSe
     t=String(t||"").replace(/\s+/g," ").trim();
     if(t==="账号"||t==="个人信息"||t==="资料"||t==="系统"||t==="安装到桌面")return 0;
     if(t==="聊天回复"||t==="撤回与已读不回"||t==="贴表情（Tapback）"||t==="通知与后台"||t==="免打扰"||t==="主动发消息")return 1;
-    if(t==="问卷"||t==="红包"||t==="听歌"||t==="画画"||t==="电话"||t==="拍一拍"||t==="音乐账号")return 3;
+    if(t==="问卷"||t==="红包"||t==="听歌"||t==="画画"||t==="电话"||t==="拍一拍"||t==="音乐账号"||t==="禁言")return 3;
     if(t==="自己的 AI 接口"||t.indexOf("自己的云端接口")===0||t.indexOf("语音配置")===0||t.indexOf("语音转文字")===0)return 4;
     if(t==="外观")return 5;
     if(t==="数据管理"||t==="存储空间"||t==="备份与导出"||t==="导入"||t==="清空与危险操作")return 6;
     return 2;
   }
-  var leads=["账号、资料、进站密码、安装与版本","聊天回复、提示音、撤回、通知与免打扰","主页动态、评论、留言与信件","问卷、红包、听歌、画画与电话","AI 接口、云端存档、语音合成与转文字","字体、头像、气泡、主题与透明度","导入导出、自动备份与存储空间"];
+  var leads=["账号、资料、进站密码、安装与版本","聊天回复、提示音、撤回、通知与免打扰","主页动态、评论、留言与信件","问卷、红包、听歌、画画、电话与禁言","AI 接口、云端存档、语音合成与转文字","字体、头像、气泡、主题与透明度","导入导出、自动备份与存储空间"];
   var targets=[];
   for(var i=0;i<7;i++){
     var pg=document.createElement("div");pg.className="set-page";
@@ -25895,7 +26229,9 @@ function __mergeListById(cur,incoming,keyFn){
         if(x.pfavAt&&!old.pfavAt)old.pfavAt=x.pfavAt;
         /* b191：分组合并保留本地排序号；新组没有 ord 时补云端 ord，避免同步后顺序被打乱。 */
         if(x.ord!==undefined&&old.ord===undefined)old.ord=x.ord;
-        if(x.unread&&!old.unread){old.unread=true;old.unreadKind=x.unreadKind||old.unreadKind;}
+        /* 已读不回翻：本机读过的条目 old.unread===false，不能被旧备份/另一台设备的未读标记重新标红；
+           只有老档根本没有 unread 字段（undefined）时才继承 incoming 的未读。 */
+        if(x.unread&&old.unread===undefined){old.unread=true;old.unreadKind=x.unreadKind||old.unreadKind;}
         if(x.read&&!old.read)old.read=true;
       }catch(_eDeepMerge){}
       return;
@@ -26290,16 +26626,6 @@ function __pickLocalFile(accept,onFiles,opts){
   }catch(e){try{toast("打不开文件选择器："+(e&&e.message||e));}catch(_){}}
 }
 window.__pickLocalFile=__pickLocalFile;
-var __btnImportEl=document.getElementById("btn-import");
-if(__btnImportEl)__btnImportEl.addEventListener("click",function(){
-  __pickFile("*/*",function(f){
-    try{toast("已选择："+f.name+"（"+(f.size>1048576?(f.size/1048576).toFixed(1)+"MB":Math.max(1,Math.round(f.size/1024))+"KB")+"）");}catch(_e){}
-    var r=new FileReader();
-    r.onerror=function(){toast("读取备份文件失败，请换一个文件再试");};
-    r.onload=function(){__importBackupText(r.result,f);};
-    r.readAsText(f);
-  });
-});
 $("btn-import-card-json").addEventListener("click",function(){
   __pickFile("*/*",function(f){
     var r=new FileReader();
@@ -26369,6 +26695,16 @@ function __importBackupText(txt,f){
         if(!state.settings)state.settings=_def.settings;
         if(!state.profile)state.profile=_def.profile;
         if(!state.diary)state.diary={pages:{}};
+        /* v237：导入的是用户存档，深浅/主题模式以备份为准。
+           给 skin 打上已迁移标记，启动 migrate 才不会把旧备份里的手动夜间/白天强制重置成跟随系统；
+           并同步深浅小键，避免首帧和落地前读到本机残留的旧深浅。 */
+        try{
+          if(state.skin){
+            state.skin.__sysThemeMigrated=true;
+            try{localStorage.setItem("__theme.v1", state.skin.dark?"dark":"light");}catch(_t1){}
+            try{localStorage.setItem("e11.themeMode.v1", (state.skin.themeMode==="manual")?"manual":"auto");}catch(_t2){}
+          }
+        }catch(_eImportTheme){}
       }catch(_e){}
       // 导入后复位页面二照片框：旧备份里的删除状态/尺寸位置会让照片框消失或错位
       try{
@@ -26794,13 +27130,29 @@ $("qi-close").addEventListener("click",clearQuote);
 /* ===== 视图切换 ===== */
 /* 新留言/信件/主页角标计数（已取消红点，统一改为聊天记录居中提示） */
 /* 用 var 而不是 let：showView 可能在声明执行前被调用，let 会触发 TDZ 报错 */
-var newL=0,newN=0,newM=0,newR=0,newRext=0;
+/* 进入/停留在聊天页=这一屏消息已看过：持久化 seen、清未读、撤掉系统通知。
+   抽成复用函数：进聊天页、回前台兜底、停在聊天页收新消息三处共用，避免某条路径漏清又挂红点。 */
+function __e11MarkChatRead(){
+  try{
+    var _changed=false;
+    (state.messages||[]).forEach(function(m){if(m&&m.from==="partner"){if(m.seen!==true)_changed=true;m.seen=true;m.unread=false;}});
+    if(_changed){try{save();}catch(_){}}
+    try{window.__clearChatNotifications&&window.__clearChatNotifications();}catch(_){}
+  }catch(e){}
+}
+var newL=0,newN=0,newM=0,newR=0,newRext=0,newT=0,newD=0;
 let gbUnread=[]; // 留言板内未读的对方留言/回复 id（仿INS提示条）
 function updateNewBadge(){
   try{newL=unreadLetters();}catch(e){}
   try{var _vm=document.getElementById("view-moments"),_vg=document.getElementById("view-guestbook");
     newM=(_vm&&_vm.classList.contains("open"))?0:(state.moments||[]).filter(function(m){return m&&m.unread&&!m.readAt&&!(window.__e11MomReadHas&&window.__e11MomReadHas(m.id));}).length;
     newN=(_vg&&_vg.classList.contains("open"))?0:(state.guestbook||[]).filter(function(n){return n&&n.from==="partner"&&n.unread;}).length;
+    var _tp=document.getElementById("view-tongpin");
+    var _tpO=!!(_tp&&_tp.classList.contains("open"));
+    newT=_tpO?0:(state.tpTrips||[]).filter(function(t){return t&&t.side==="partner"&&t.unread===true;}).length;
+    var _df=document.getElementById("diary-feed");
+    var _dfO=!!(_df&&_df.classList.contains("show"));
+    newD=_dfO?0:((state.diaryFeed&&state.diaryFeed.entries)||[]).filter(function(e){return e&&e.side==="partner"&&e.unread===true;}).length;
   }catch(e){}
   /* 聊天未读：从消息数据重算，不再只靠运行时 newR++——冷启动/更新后计数才不会归零。
      旧存档消息没有 unread 字段（undefined），天然不算未读，不会把历史消息全标红。 */
@@ -26826,10 +27178,12 @@ function updateNewBadge(){
   setBadge("badge-moments",newM);
   setBadge("badge-letter",newL);
   setBadge("badge-note",newN);
+  setBadge("badge-tongpin",newT);
+  setBadge("badge-diary",newD);
   /* 应用图标红点：iOS/安卓支持 Badging API 时把未读总数同步到桌面图标；
      不支持就静默跳过（老版本 Safari 没有这个接口） */
   try{
-    var _tot=Math.max(0,Number(newR)||0)+Math.max(0,Number(newL)||0)+Math.max(0,Number(newM)||0)+Math.max(0,Number(newN)||0);
+    var _tot=Math.max(0,Number(newR)||0)+Math.max(0,Number(newL)||0)+Math.max(0,Number(newM)||0)+Math.max(0,Number(newN)||0)+Math.max(0,Number(newT)||0)+Math.max(0,Number(newD)||0);
     if(navigator.setAppBadge&&window.__lastAppBadge!==_tot){
       window.__lastAppBadge=_tot;
       if(_tot>0)navigator.setAppBadge(_tot);else if(navigator.clearAppBadge)navigator.clearAppBadge();
@@ -27044,7 +27398,7 @@ function showView(id){
     var _dmv=["view-moments","view-guestbook","view-letters"];
     if(_dmv.indexOf(id)<0&&window.__e11DelMultiReset)window.__e11DelMultiReset();
   }catch(_eDmReset){}
-  try{setTimeout(function(){try{window.__refreshStatusIcons&&window.__refreshStatusIcons();}catch(_eIcoView){}},0);}catch(_eIcoSet){}
+  try{setTimeout(function(){try{if(window.__syncSysBar)window.__syncSysBar();else window.__refreshStatusIcons&&window.__refreshStatusIcons();}catch(_eIcoView){}},0);}catch(_eIcoSet){}
   try{if(id==="view-settings"&&window.__e11ChipSync)window.__e11ChipSync();}catch(_eSetChip){}
   try{var _vt=document.getElementById(id);if(_vt)__cancelViewFade(_vt);}catch(_){}
   /* 切页时把还在倒计时的顶部消息条收掉：避免用户已经点进设置/信件，旧提示还压在上面 */
@@ -27378,12 +27732,7 @@ function showView(id){
     newR=0;newRext=0;updateNewBadge();
     /* 进入聊天页=这一屏的消息已经看过：持久化 seen 并清掉系统通知栏里的旧消息，
        否则退出/更新后同一条还会再弹一次“对方来消息”。 */
-    try{
-      var _seenCh=false;
-      (state.messages||[]).forEach(function(m){if(m&&m.from==="partner"){if(m.seen!==true)_seenCh=true;m.seen=true;m.unread=false;}});
-      if(_seenCh){try{save();}catch(_){}}else{try{save();}catch(_){}}
-      window.__clearChatNotifications&&window.__clearChatNotifications();
-    }catch(_eSeenChat){}
+    try{__e11MarkChatRead();}catch(_eSeenChat){}
     setTimeout(function(){try{__resumePendingInvites();}catch(_eRp){}},420);
     if(window.__chatDirty){window.__chatDirty=false;}
     /* 已经在隐藏态画好了就不再在可见状态重画；只有没准备过才补一次 */
@@ -27435,6 +27784,238 @@ function showView(id){
   $("music-bg-sheet").classList.remove("show");
 }
 function closePlus(){$("plus-overlay").classList.remove("show");window.__plusReturnTo="";}
+/* 感知面板：对方虚拟状态（本地随机，不联网/不申请权限/不出现现实地址） */
+(function(){
+  var SENSE_KEY="e11.sense.v2";
+  var weathers=[
+    ['晴',16,27,'天很晴，阳光暖融融的，想分你一半'],
+    ['多云',13,22,'云慢慢飘着，看久了就想起你'],
+    ['阴',9,17,'天闷闷的，安静下来就想到你'],
+    ['小雨',7,15,'下着小雨，想把伞撑到你那边'],
+    ['晚风',14,20,'晚风凉丝丝的，想把你裹进我怀里'],
+    ['小雪',-2,4,'飘着小雪，想和你一起踩白白的一片'],
+    ['薄雾',11,16,'雾蒙蒙的，隔着雾也想找到你'],
+    ['星光',15,21,'星星一颗一颗亮着，想指给你看'],
+    ['暖阳',12,18,'太阳晒得人很舒服，想指给你看']
+  ];
+  var actives=[
+    ['刚刚在线','on'],['在线','on'],['一直在线','on'],['在等你','on'],
+    ['陪着你','on'],['有空','on'],['随时找我','on'],['看着消息','on'],
+    ['醒着','on'],['在手机旁','on'],['刚拿起手机','on'],['闲着','on'],
+    ['等你发来','on'],['好好的','on'],['顺手回你','on'],
+    ['离开','away'],['暂时不在','away'],['刚走开','away'],['外出中','away'],
+    ['去忙了','away'],['稍后回来','away'],['出门一会儿','away'],['暂时离开','away'],
+    ['不在座位上','away'],['走一会儿就回','away'],['出去一趟','away'],['手机放一边','away'],
+    ['短暂离开','away'],['待会儿回来','away'],
+    ['忙碌','busy'],['在忙','busy'],['忙着呢','busy'],['手头事多','busy'],
+    ['稍等一下','busy'],['在处理事情','busy'],['忙着手头的事','busy'],['被事绊住','busy'],
+    ['待会儿回你','busy'],['事挤在一起','busy'],['在赶进度','busy'],['腾不出手','busy'],
+    ['手头有事','busy'],['忙完再找你','busy']
+  ];
+  var moods=[
+    ['刚想起你，手指停在屏幕上','消息写了一半，又舍不得发'],
+    ['耳机里循环着那首想你的歌','声音留着一点，等你回复'],
+    ['望着窗外出了会儿神','回过神来，又看了看手机'],
+    ['一个人慢慢走着，风很舒服','路过好看的地方都想留给你'],
+    ['翻了几页书，心思却飘到你那','看到一句像你的，就想发给你'],
+    ['有点困了，却还不想结束','想再陪你说一会儿，再说晚安'],
+    ['刚忙完，第一时间就来找你','手头的事一放下，想到的就是你'],
+    ['捧着杯热的，安静坐了一会儿','暖着手，也暖着想你的心'],
+    ['抬头看了很久的云','猜你那边今天是什么天气'],
+    ['随手记着心情，写着写着就写到你','有些话想慢慢说给你听'],
+    ['回到家，先给你报个平安','屋里很静，就差你在'],
+    ['什么也没做，安静想了你一会儿','这种时候时间过得很慢'],
+    ['刚听完一首歌，心里很软','旋律停在想你的那一句'],
+    ['在人群里走着，忽然就想起你','周围都模糊了，只剩你很清楚'],
+    ['做完一件事，松了口气','转头就想跟你说一声'],
+    ['嘴角扬着，自己都没察觉','大概是因为在想你'],
+    ['夜有点深了，想说晚安','又舍不得这么早收尾'],
+    ['心里乱的时候，想到你就安静下来','你像个能落脚的地方'],
+    ['悄悄盼着你下一条消息','对话框开了又合上'],
+    ['今天的事都收拾妥了','剩下的时间想留给你'],
+    ['有点想你，又不太敢先开口','等你先来找我'],
+    ['车上晃着，窗外一帧一帧过','靠着窗，想起你在旁边'],
+    ['风有点凉，裹紧了衣服','想把暖意分你一半'],
+    ['下雨了，听着雨声发怔','这种天气最想待在你身边'],
+    ['抬头看见星星，先想到了你','想拍下来，又怕你那边看不见'],
+    ['有点累，一想到你就缓过来','你是我能歇口气的地方'],
+    ['忽然想听你的声音','字打了又删，还是舍不得发'],
+    ['你说过的那句话，又想起来了','想着想着，笑意上来'],
+    ['翻到以前的聊天记录看了看','那时候就已经很喜欢你了'],
+    ['刚忙完一阵，整个人放空','脑子里第一个冒出来的是你'],
+    ['今天想被人惦记着','哪怕只收到你一句'],
+    ['路过一个很像你的背影','多看了两眼，才发现不是'],
+    ['心里很静，觉得踏实','大概是因为知道你在'],
+    ['夜色落下来，把一天收起来','留下的念头，还是你'],
+    ['把你的小事都记着','记得你说过的喜好，记得你的习惯'],
+    ['隔着距离，也想让你安心','就算不说话，也让你知道我在'],
+    ['有些在意，平时不说','只在轮到你的时候露出来'],
+    ['路上买了杯热的，捧在手里暖','走过的地方都想讲给你听'],
+    ['把今天的事写下来，写着写着想到你','有些话攒着，等见面慢慢说'],
+    ['靠着窗发了很久的呆','回过神才发现又在想你'],
+    ['听一首老歌，想起以前的片段','记忆里有你的部分最清楚'],
+    ['一个人散步，影子被路灯拉长','要是你在旁边就好了'],
+    ['刚把屋子收拾干净','坐下来就觉得少了点什么'],
+    ['手机亮了一下，先看是不是你','不是你的消息，又把屏幕按黑'],
+    ['今天的风很舒服，适合走路','想拉着你慢慢逛一圈'],
+    ['夜里翻来覆去，脑子里都是事','翻到我们的聊天，才算睡着'],
+    ['看到好笑的画面，第一个想分享你','存下来，等你上线就发'],
+    ['把你的喜好一条条记着','记得久了，都成了习惯'],
+    ['安静坐着，心里却很满','大概是因为知道你在'],
+    ['走累了停下来喘气','转头第一个想告诉你'],
+    ['今天也最喜欢你了','这句话只说给你听'],
+    ['牵着你的手就不想松开','走路都想慢一点陪你'],
+    ['想把你圈进我怀里','就安安静静靠着你'],
+    ['靠在你肩上就不想起来','时间慢一点也没关系'],
+    ['想靠着你待一会儿','不用说话，安静着就好'],
+    ['偷偷亲你一下','被发现了也不躲'],
+    ['睡前也想抱着你说晚安','醒来看见你才安心'],
+    ['梦里都出现你的样子','醒了第一个就找你'],
+    ['想把好东西都留给你','你开心我才开心'],
+    ['你在哪，我心就跟到哪','隔着距离也想贴着你'],
+    ['和你待着怎么都不腻','连沉默都觉得甜'],
+    ['攒了一天的话','都想讲给你一个人听'],
+    ['傍晚的光斜进来，落在桌上','想起你那边是不是也这样'],
+    ['喝完最后一口热饮','杯底还留着想你的温度'],
+    ['路上看到一只很乖的小动物','第一反应是拍给你看'],
+    ['今天节奏慢下来了','有空慢慢想你一会儿'],
+    ['把窗帘拉开，天还亮着','想跟你说说今天看到的'],
+    ['耳机摘下来，周围很静','安静里全是等你消息的念头'],
+    ['随手拍了张窗外的天色','构图里总想着你会不会喜欢'],
+    ['忙到这会儿才歇下来','先看一眼你有没有找我'],
+    ['夜里灯光很暖，人也松下来','想把这份安静分你一点'],
+    ['翻到存了很久的一句话','觉得很像你，就留着了'],
+    ['今天走了不少路，脚有点酸','脑子里还在回放跟你说的话'],
+    ['风把头发吹乱了','想着你在的话大概会笑我'],
+    ['杯子里的水凉了又续','等你回复的时间也拉长了'],
+    ['站在路口等红灯','想起上次跟你一起走过的路'],
+    ['把今天的好心情收着','留着见面时慢慢讲给你'],
+    ['手机里存了几张想发你的图','还在挑哪张先给你看'],
+    ['安静翻着我们的对话','一句一句看过去，还是会笑'],
+    ['天色一点点暗下来','心里惦记着你今天累不累'],
+    ['吃完晚饭，慢慢收拾','剩下的时间留给跟你说话'],
+    ['听到一句熟悉的歌词','下意识就想到了你'],
+    ['今天没什么特别的事','只是比平时更想你一点'],
+    ['坐着发了会儿呆','思绪又绕回你身上'],
+    ['把窗户打开透气','风进来，也带着想你的念头'],
+    ['路过便利店，停了一下','想买的东西都想分你一份'],
+    ['今天的晚霞很好看','可惜没法马上指给你看'],
+    ['收拾桌面，翻出一张旧便签','上面记着跟你有关的小事'],
+    ['忙完抬头，天已经黑了','第一反应是跟你道声晚'],
+    ['心里装着事的时候','想到你就觉得轻一点'],
+    ['慢慢喝着水，看窗外','等你的消息，也等夜色上来'],
+    ['今天穿了件舒服的衣服','想着你见了大概会说好看'],
+    ['把声音调低，慢慢听','安静的时候最容易想起你'],
+    ['走在熟悉的路上','每段都能想起跟你聊过的话'],
+    ['手里握着温热的东西','就想把这份暖也递给你'],
+    ['一天快结束了','最想做的还是跟你说说话'],
+    ['没什么由头，就是想你了','这种念头来得很自然'],
+    ['把今天的碎片整理了一下','关于你的那部分留得最久']
+  ];
+  var careWords=[
+    '最惦记的人就是你','回你消息总比别人快半拍','你的小事我都放在心上','看到什么都想第一个告诉你',
+    '睡醒睡前想的都是你','你一不在，就老想找你','说话前先替你想着','隔着距离也把你护着',
+    '在意你今天开不开心','心里给你留了最大的位置','消息一响就盼是你','你随口一句我都记着',
+    '有空就翻我们俩的对话','天冷先怕你冻着','没怎么说，却一直向着你','离多远都把你挂心上'
+  ];
+  var linkWords=[
+    '心贴着心','怎么说都默契','彼此惦记着对方','一想到你就安静下来',
+    '隔着距离也连着心','不用说也懂你','你一安静我就陪着','两个人慢慢靠更近',
+    '待在一起就安心','一个眼神就明白','心里同频想着彼此','隔着距离也互相挂念',
+    '想到一块儿去了','你说半句我接后半句','沉默着也很甜'
+  ];
+  var dirs=['东','南','西','北','东南','东北','西南','西北'];
+  var trends=[['在靠近中','正一点点朝你走过来'],['在远离中','暂时走远一点，还会回来'],['距离稳定','就停在这个位置想着你'],['正在奔赴你','正往你那边赶过来']];
+  var nearLines=[
+    '离你很近，几步路就走到了','就在你附近，拐个弯就到','隔着一条街的距离',
+    '近到能接住你那边吹过来的风','同一片天空下，离你不远','走几条巷子就能见到你',
+    '近得好像下一秒就推门进来','晚一点就能碰面','距离近到心跳都听得见',
+    '就在你身边不远的地方','一伸手好像就能碰到你','隔着一点距离，心贴着你',
+    '晚风都先替我抱你','走到哪儿都想着离你近点','你那边的方向，我一直望着',
+    '几步之遥，随时能见到你','把自己放在你看得见的地方','一个念头就到你那',
+    '在你那边附近，没走远','隔着几条街也惦记着离你近点','只要方向对着你就好',
+    '近到能闻到你那边的味道','隔着距离也记挂着你','你一回头就能看见我'
+  ];
+  var unknownLines=[
+    '距离说不准，但心里一直记挂着你','方位还摸不清，人在往你那靠','说不清多远，反正离不开你附近',
+    '方向模糊了，心先找到你在哪','距离算不明白，离你倒是一直很近','说不上多远，反正一直在你旁边'
+  ];
+  var rnd=function(a){return a[Math.floor(Math.random()*a.length)];};
+  var ri=function(lo,hi){return Math.floor(Math.random()*(hi-lo+1))+lo;};
+  function periodOf(h){
+    if(h>=5&&h<9)return '清晨';
+    if(h>=9&&h<12)return '上午';
+    if(h>=12&&h<14)return '中午';
+    if(h>=14&&h<18)return '下午';
+    if(h>=18&&h<21)return '傍晚';
+    return '夜里';
+  }
+  function loadSaved(){try{return JSON.parse(localStorage.getItem(SENSE_KEY)||"null");}catch(e){return null;}}
+  function saveSaved(o){try{localStorage.setItem(SENSE_KEY,JSON.stringify(o));}catch(e){}}
+  function buildRandom(){
+    var off=ri(-8,8);
+    var w=rnd(weathers), temp=ri(w[1],w[2]), hum=ri(35,80);
+    var bat=ri(12,100), charging=Math.random()<0.4;
+    var careLv=rnd(['偏近','很近','上心']);
+    var link=ri(62,98);
+    var act=rnd(actives), mood=rnd(moods);
+    var unknown=Math.random()<0.15;
+    var distLine,dir,distMeta;
+    if(unknown){distLine=rnd(unknownLines);dir='—';distMeta='方位还没感知到';}
+    else{dir=rnd(dirs);var tr=rnd(trends);distLine=rnd(nearLines);distMeta=tr[1]+' · <b>'+dir+'</b> 方向';}
+    var batLine;
+    if(charging)batLine='充着电，想多陪你聊会儿';
+    else if(bat<20)batLine='快没电了，还舍不得放下手机';
+    else if(bat<60)batLine='还够陪你再聊一阵';
+    else batLine='电量很足，想一直陪着你';
+    return {off:off, wLine:w[3], wMeta:'<b>'+temp+'°</b> '+w[0]+' · 湿度 '+hum+'%',
+      distLine:distLine,dir:dir,distMeta:distMeta,
+      batLine:batLine,batMeta:'<b>'+bat+'%</b> · '+(charging?'充电中':'未充电'),
+      careLine:rnd(careWords),careLv:careLv,
+      linkLine:rnd(linkWords),linkMeta:'两个人之间连着 · <b>'+link+'%</b>',
+      actTxt:act[0],actDot:act[1],moodLine:mood[0],moodSub:mood[1]};
+  }
+  function fill(){
+    var d=loadSaved();
+    if(!d){d=buildRandom();saveSaved(d);}
+    var name=(state.partner&&state.partner.name)||'对方';
+    var handle=(state.profile&&state.profile.partnerHandle)||'';
+    var av=(state.profile&&state.profile.partnerAvatar)||(state.partner&&state.partner.avatar)||'';
+    $("sense-name").textContent=name;
+    $("sense-handle-txt").textContent='@'+(handle||'···');
+    $("sense-status").textContent=d.actTxt;
+    var avImg=$("sense-av-img"), avFb=$("sense-av-fb");
+    if(av){avImg.src=av;avImg.style.display='block';avFb.style.display='none';}
+    else{avImg.style.display='none';avFb.style.display='block';}
+    $("sense-dot").className='sense-dot '+(d.actDot||'on');
+    $("sense-mood-line").textContent=d.moodLine;
+    $("sense-mood-sub").textContent=d.moodSub;
+    var now=new Date(); var p=new Date(now.getTime()+d.off*3600*1000);
+    var hh=p.getHours(), mm=String(p.getMinutes()).padStart(2,'0');
+    var pd=periodOf(p.getHours());
+    var offTxt=d.off===0?('和你同一时间 · '+pd):(d.off>0?'比你快 '+d.off+' 小时 · '+pd:'比你慢 '+Math.abs(d.off)+' 小时 · '+pd);
+    $("sense-time").textContent=String(hh).padStart(2,'0')+':'+mm;
+    $("sense-time-meta").textContent=offTxt;
+    $("sense-weather-line").textContent=d.wLine;
+    $("sense-weather-meta").innerHTML=d.wMeta;
+    $("sense-dist-line").textContent=d.distLine;
+    $("sense-dist-dir").textContent=d.dir;
+    $("sense-dist-meta").innerHTML=d.distMeta;
+    $("sense-bat-line").textContent=d.batLine;
+    $("sense-bat-meta").innerHTML=d.batMeta;
+    $("sense-care-line").textContent=d.careLine;
+    $("sense-care-meta").textContent='在意 · '+d.careLv;
+    $("sense-link-line").textContent=d.linkLine;
+    $("sense-link-meta").innerHTML=d.linkMeta;
+  }
+  function openSense(){fill();$("sense-mask").classList.add('show');}
+  function closeSense(){$("sense-mask").classList.remove('show');}
+  $("plus-sense").addEventListener('click',function(){closePlus();openSense();});
+  $("sense-close").addEventListener('click',closeSense);
+  $("sense-mask").addEventListener('click',function(e){if(e.target.id==='sense-mask')closeSense();});
+  $("sense-shuffle").addEventListener('click',function(){saveSaved(buildRandom());fill();});
+})();
+
 /* 加号里的应用统一记住「回聊天」，每页返回时消费一次；
    主页入口进来的页面没有这个标记，仍按各自原来的返回目标走。 */
 function __plusMark(){window.__plusReturnTo="view-chat";}
@@ -27596,6 +28177,7 @@ __fastTapBtn("btn-plus",()=>{
   window.__plusGhostBlock=1;
   try{clearTimeout(window.__plusGhostT);}catch(_){}
   window.__plusGhostT=setTimeout(function(){window.__plusGhostBlock=0;},900);
+  try{__refreshMutePlus();}catch(_){}
   $("plus-overlay").classList.add("show");
 });
 $("plus-overlay").addEventListener("pointerdown",function(){
@@ -27706,6 +28288,7 @@ $("plus-image").addEventListener("click",()=>{closePlus();window.__nativePick("f
   try{var _imgBtn=$("btn-img");if(_imgBtn)_imgBtn.addEventListener("click",()=>{try{closePlus();}catch(_){}window.__nativePick("file-chat-img");});}catch(_eImg){}
 /* 加号里"主动来消息"：点击只主动发消息（不触发来信/留言/动态） */
 function manualActiveMsg(){
+  if(__muteByMeLocked()){toast("TA 已被你禁言，暂时发不出消息");return;}
   /* 没有任何聊天字卡时不要只显示“正在输入…”然后什么都不发：
      给一个明确提示，用户知道是缺字卡，不是按钮坏了。 */
   try{if(typeof cardPool==="function"&&!(cardPool()||[]).length){toast("还没有聊天字卡，先去字卡板块添加一张");return;}}catch(_){}
@@ -27733,6 +28316,23 @@ $("poke-tab-me").addEventListener("click",()=>{pokeSide="mine";$("poke-tab-me").
 $("poke-tab-partner").addEventListener("click",()=>{pokeSide="partner";$("poke-tab-partner").classList.add("on");$("poke-tab-me").classList.remove("on");renderPokeLib();});
 $("poke-add").addEventListener("click",()=>{const t=($("poke-new").value||"").trim();if(!t)return;pokeLib()[pokeSide].push(t);$("poke-new").value="";save();renderPokeLib();toast("已添加");});
 $("plus-active").addEventListener("click",()=>{closePlus();manualActiveMsg();});
+/* 禁言菜单项：按当前状态切换文案与动作 */
+function __refreshMutePlus(){
+  var dir=__muteDir(),lab=$("plus-mute-lab"),item=$("plus-mute");
+  if(!lab)return;
+  if(dir==="none")lab.textContent="禁言 TA";
+  else if(dir==="byMe")lab.textContent="解除禁言";
+  else lab.textContent="请求解除";
+  if(item)item.classList.toggle("mute-off",dir!=="none");
+}
+$("plus-mute").addEventListener("click",()=>{
+  closePlus();
+  var dir=__muteDir();
+  if(dir==="none"){__setMuteByMe();toast("已禁言 TA");}
+  else if(dir==="byMe"){__releaseByMe();toast("已解除禁言");}
+  else{__requestUnmute();}
+  try{__applyMuteUI();}catch(_){}
+});
 /* 发图片：一次一张，保持原来的大图消息 */
 $("file-chat-img").addEventListener("change",e=>{
   const f=e.target.files[0];if(!f)return;
@@ -34690,6 +35290,40 @@ function __partnerRepostPayload(cards){
     return {text:text,repostOf:target.id,img:""};
   }catch(e){return null;}
 }
+/* 对方动态里截一段真实聊天记录当图：默认 3%，配文从聊天字卡挑；无可截聊天则不出 */
+function __momentShotPayload(){
+  try{
+    var p=Number(state.settings.momentShotProb);
+    if(!isFinite(p)||p<0)p=3;if(p>100)p=100;
+    if(p<=0||Math.random()*100>=p)return null;
+    var raw=(state.messages||[]).filter(function(m){
+      return m&&!m.recalled&&m.type==="text"&&String(m.text||"").trim();
+    }).slice().sort(function(a,b){return (Number(a.time)||0)-(Number(b.time)||0);});
+    if(raw.length<2)return null;
+    var n=Math.min(raw.length,2+Math.floor(Math.random()*3));
+    var start=Math.floor(Math.random()*Math.max(1,raw.length-n+1));
+    var clip=raw.slice(start,start+n).map(function(m){
+      return {from:m.from==="me"?"me":"partner",text:String(m.text||"").trim(),time:Number(m.time)||0};
+    });
+    if(!clip.length)return null;
+    var quote=pickCardsN(1,"chat")[0]||"";
+    if(!quote)quote=pickCardsN(1,"moment")[0]||"";
+    if(!quote)return null;
+    return {shot:clip,text:quote};
+  }catch(e){return null;}
+}
+function __momentShotHTML(shot){
+  var rows=(shot||[]).map(function(m){
+    var side=m.from==="me"?"left":"right";
+    var av="";try{av=__avatarPick(m.from)||"";}catch(_){}
+    var avHtml=av?'<img class="ms-shot-av" src="'+__blobUrl(av)+'" alt="">':'<span class="ms-shot-av ms-shot-av-fb">'+(m.from==="me"?"我":"TA")+'</span>';
+    var b='<div class="ms-shot-b">'+esc(m.text)+'</div>';
+    var t=m.time?'<div class="ms-shot-time">'+fmtTime(m.time)+'</div>':'';
+    var col='<div class="ms-shot-col">'+b+t+'</div>';
+    return '<div class="ms-shot-row '+side+'">'+(side==="left"?avHtml+col:col+avHtml)+'</div>';
+  }).join("");
+  return '<div class="ms-shot">'+rows+'</div>';
+}
 function __momentRepostHTML(m){
   if(!m||!m.repostOf)return "";
   var o=(state.moments||[]).filter(function(x){return x.id===m.repostOf;})[0];
@@ -34709,12 +35343,14 @@ function __momentCardHTML(m){
      四张卡就 7.6MB，innerHTML 解析要 70ms；换成缓存的 blob: 地址后字符串只有几十字节 */
   const img=m.img?'<img class="moment-img" src="'+esc(__blobUrl(m.img))+'" alt="" loading="lazy" decoding="async">':'';
   const repost=__momentRepostHTML(m);
+  const shotBlock=(m.shot&&m.shot.length)?__momentShotHTML(m.shot):'';
+  const shotCaption=m.text?'<div class="moment-caption">'+esc(m.text)+'</div>':'';
   const fwd=m.from==="partner"?'<button class="ma-btn" data-repost="'+m.id+'"><svg class="icon"><use xlink:href="#i-mode-loop"/></svg>转发</button>':'';
   const liked=m.likes&&m.likes.indexOf("me")>-1;
   const likeCnt=(m.likes&&m.likes.length)||0;
   /* v43-183z13：不再生成“回复 XX”横条，回复只靠被点那行的底色和输入框 placeholder 标识 */
   const ciOpen=replyCtx&&replyCtx.momentId===m.id;
-  return '<div class="moment-card" data-id="'+m.id+'" data-side="'+esc(m.from||"me")+'"><div class="moment-head"><img class="mh-av" src="'+__blobUrl(av)+'"'+op+' alt=""><div class="mh-info"><div class="mh-name"'+op+'>'+esc(nm)+'</div><div class="mh-time">'+fmtTime(m.time)+'</div></div>'+__starBtnHTML("moment",m.id,"mstar")+'<button class="mdel" data-mdel="'+m.id+'" title="删除这条动态" aria-label="删除这条动态">×</button></div>'+(m.repostOf?((m.text?'<div class="moment-caption">'+esc(m.text)+'</div>':'')+img+repost):(img+(m.text?'<div class="moment-caption">'+esc(m.text)+'</div>':'')))+'<div class="moment-actions"><button class="ma-btn'+(liked?" liked":"")+'" data-like="'+m.id+'"><svg class="icon" style="fill:'+(liked?"currentColor":"none")+'"><use xlink:href="#i-heart"/></svg>'+(likeCnt?likeCnt:"赞")+'</button><button class="ma-btn" data-cm="'+m.id+'"><svg class="icon"><use xlink:href="#i-reply"/></svg>评论</button>'+fwd+'</div>'+renderComments(m)+'<div class="moment-comment-input'+(ciOpen?'':' hidden')+'" data-ci="'+m.id+'"><input class="text-input" value="'+esc(momentDraft[m.id]||"")+'" placeholder="'+(ciOpen?'回复 '+(replyCtx.name||'')+'…':'评论…')+'" maxlength="40" style="padding:6px 10px;"><button class="mc-emoji-btn" data-memoji="'+m.id+'">😊</button><button class="small-btn" style="padding:6px 12px;" data-csend="'+m.id+'">发送</button></div></div>';
+  return '<div class="moment-card" data-id="'+m.id+'" data-side="'+esc(m.from||"me")+'"><div class="moment-head"><img class="mh-av" src="'+__blobUrl(av)+'"'+op+' alt=""><div class="mh-info"><div class="mh-name"'+op+'>'+esc(nm)+'</div><div class="mh-time">'+fmtTime(m.time)+'</div></div>'+__starBtnHTML("moment",m.id,"mstar")+'<button class="mdel" data-mdel="'+m.id+'" title="删除这条动态" aria-label="删除这条动态">×</button></div>'+(m.repostOf?(shotCaption+img+repost):(shotBlock||img)+shotCaption)+'<div class="moment-actions"><button class="ma-btn'+(liked?" liked":"")+'" data-like="'+m.id+'"><svg class="icon" style="fill:'+(liked?"currentColor":"none")+'"><use xlink:href="#i-heart"/></svg>'+(likeCnt?likeCnt:"赞")+'</button><button class="ma-btn" data-cm="'+m.id+'"><svg class="icon"><use xlink:href="#i-reply"/></svg>评论</button>'+fwd+'</div>'+renderComments(m)+'<div class="moment-comment-input'+(ciOpen?'':' hidden')+'" data-ci="'+m.id+'"><input class="text-input" value="'+esc(momentDraft[m.id]||"")+'" placeholder="'+(ciOpen?'回复 '+(replyCtx.name||'')+'…':'评论…')+'" maxlength="40" style="padding:6px 10px;"><button class="mc-emoji-btn" data-memoji="'+m.id+'">😊</button><button class="small-btn" style="padding:6px 12px;" data-csend="'+m.id+'">发送</button></div></div>';
 }
 /* 只重画一张动态卡片：点赞 / 评论 / 回复都不再整页重绘（动态多的时候这是最卡的一下） */
 window.__refreshMomentCard=function(mid){
@@ -35710,6 +36346,7 @@ function __momentNotice(count){
 window.__momentNotice=__momentNotice;
 function maybePartnerMomentPost(force){
   // 对方主动发新动态：一次触发按设置发 N 条，每条用 1~N 张字卡拼成
+  if(__muteByMeLocked())return;
   if(!force&&!probPct("socialProbMoments"))return;
   const cnt=Math.max(1,Math.round(rand(Number(state.settings.momentBurstMin)||1,Number(state.settings.momentBurstMax)||1)));
   const _used=[];var sent=0;
@@ -35727,10 +36364,11 @@ function maybePartnerMomentPost(force){
     /* 直接落进 state 再渲染：旧写法把这条动态放进 1.2~8 秒后的 setTimeout，
        页面一关/被系统回收，内容就跟着定时器一起丢了，而 lastMomentsTime 已经推进，补发也不会再来。 */
     const _rp=__partnerRepostPayload(cards);
-    const _pp=_rp||{text:joinCards(cards)};
-    if(!String(_pp.text||"").trim()&&!_pp.img&&!_pp.repostOf)continue;
+    let _pp=_rp||{text:joinCards(cards)};
+    if(!_rp){try{var _shot=__momentShotPayload();}catch(_eShot){}if(_shot)_pp={text:_shot.text,shot:_shot.shot};}
+    if(!String(_pp.text||"").trim()&&!_pp.img&&!_pp.repostOf&&!_pp.shot)continue;
     var _nid=uid();
-    var _nObj={id:_nid,from:"partner",text:_pp.text,img:_pp.img||"",repostOf:_pp.repostOf,likes:[],comments:[],time:Date.now(),unread:true,unreadKind:"post"};
+    var _nObj={id:_nid,from:"partner",text:_pp.text,img:_pp.img||"",repostOf:_pp.repostOf,shot:_pp.shot||undefined,likes:[],comments:[],time:Date.now(),unread:true,unreadKind:"post"};
     state.moments.push(_nObj);
     try{__partnerFavChance(_nObj);}catch(_eFavForce){}
     newM++;sent++;
@@ -36983,6 +37621,8 @@ $("btn-tongpin-back").addEventListener("click",function(){showView("view-me");})
       var g=(state.groups||[]).find(function(x){return x&&groupKind(x)==="chat";});
       if(!g){g={id:uid(),name:"默认分组",kind:"chat",ord:0};state.groups.push(g);}
       state.cards.push({id:uid(),groupId:g.id,groupName:g.name,text:t,kind:"chat",__ts:Date.now()});
+      if(!Array.isArray(state.tpNotes))state.tpNotes=[];
+      if(!state.tpNotes.some(function(n){return String(n.text)===t;})){state.tpNotes.push({id:uid(),text:t,side:"me",ts:Date.now()});}
       save();toast("纸条收好了");renderTongpin();close();
     }else{
       var pl=String(place.value||"").trim();
@@ -37012,11 +37652,15 @@ var TP_POOL={
   doings:["写小情诗","晒太阳散步","听老歌发呆","买一杯热饮","翻一本旧书","拍了张天空","给你留了句话","慢慢走回家"],
   reads:["那天你说的那句话，我到现在还记得。","这句话我看了很久。","忽然想起你说过的一句话。"],
   notes:["今天路过那家店，人还是很多，第一反应是拍下来想发给你。","看到这个就想起你。","副歌一出来，就想到你。"],
-  pics:["🌌","🌇","🌸","🐱","☕"]
+  pics:["🌌","🌇","🌸","🐱","☕"],
+  questions:["今天有没有哪一刻，忽然想起我？","现在心里在想谁呀？","你今天开心吗，给自己打几分？","今天过得怎么样，挑一件讲给我听？","现在累不累，要不要歇一会儿？","此刻最想做的一件事是什么？","今天心情是什么颜色的？","有没有什么事，让你今天笑了一下？","现在是安静着，还是有点忙？","今天有没有什么话，一直没说出口？","你觉得我们俩最默契的地方是哪儿？","记得我上次跟你说的那件小事吗？","我们聊过的话里，哪句你记得最久？","第一次注意到我，是因为什么？","我哪个样子，最让你印象深？","我们之间哪个瞬间，你一直留着？","你猜我现在在想什么？","第一反应，你觉得我现在在干嘛？","我说过的喜好里，你记住了几个？","哪句话最像我会说的？","下次见面，你想先带我去哪？","周末想怎么过，想不想带上我？","如果现在能打个电话，你想聊多久？","要是我现在突然出现，你会不会吓一跳？","见面第一件事，你想做什么？","想去的地方里，有没有想和我一起去的？","下次一起吃饭，你想吃什么？","有什么心愿，想留到见面再说？","要是能待一整天，你想怎么安排？","你想把哪个瞬间，一直记到以后？","今天最想跟我分享的一件事是什么？","吃到好吃的，第一反应想分给谁？","今天路过什么，想拍给我看？","最近循环最多的是哪首歌？","今天穿了件什么颜色的衣服？","睡前最想听到我跟你说句什么？","最近有没有藏着没说出口的小心愿？","今天有没有想起什么旧片段？","路上看到什么，会下意识想到我？","现在手边在做什么？","在你心里，我是个什么样的人？","隔着距离，你觉得我们离得近吗？","什么时候会特别想找我说话？","我做什么事，会让你觉得踏实？","你想被我怎么惦记着？","今天也有一点点想我吗？","不用很正式，你现在想对我说什么？","你觉得我们俩，哪里越来越像了？"],
+  gestures:["靠在你肩上歇了一会儿","悄悄捏了捏你的手","把头贴到你那边","抱了你一下，道晚安","偷偷亲了你一下","挨着你坐了一会儿","牵着手走了一段","把你往身边拉了拉","额头抵了抵你","从背后轻轻抱了你"]
 };
 var TP_TPL_DEF=[
   {key:"places",label:"地点"},
-  {key:"doings",label:"在干嘛"}
+  {key:"doings",label:"在干嘛"},
+  {key:"questions",label:"默契问题"},
+  {key:"gestures",label:"小动作"}
 ];
 function ensureTpCards(){
   if(!state.tpCards||typeof state.tpCards!=="object")state.tpCards={};
@@ -37030,7 +37674,7 @@ function _tpChatText(){
 }
 function _tpPool(key){
   /* 地点 / 在干嘛取同频字卡里用户添加的内容；引文 / 纸条取聊天字卡；都为空才用内置兜底 */
-  if(key==="places"||key==="doings"){
+  if(key==="places"||key==="doings"||key==="questions"||key==="gestures"){
     var custom=Array.isArray(state.tpCards&&state.tpCards[key])?state.tpCards[key].filter(function(x){return x&&String(x).trim();}):[];
     return custom.length?custom:TP_POOL[key];
   }
@@ -37056,7 +37700,7 @@ function _tpRandSalt(salt){
   a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;
   return((t^t>>>14)>>>0)/4294967296;
 }
-var _tpLastPick={};var _tpDemoCache=null;
+var _tpLastPick={};var _tpDemoCache=null;var _tpAskReplies={};
 function _tpPick(key){var a=_tpPool(key);if(!a.length)return "";var i=Math.floor(_tpRand()*a.length);if(a.length>1&&_tpLastPick[key]!==undefined&&a[i]===_tpLastPick[key]){i=(i+1)%a.length;}_tpLastPick[key]=a[i];return a[i];}
 /* 同频「停留很久」音乐卡：从本机歌单里抽一首；歌单为空才退回兜底文案 */
 function _tpSong(){
@@ -37113,6 +37757,34 @@ function _tpShotCard(){
     '<div class="tp-shot-quote">'+esc(_tpPick("reads"))+'</div>'+
     '<div class="tp-shot-meta"><span class="tp-chip">停留 '+mins+' 分钟</span><span class="tp-chip">'+_tpTime()+'</span></div>'+
   '</div>';
+}
+/* ===== 同频卡片片段（行程 / 音乐 / 小动作 / 提问 / 纸条） ===== */
+var _tpPinSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c-3.13 0-6-3.13-6-7z"/><circle cx="12" cy="9" r="2.5"/></svg>';
+function _tpTripHtml(place,doing,who,time){
+  var av=(who==="partner")?_tpShotAv("partner"):_tpShotAv("me");
+  return '<div class="tp-card tp-trip"><div class="tp-trip-main"><div class="tp-trip-place">'+_tpPinSvg+esc(place||"")+'</div><div class="tp-trip-what">'+esc(doing||"")+'</div><div class="tp-trip-meta"><span class="tp-chip">'+esc(time||"")+'</span></div></div>'+av+'</div>';
+}
+function _tpSongHtml(name,artist,note){
+  return '<div class="tp-card tp-song"><div class="tp-disc"><span class="tp-disc-ring"></span><span>♪</span></div><div class="tp-song-main"><div class="tp-song-name">'+esc(name||"")+'</div><div class="tp-song-artist">'+esc(artist||"")+'</div><div class="tp-song-note">'+esc(note||"")+'</div></div></div>';
+}
+function _tpGestureHtml(g,time){
+  return '<div class="tp-card tp-gesture"><div class="tp-gesture-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/></svg></div><div class="tp-gesture-main"><div class="tp-gesture-text">'+esc(g||"")+'</div><div class="tp-gesture-sub">'+esc(time||"")+'</div></div></div>';
+}
+function _tpPaperHtml(text,time){
+  return '<div class="tp-paper"><div class="tp-paper-text">'+esc(text||"")+'</div><div class="tp-paper-meta"><span>秘密纸条</span><span>'+esc(time||"")+'</span></div></div>';
+}
+function _tpAskHtml(q,time){
+  var replied=_tpAskReplies[q];
+  var btn=replied?'<button class="tp-ask-btn done" data-ask disabled>已回应</button>':'<button class="tp-ask-btn" data-ask>写句回应</button>';
+  var sub=replied?'已回应 · '+time:'还没回答 · '+time;
+  var done=replied?'<div class="tp-reply-done show"><span class="who">你</span><span class="txt">'+esc(replied)+'</span></div>':'';
+  return '<div class="tp-card tp-ask" data-q="'+esc(q)+'">'+
+    '<div class="tp-ask-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.6-3 4.5"/><circle cx="12" cy="18" r=".5"/></svg></div>'+
+    '<div class="tp-ask-main"><div class="tp-ask-label">TA 想问你</div><div class="tp-ask-q">'+esc(q)+'</div>'+
+    '<div class="tp-ask-sub" data-sub>'+sub+'</div>'+btn+
+    '<div class="tp-reply" data-reply><input type="text" maxlength="60" placeholder="回 TA 一句…" data-reply-input>'+
+    '<div class="tp-reply-actions"><button class="tp-reply-cancel" data-cancel aria-label="取消"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'+
+    '<button class="tp-reply-send" data-send>发</button></div></div>'+done+'</div></div>';
 }
 function renderTpTpl(){
   ensureTpCards();
@@ -37204,38 +37876,52 @@ function __tpEditBannerLine(){
 }
 function renderTongpin(){
   var feed=$("tp-feed");if(!feed)return;
+  try{var _tu=(state.tpTrips||[]).filter(function(t){return t&&t.unread===true;});if(_tu.length){_tu.forEach(function(t){t.unread=false;});try{save();}catch(_s){}newT=0;updateNewBadge();}}catch(_){}
   try{__tpRenderBanner();}catch(_){}
   /* 跨天了就清掉昨天缓存，按新一天重新固化一套 */
   if(_tpSeedDay&&_tpSeedDay!==_tpDayKey()){_tpDemoCache=null;}
   function tpItem(side,inner){return '<div class="tp-item '+side+'"><div class="tp-track"><div class="tp-dot"></div><div class="tp-line"></div></div><div class="tp-body">'+inner+'</div></div>';}
-  var pinSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>';
-  var trips=(Array.isArray(state.tpTrips)?state.tpTrips:[]).slice().sort(function(a,b){return (Number(b.ts)||0)-(Number(a.ts)||0);});
+  var pad2=function(x){return String(x).padStart(2,"0");};
+  var hm=function(min){return pad2(Math.floor(min/60))+":"+pad2(min%60);};
+  function minOfTs(ts){var d=new Date(Number(ts)||Date.now());return d.getHours()*60+d.getMinutes();}
+  function slot(base,spread,salt){return base+Math.floor(_tpRandSalt(salt)*spread);}
   var items=[];
+  /* 真实行程 */
+  var trips=(Array.isArray(state.tpTrips)?state.tpTrips:[]).slice();
   trips.forEach(function(t){
     var _side=(t.side==="partner")?"part":"me";
-    var _av=(t.side==="partner")?_tpShotAv("partner"):_tpShotAv("me");
-    items.push({side:_side, ts:Number(t.ts)||Date.now(), html:tpItem(_side,'<div class="tp-card tp-trip"><div class="tp-trip-main"><div class="tp-trip-place">'+pinSvg+esc(t.place||"")+'</div><div class="tp-trip-what">'+esc(t.doing||"")+'</div>'+(t.card?'<div class="tp-trip-card">“'+esc(t.card)+'”</div>':'')+'<div class="tp-trip-meta"><span class="tp-chip">'+esc(t.time||"")+'</span></div></div>'+_av+'</div>')});
+    var _time=t.time||hm(minOfTs(t.ts));
+    items.push({side:_side, ts:Number(t.ts)||Date.now(), min:minOfTs(t.ts), html:tpItem(_side,_tpTripHtml(t.place,t.doing,t.side,_time))});
+  });
+  /* 真实纸条：直接出现在同频时间线 */
+  var notes=(Array.isArray(state.tpNotes)?state.tpNotes:[]).slice();
+  notes.forEach(function(n){
+    var _m=minOfTs(n.ts);
+    items.push({side:"me", ts:Number(n.ts)||Date.now(), min:_m, html:tpItem("me",_tpPaperHtml(n.text,hm(_m)))});
   });
   var lockProb=Number(state&&state.settings&&state.settings.tpLockProb)||0;
-  /* 默认铺双方演示痕迹流：TA 行程/聊天截图/音乐/等待卡 + 我方占位；自己写的真实行程置顶。
+  var askProb=Number(state&&state.settings&&state.settings.tpAskProb)||0;
+  /* 演示痕迹按概率随机子集出现；同一天内多次进入抽到同一套，跨天刷新。
      仅当显式把 window.__tpDemoFeed 置为 false 时，才退回只显示真实行程 / 空态。 */
   var __demoFeed=(window.__tpDemoFeed!==false);
   if(__demoFeed){
-  if(!Array.isArray(_tpDemoCache)){var demo=[];var _tpNowSong=_tpSong();var _today=Date.now();
+  if(!Array.isArray(_tpDemoCache)){var demo=[];var _nowSong=_tpSong();var _today=Date.now();
   if(_tpRand()*100<lockProb){
-    demo.push({side:'part',ts:_today,html:tpItem('part','<div class="tp-card" data-lock><div class="tp-lock-top"><div class="tp-badge b-soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><div class="tp-lock-info"><div class="tp-lock-title">TA 锁住了这段行程</div><div class="tp-lock-sub">随机锁住 5–6 小时的一个时段，暂时看不到 TA 去了哪、在干嘛</div></div></div><button class="tp-lock-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/></svg>请求查看</button><div class="tp-lock-state">暂时锁住，点铃铛请求查看</div></div>')});
+    demo.push({side:'part',ts:_today,min:7*60+20,html:tpItem('part','<div class="tp-card" data-lock><div class="tp-lock-top"><div class="tp-badge b-soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><div class="tp-lock-info"><div class="tp-lock-title">TA 锁住了这段行程</div><div class="tp-lock-sub">随机锁住 5–6 小时的一个时段，暂时看不到 TA 去了哪、在干嘛</div></div></div><button class="tp-lock-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/></svg>请求查看</button><div class="tp-lock-state">暂时锁住，点铃铛请求查看</div></div>')});
   }
-  demo.push({side:'part',ts:_today,html:tpItem('part','<div class="tp-card tp-trip"><div class="tp-trip-main"><div class="tp-trip-place">'+pinSvg+_tpPick("places")+'</div><div class="tp-trip-what">'+_tpPick("doings")+'</div><div class="tp-trip-meta"><span class="tp-chip">'+_tpTime()+'</span></div></div>'+_tpShotAv("partner")+'</div>')});
-  demo.push({side:'part',ts:_today,html:tpItem('part',_tpShotCard())});
-  demo.push({side:'part',ts:_today,html:tpItem('part','<div class="tp-card tp-song"><div class="tp-disc"><span class="tp-disc-ring"></span><span>♪</span></div><div class="tp-song-main"><div class="tp-song-name">'+(_tpNowSong?esc(_tpNowSong.name):"停在这首歌很久")+'</div><div class="tp-song-artist">'+(_tpNowSong&&_tpNowSong.artist?esc(_tpNowSong.artist):("循环播放 · "+_tpTime()+" 起"))+'</div><div class="tp-song-note">附字卡：'+_tpPick("notes")+'</div></div></div>')});
-  demo.push({side:'me',ts:_today,html:tpItem('me','<div class="tp-card tp-trip"><div class="tp-trip-main"><div class="tp-trip-place">'+pinSvg+_tpPick("places")+'</div><div class="tp-trip-what">'+_tpPick("doings")+'</div><div class="tp-trip-meta"><span class="tp-chip">'+_tpTime()+'</span></div></div>'+_tpShotAv("me")+'</div>')});
-  demo.push({side:'part',ts:_today,html:tpItem('part','<div class="tp-card tp-wait"><div class="tp-badge b-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2h12M6 22h12M7 2c0 5 5 6 5 10s-5 5-5 10M17 2c0 5-5 6-5 10s5 5 5 10"/></svg></div><div class="tp-wait-main"><div class="tp-wait-title"><span class="tp-pulse"></span>在等对方上线</div><div class="tp-wait-sub">已经等了一会儿 · 上线会提醒你</div></div></div>')});
-  demo.push({side:'me',ts:_today,html:tpItem('me','<div class="tp-paper"><div class="tp-paper-clip"><svg viewBox="0 0 24 24" fill="none" stroke="#b6b6bc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16.8 5.2a3.1 3.1 0 0 0-6.2 0v9.4a2.3 2.3 0 0 0 4.6 0V7.4"/><path d="M15.2 7.6v6.9a1.1 1.1 0 0 1-2.2 0V6.6a2.2 2.2 0 0 1 4.4 0v7.9"/></svg></div><div class="tp-paper-text">'+_tpPick("notes")+'</div><div class="tp-paper-meta"><span>秘密纸条</span><span>匿名 · 随机出现在同频</span></div><div class="tp-paper-tape"></div></div>')});
+  if(_tpRandSalt(21)*100<70){var m=slot(8*60,30,22);demo.push({side:'part',ts:_today,min:m,html:tpItem('part',_tpTripHtml(_tpPick("places"),_tpPick("doings"),"partner",hm(m)))});}
+  if(_tpRandSalt(23)*100<55){var m=slot(9*60,40,24);demo.push({side:'part',ts:_today,min:m,html:tpItem('part',_tpShotCard())});}
+  if(_tpRandSalt(25)*100<60){var m=slot(12*60,40,27);var n=3+Math.floor(_tpRandSalt(26)*7);demo.push({side:'part',ts:_today,min:m,html:tpItem('part',_tpSongHtml(_nowSong? _nowSong.name:"停在这首歌很久",_nowSong&&_nowSong.artist?_nowSong.artist:"循环播放","循环到第 "+n+" 遍 · 一直在放"))});}
+  if(_tpRandSalt(28)*100<40){var m=slot(15*60,40,29);demo.push({side:'me',ts:_today,min:m,html:tpItem('me',_tpTripHtml(_tpPick("places"),_tpPick("doings"),"me",hm(m)))});}
+  if(_tpRandSalt(30)*100<35){var m=slot(17*60,30,31);demo.push({side:'part',ts:_today,min:m,html:tpItem('part',_tpGestureHtml(_tpPick("gestures"),hm(m)))});}
+  if(_tpRandSalt(32)*100<askProb){var m=slot(18*60,40,33);var q=_tpPick("questions");demo.push({side:'part',ts:_today,min:m,html:tpItem('part',_tpAskHtml(q,hm(m)))});}
+  if(_tpRandSalt(34)*100<45){var m=slot(20*60,30,35);demo.push({side:'part',ts:_today,min:m,html:tpItem('part',_tpSongHtml("晚安","颜人中","这首是你上次推给 TA 的"))});}
+  if(_tpRandSalt(36)*100<40){var m=slot(22*60,30,37);demo.push({side:'me',ts:_today,min:m,html:tpItem('me',_tpPaperHtml(_tpPick("notes"),hm(m)))});}
     _tpDemoCache=demo;
   }
   items=items.concat(_tpDemoCache);
   }
-  /* 按日期分组倒序，左侧时间线日期点 */
+  /* 按日期分组倒序；同一天内按真实分钟数早→晚正序 */
   var h='';
   if(items.length){
     var groups={},order=[];
@@ -37243,7 +37929,8 @@ function renderTongpin(){
     order.sort(function(a,b){return b-a;});
     var shownYear=null;
     order.forEach(function(k){
-      var g=groups[k],ts=g[0].ts,yr=_tpYear(ts);
+      var g=groups[k].slice().sort(function(a,b){return (a.min||0)-(b.min||0);});
+      var ts=g[0].ts,yr=_tpYear(ts);
       if(yr!==shownYear){h+='<div class="tp-year">'+yr+'</div>';shownYear=yr;}
       h+='<div class="tp-group"><div class="tp-date-col"><div class="tp-date-pill">'+_tpDateLabel(ts)+'</div><div class="tp-axis"></div></div><div class="tp-cards">'+g.map(function(it){return it.html;}).join('')+'</div></div>';
     });
@@ -37252,28 +37939,70 @@ function renderTongpin(){
   }
   feed.innerHTML=h;
   feed.onclick=function(e){
-    var btn=e.target.closest(".tp-lock-btn");if(!btn)return;
-    var card=btn.closest("[data-lock]");if(!card)return;
-    if(card.dataset.state&&card.dataset.state!=="locked")return;
-    card.dataset.state="requested";btn.disabled=true;btn.style.opacity=".6";
-    var st=card.querySelector(".tp-lock-state");if(st)st.textContent="已发出请求，等待 TA 同意";
-    var agreeProb=Number(state&&state.settings&&state.settings.tpAgreeProb)||0;
-    setTimeout(function(){
-      if(Math.random()*100<agreeProb){
-        card.dataset.state="agreed";
-        var trip=document.createElement("div");trip.className="tp-card tp-trip";trip.style.marginTop="12px";
-        trip.innerHTML='<div class="tp-trip-main"><div class="tp-trip-place">'+pinSvg+_tpPick("places")+'</div><div class="tp-trip-what">'+_tpPick("doings")+'</div><div class="tp-trip-meta"><span class="tp-chip">'+_tpTime()+'</span></div></div>'+_tpShotAv("partner");
-        card.appendChild(trip);if(st)st.textContent="已同意，行程已解锁";
-      }else{
-        card.dataset.state="declined";if(st)st.textContent="TA 暂时没同意，再等等看";
+    /* 锁定卡：请求查看 */
+    var lockBtn=e.target.closest(".tp-lock-btn");
+    if(lockBtn){
+      var lcard=lockBtn.closest("[data-lock]");if(!lcard)return;
+      if(lcard.dataset.state&&lcard.dataset.state!=="locked")return;
+      lcard.dataset.state="requested";lockBtn.disabled=true;lockBtn.style.opacity=".6";
+      var lst=lcard.querySelector(".tp-lock-state");if(lst)lst.textContent="已发出请求，等待 TA 同意";
+      var agreeProb=Number(state&&state.settings&&state.settings.tpAgreeProb)||0;
+      setTimeout(function(){
+        if(Math.random()*100<agreeProb){
+          lcard.dataset.state="agreed";
+          var trip=document.createElement("div");trip.className="tp-card tp-trip";trip.style.marginTop="12px";
+          var tm=hm(minOfTs(Date.now()));
+          trip.innerHTML='<div class="tp-trip-main"><div class="tp-trip-place">'+_tpPinSvg+_tpPick("places")+'</div><div class="tp-trip-what">'+_tpPick("doings")+'</div><div class="tp-trip-meta"><span class="tp-chip">'+tm+'</span></div></div>'+_tpShotAv("partner");
+          lcard.appendChild(trip);if(lst)lst.textContent="已同意，行程已解锁";
+        }else{
+          lcard.dataset.state="declined";if(lst)lst.textContent="TA 暂时没同意，再等等看";
+        }
+      },600);
+      return;
+    }
+    /* 提问卡：写句回应 / 取消 / 发送 */
+    var askCard=e.target.closest(".tp-ask");
+    if(!askCard)return;
+    var askBtn=askCard.querySelector("[data-ask]");
+    var cancel=e.target.closest("[data-cancel]");
+    var send=e.target.closest("[data-send]");
+    var reply=askCard.querySelector("[data-reply]");
+    var input=askCard.querySelector("[data-reply-input]");
+    var done=askCard.querySelector("[data-done]");
+    var doneTxt=askCard.querySelector("[data-done-txt]");
+    var sub=askCard.querySelector("[data-sub]");
+    var q=askCard.dataset.q||"";
+    if(askBtn&&e.target.closest("[data-ask]")){if(reply){reply.classList.add("show");}if(input)input.focus();}
+    else if(cancel){if(reply)reply.classList.remove("show");if(input)input.value="";if(askBtn)askBtn.style.display="";}
+    else if(send){
+      var v=String(input&&input.value||"").trim();
+      if(!v){if(input)input.focus();return;}
+      _tpAskReplies[q]=v;
+      if(!done){
+        done=document.createElement("div");done.className="tp-reply-done show";done.setAttribute("data-done","");
+        var who=document.createElement("span");who.className="who";who.textContent="你";
+        doneTxt=document.createElement("span");doneTxt.className="txt";doneTxt.setAttribute("data-done-txt","");
+        done.append(who,doneTxt);
+        var main=askCard.querySelector(".tp-ask-main");if(main)main.appendChild(done);
       }
-    },600);
+      doneTxt.textContent=v;done.classList.add("show");
+      if(reply)reply.classList.remove("show");
+      if(askBtn){askBtn.classList.add("done");askBtn.textContent="已回应";askBtn.disabled=true;askBtn.style.display="";}
+      if(sub){var base=sub.textContent.replace(/^(还没回答|未回答|已回应)\s*·\s*/,"");sub.textContent="已回应 · "+base;}
+    }
   };
+  feed.addEventListener("keydown",function(e){
+    if(e.key==="Enter"&&e.target.matches("[data-reply-input]")){
+      e.preventDefault();
+      var c=e.target.closest(".tp-ask");if(c){var s=c.querySelector("[data-send]");if(s)s.click();}
+    }
+  });
   __tpBindBg();
 }
 /* ===== 同频：TA 定时留下一条新痕迹（本地模拟），弹提醒并计入聊天未读红点 ===== */
 function maybePartnerTongpin(){
   try{
+    if(__muteByMeLocked())return;
     if(!Array.isArray(state.tpTrips))state.tpTrips=[];
     var now=Date.now();
     if(!Number(state.tpNextTpAt))state.tpNextTpAt=now+(3+Math.floor(Math.random()*6))*3600e3;
@@ -37283,14 +38012,14 @@ function maybePartnerTongpin(){
     var _place=_tpPick("places"),_doing=_tpPick("doings");
     var _last=state.tpTrips[state.tpTrips.length-1];
     if(_last&&_last.place===_place&&_last.doing===_doing){_doing=_tpPick("doings");}
-    state.tpTrips.push({id:uid(),side:"partner",place:_place,doing:_doing,time:pad(d.getHours())+":"+pad(d.getMinutes()),ts:now});
+    state.tpTrips.push({id:uid(),side:"partner",place:_place,doing:_doing,time:pad(d.getHours())+":"+pad(d.getMinutes()),ts:now,unread:true});
     save();
     var _tpView=document.getElementById("view-tongpin");
     var _open=!!(_tpView&&_tpView.classList.contains("open"));
     if(_open){try{renderTongpin();}catch(_){}}
     if(!document.hidden){try{toast("TA 更新了同频");}catch(_){}}
-    /* 没在看同频页时，TA 的新同频计入聊天未读红点（对齐红包/问卷/日记） */
-    if(!_open){try{newRext++;updateNewBadge();}catch(_){}}
+    /* 没在看同频页时，TA 的新同频由同频角标 unread 字段驱动（不再并入聊天未读） */
+    if(!_open){try{updateNewBadge();}catch(_){}}
   }catch(_eTpTick){}
 }
 setInterval(function(){try{maybePartnerTongpin();}catch(_){}},30000);
@@ -37463,29 +38192,6 @@ function renderCalendarPage(){
     if(dlike)dlike.classList.toggle("on",!!dp.diaryLike);
     if(dstar)dstar.classList.toggle("on",!!dp.diaryStar);
   }catch(_){}
-  try{
-    var now=new Date();
-    var y=now.getFullYear(),m=now.getMonth(),d=now.getDate();
-    if($("cal-day"))$("cal-day").textContent=String(d);
-    var sig=y+"-"+(m+1)+"-"+d;
-    if(window.__calSig!==sig){
-      window.__calSig=sig;
-      if($("cal-lunar"))$("cal-lunar").textContent=__calLunarText(now);
-      if($("cal-week"))$("cal-week").textContent="周"+"日一二三四五六".charAt(now.getDay());
-      if($("cal-month"))$("cal-month").textContent=__CAL_MONTH[m];
-      var first=new Date(y,m,1).getDay(),prevLast=new Date(y,m,0).getDate(),daysIn=new Date(y,m+1,0).getDate();
-      var html="";
-      for(var i=0;i<42;i++){
-        var n=i-first+1,cls="cal-cell";
-        if(n<=0){html+='<div class="'+cls+' other">'+(prevLast+n)+'</div>';continue;}
-        if(n>daysIn){html+='<div class="'+cls+' other">'+(n-daysIn)+'</div>';continue;}
-        if(i%7===0)cls+=" sun";
-        if(n===d)cls+=" today";
-        html+='<div class="'+cls+'">'+n+'</div>';
-      }
-      if($("cal-grid"))$("cal-grid").innerHTML=html;
-    }
-  }catch(e){}
 }
 window.__calRender=renderCalendarPage;
 (function(){
@@ -40257,14 +40963,6 @@ try{sessionStorage.setItem("elevenSiteOpen","1");}catch(e){}
       if(_abX)_abX.onclick=_close;
     });
   }catch(e){}
-  var _ps=document.getElementById("plus-search");
-  if(_ps)_ps.addEventListener("click",function(e){
-    e.stopPropagation();
-    try{if(typeof closePlus==="function")closePlus();else document.getElementById("plus-sheet").classList.remove("show");}catch(_){}
-    var ov=document.getElementById("search-overlay");if(ov)ov.classList.add("show");
-    try{window.__e11PushSub&&window.__e11PushSub("search");}catch(_){}
-    setTimeout(function(){var i=document.getElementById("search-input");if(i)i.focus();},240);
-  });
   var _srx=document.getElementById("search-back");
   if(_srx)_srx.addEventListener("click",function(){document.getElementById("search-overlay").classList.remove("show");try{window.__e11ClearSub&&window.__e11ClearSub();}catch(_){}});
   var _srov=document.getElementById("search-overlay");
@@ -44716,13 +45414,16 @@ body.ui-dark #view-music-home.myh-bg-light{--myh-ink:#f2f2f7;--myh-sub:rgba(235,
       {t:"撤回",ids:["#sw-recall","#set-prob-recall"]},
       {t:"已读不回",ids:["#set-prob-read-noreply","#sw-read-noreply-tag"]}
     ]);
+    splitGroup(panes.fun,"set-mute-me-prob",[
+      {t:"禁言",ids:["#set-mute-me-prob","#set-mute-reject-prob","#set-mute-ask-prob"]}
+    ]);
     /* 社交与动态 */
     splitGroup(panes.social,"set-prob-reply-comment",[
       {t:"主页回复",ids:["#set-prob-reply-comment","#set-replyc-min-min","#set-replyc-max-min"]},
       {t:"主页回复内容",ids:["#set-replyc-card-min","#set-replyc-card-max","#set-replyc-n-min","#set-replyc-n-max","#sw-card-join-sym"]}
     ]);
     splitGroup(panes.social,"set-prob-moments",[
-      {t:"主动发动态",ids:["#set-prob-moments","#set-prob-repost","#set-prob-fav-moment"]},
+      {t:"主动发动态",ids:["#set-prob-moments","#set-prob-repost","#set-prob-shot","#set-prob-fav-moment"]},
       {t:"发布节奏",ids:["#set-moments-min-min","#set-moments-max-min"]},
       {t:"每条动态",ids:["#set-active-moments-count-min","#set-active-moments-count-max","#set-moment-burst-min","#set-moment-burst-max","#set-catch-moments-per-hour"]}
     ]);
@@ -45353,6 +46054,7 @@ body.ui-dark #view-music-home.myh-bg-light{--myh-ink:#f2f2f7;--myh-sub:rgba(235,
   }
   function open(){
     init();openState=true;hydrateFeedDb();composeOpen=false;q='';likedOnly=false;monthOnly=false;
+    try{var _du=((state.diaryFeed&&state.diaryFeed.entries)||[]).filter(function(e){return e&&e.unread===true;});if(_du.length){_du.forEach(function(e){e.unread=false;});newD=0;persistNow();updateNewBadge();}}catch(_){}
     /* 记住从哪进来：从桌面第二页进就回桌面，从聊天加号进就回聊天。 */
     try{window.__feedFrom=window.__curView||"view-me";}catch(_){window.__feedFrom="view-me";}
     if($('df-search'))$('df-search').value='';
@@ -45413,7 +46115,7 @@ body.ui-dark #view-music-home.myh-bg-light{--myh-ink:#f2f2f7;--myh-sub:rgba(235,
     if(f.nextPartnerAt&&now()>=f.nextPartnerAt){
       var txt=partnerText();
       if(txt){
-        add('partner',txt,MOODS[rnd(0,MOODS.length-1)].e,[],{secret:secretFlag()});
+        add('partner',txt,MOODS[rnd(0,MOODS.length-1)].e,[],{secret:secretFlag(),unread:true});
         toastIt=true;
       }
       schedulePartner();
@@ -45423,8 +46125,8 @@ body.ui-dark #view-music-home.myh-bg-light{--myh-ink:#f2f2f7;--myh-sub:rgba(235,
       persistNow();
       if(openState)render();
       if(toastIt&&!document.hidden){try{toast('TA 更新了日记');}catch(_){}}
-      /* 没在看日记页时，TA 的新日记计入聊天未读红点（对齐红包/问卷） */
-      if(toastIt&&!openState){try{newRext++;updateNewBadge();}catch(_){}}
+      /* 没在看日记页时，TA 的新日记由日记角标 unread 字段驱动（不再并入聊天未读） */
+      if(toastIt&&!openState){try{updateNewBadge();}catch(_){}}
     }
     /* 本地演示：我的私密日记，TA 会随机发起查看申请，挂起等我在日记里处理 */
     var reqMade=false;
@@ -45592,14 +46294,7 @@ body.ui-dark #view-music-home.myh-bg-light{--myh-ink:#f2f2f7;--myh-sub:rgba(235,
       if(out.filter(Boolean).length<list.length)toast('有照片没读出来，换一张试试');
     });
   });
-  /* 加号入口 */
-  var _pd=document.getElementById('plus-diary-feed');
-  if(_pd)_pd.addEventListener('click',function(e){
-    e.preventDefault();e.stopPropagation();
-    if(window.__plusGhostBlock||Date.now()<(window.__plusGuardUntil||0))return;
-    try{closePlus();}catch(_){}
-    setTimeout(open,20);
-  });
+  /* 加号入口（旧 diary-feed 入口已移除） */
   window.__diaryFeedOpen=open;
   window.__diaryFeedClose=close;
   window.__diaryFeedCheck=check;
