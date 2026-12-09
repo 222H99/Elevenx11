@@ -378,7 +378,7 @@ try{window.__iosConfirm=__iosConfirm;}catch(e){}
 })();
 </script>
 <script>
-window.__E11_BUILD="2026-12-09v265r21-003415";
+window.__E11_BUILD="2026-12-09v265r28-212034";
 /* b146：在任何 showView 覆盖之前，先把“上次退出时停留的页面”记下来。
    否则启动流程会先写一次 view-me，等 __bootView 再读时已经变成主页了。 */
 try{
@@ -1687,7 +1687,7 @@ document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="app-build" content="2026-12-09v265r21-003415">
+<meta name="app-build" content="2026-12-09v265r28-212034">
 <style id="global-fs">/* ===== 全局字号：设置里的「字体大小」作用于全站所有文字 ===== */
 body{font-size:calc(16px * var(--fs));}body.fs-1 .top-caret,
 body.fs-2 .top-caret,
@@ -2372,7 +2372,7 @@ html.kb-typing #rotate-guard,html.kb-typing body #rotate-guard{display:none!impo
    固定 dock 仍按真实可视视口贴底，不会被浏览器条压住。 */
 html,body{height:100%;height:100lvh;min-height:100lvh;background:var(--bg,#fafafa);}@media (max-width:699px),(pointer:coarse){/* 背景仍铺满 large viewport（填满底部系统栏），但 app 自身跟真实动态视口走。
      键盘弹起时 app 正常收矮，输入栏不会被钉在 852 的高度上。 */
-  .app{height:100%;height:100dvh!important;min-height:0!important;max-height:100dvh!important;}
+  .app{height:100%;height:var(--e11-app-h,100dvh)!important;min-height:0!important;max-height:var(--e11-app-h,100dvh)!important;}
 }
 </style>
 <style id="__ipad_css">/* v43-236b30：iPad 专用覆盖（放在最后，压过手机尺寸规则） */
@@ -2550,6 +2550,9 @@ body.e11-custom-accent:not(.chat-theme-wechat):not(.chat-theme-ig):not(.chat-the
 #cp2-block-chat,#cp2-block-photo{border-radius:var(--e11-card-r)!important;}
 /* 第一页不再被 margin-top:auto 顶到容器底部，避免图标被固定 Dock 压住/重叠 */
 #me-page-1 .me-showcase{margin-top:14px!important;}
+/* r27：主页一/情侣页底部要留出悬浮 Dock 的净空，否则最后一行图标正好压进 Dock 里
+   （真机截图里「信箱/留言」被 Dock 盖住就是这个原因）。--e11-dock-clear 由脚本按实测 Dock 高度写入。 */
+#me-page-1 .me-page-inner,#me-page-2 .me-page-inner,#me-page-3 .me-page-inner{padding-bottom:calc(var(--e11-dock-clear,96px) + 8px)!important;}
 #me-page-1 .me-page-inner{justify-content:flex-start!important;}
 /* 第一页编辑条：贴顶后压成一行，别在大图上堆两排 */
 #me1-bar{gap:6px!important;max-width:none!important;padding:6px 8px!important;flex-wrap:nowrap!important;}
@@ -9381,7 +9384,8 @@ function dbSet(k,v,ms){return new Promise((res,rej)=>{
   function fin(ok,e){if(done)return;done=true;if(timer)clearTimeout(timer);ok?res():rej(e||new Error("idb-write"));}
   /* 写事务同样可能被系统回收，不能只等 oncomplete，否则备份/存档会一直“保存中”。
      v44-236b139：恢复整份 1000+ 条带图存档时需要更长的写窗口，调用方可传毫秒数。 */
-  timer=setTimeout(function(){fin(false,new Error("idb-write-timeout"));},ms||8000);
+  /* r25：几十 MB 的主档一次写不完 8 秒，按 key 放宽；否则会出现「导入/保存超时，图片少了」 */
+  timer=setTimeout(function(){fin(false,new Error("idb-write-timeout"));},ms||(k==="state"?30000:8000));
   try{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).put(v,k);tx.oncomplete=function(){fin(true);};tx.onerror=function(){fin(false,tx.error);};tx.onabort=function(){fin(false,tx.error||new Error("idb-abort"));};}catch(e){fin(false,e);}
 });}
 /* 导入/恢复必须等数据库真正打开：页面刚开就选文件时 db 可能还没 ready，
@@ -11016,7 +11020,7 @@ window.__e11CardsBakSave=function(st){
         localStorage.setItem(window.__E11_CARDS_BAK_KEY,JSON.stringify(lean));
       }catch(_eL2){}
     }
-    try{if(typeof __whenDb==="function")__whenDb(function(){try{dbSet("e11.cardsBakDup.v1",out,2000);}catch(_eD){}});}catch(_eDw){}
+    try{if(typeof __whenDb==="function")__whenDb(function(){try{if(window.__e11Importing)return;dbSet("e11.cardsBakDup.v1",out,8000).catch(function(){});}catch(_eD){}});}catch(_eDw){}
     return true;
   }catch(_){return false;}
 };
@@ -11689,7 +11693,7 @@ function __userLookWrite(){
     var up=null;try{up=JSON.parse(localStorage.getItem("uiPrefs.v1")||"null");}catch(_){up=null;}
     var _look={ts:Date.now(),settings:ss,skin:sk,prefs:up};
     localStorage.setItem("e11.userLook.v1",JSON.stringify(_look));
-    try{__whenDb(function(){try{dbSet("e11.lookDup.v1",_look,2000);}catch(_eLookDup){}});}catch(_eLookDupW){}
+    try{__whenDb(function(){try{if(window.__e11Importing)return;dbSet("e11.lookDup.v1",_look,8000).catch(function(){});}catch(_eLookDup){}});}catch(_eLookDupW){}
   }catch(_eULW){}
 }
 function __userLookRestore(){
@@ -11765,7 +11769,7 @@ function __settingsBackup(force){
     });
     var obj={ts:_ts,settings:ss,skin:ks,skinTs:_kts,music:mus,local:1};
     localStorage.setItem("e11.settings.v1",JSON.stringify(obj));
-    try{__whenDb(function(){try{dbSet("e11.setDup.v1",obj,2000);}catch(_eSetDup){}});}catch(_eSetDupW){}
+    try{__whenDb(function(){try{if(window.__e11Importing)return;dbSet("e11.setDup.v1",obj,8000).catch(function(){});}catch(_eSetDup){}});}catch(_eSetDupW){}
     try{__userLookWrite();}catch(_eULW2){}
   }catch(_){}
 }
@@ -12031,6 +12035,11 @@ function __prefReapplyAll(){
 }
 
 function save(){
+  /* r22：全量导入期间禁止任何自动保存。
+     以前导入把大档写库是异步的（几 MB 要一两秒），这段时间里后台的 1.2 秒自动保存
+     还在拿「导入前的空内存档」往同一个库写，最后写进去的是空档：
+     表现就是「导入后聊天/信件/留言/动态全没了，只剩日记」。 */
+  if(window.__e11Importing)return;
   /* b144：启动时发现当前库只剩默认档、正在从旧库/备份接回数据期间，禁止任何自动保存，
      否则默认档会带着新的时间戳先写进去，把刚要接回来的整份数据顶掉。 */
   if(window.__e11BootRescuing)return;
@@ -13941,6 +13950,71 @@ async function init(){
         }catch(_eVisCJ){}
       }catch(_eLateSLogSet){}
       window.__stateReady=1;window.__e11DataReady=1;try{window.__e11BootLoading=0;}catch(_eBootLoad1){}
+      /* r22：导入后的启动自愈。导入时在库里留了一份 importPend，
+         这次启动如果发现主档比它少（聊天/信件/留言/动态/日记任一），就把缺的按 id 并回来，
+         然后把 pend 删掉。导入只进了一半的问题到这里被兜住。 */
+      try{
+        if(sessionStorage.getItem("__e11ImportPend")==="1"){
+          sessionStorage.removeItem("__e11ImportPend");
+          setTimeout(function(){
+            try{
+              dbGet("importPend").then(function(v){
+                try{
+                  if(!v||!v.state){return;}
+                  var cur=window.__e11StateGet?window.__e11StateGet():state;
+                  if(!cur){return;}
+                  var pend=v.state,changed=0;
+                  var cnt=function(a){return (Array.isArray(a)?a:[]).length;};
+                  ["messages","letters","guestbook","moments","cards","groups","redpackets","favorites","surveyHistory","hostMsgs"].forEach(function(k){
+                    var a=cnt(cur[k]),b=cnt(pend[k]);
+                    if(b>a){
+                      try{cur[k]=window.__e11MergeList?(window.__e11MergeList(cur[k]||[],pend[k]||[])):(pend[k]||[]);}catch(_){cur[k]=pend[k]||[];}
+                      if(k==="messages"){try{cur.messages.sort(function(x,y){return (Number(x&&x.time)||0)-(Number(y&&y.time)||0);});}catch(_){}}
+                      changed+=Math.max(0,cnt(cur[k])-a);
+                    }
+                  });
+                  /* r26：表情走单独的合并（按 id / 图片哈希），分类导入表情后主档被旧快照顶成空表时靠这里补回 */
+                  try{
+                    if(window.__mergeEmojiPack){
+                      var _m1=window.__mergeEmojiPack(cur.emojis||[],pend.emojis||[]);
+                      if(_m1.length!==(cur.emojis||[]).length){changed+=_m1.length-(cur.emojis||[]).length;cur.emojis=_m1;}
+                      var _m2=window.__mergeEmojiPack(cur.partnerEmojis||[],pend.partnerEmojis||[]);
+                      if(_m2.length!==(cur.partnerEmojis||[]).length){changed+=_m2.length-(cur.partnerEmojis||[]).length;cur.partnerEmojis=_m2;}
+                      try{__emojiPersistList(cur.emojis);__emojiPersistList(cur.partnerEmojis);}catch(_eEP){}
+                    }
+                  }catch(_ePendEmo){}
+                  var cd=cnt(cur.diaryFeed&&cur.diaryFeed.entries),pd=cnt(pend.diaryFeed&&pend.diaryFeed.entries);
+                  if(pd>cd){
+                    try{cur.diaryFeed=window.__e11FeedUnion?window.__e11FeedUnion(cur.diaryFeed,pend.diaryFeed):pend.diaryFeed;}catch(_){cur.diaryFeed=pend.diaryFeed;}
+                    changed+=cnt(cur.diaryFeed&&cur.diaryFeed.entries)-cd;
+                    try{window.__diaryFeedRender&&window.__diaryFeedRender();}catch(_){}
+                  }
+                  /* 名字/ID/签名这类小字段：主档空、pend 有，就补回 */
+                  try{
+                    if(pend.profile&&cur.profile){
+                      Object.keys(pend.profile).forEach(function(k){
+                        var cv=cur.profile[k];
+                        if((cv===undefined||cv===null||cv==="")&&pend.profile[k]!==undefined&&pend.profile[k]!==""){cur.profile[k]=pend.profile[k];changed++;}
+                      });
+                    }
+                    if(pend.me&&cur.me&&!cur.me.name&&pend.me.name){cur.me.name=pend.me.name;changed++;}
+                    if(pend.partner&&cur.partner&&!cur.partner.name&&pend.partner.name){cur.partner.name=pend.partner.name;changed++;}
+                  }catch(_){}
+                  if(changed>0){
+                    try{cur.__savedAt=Date.now();window.__e11SetState&&window.__e11SetState(cur);}catch(_){}
+                    try{save();__flushSave(true);}catch(_){}
+                    try{window.__e11RefreshAllViews&&window.__e11RefreshAllViews();}catch(_){}
+                    try{toast("已补回上次导入没写全的 "+changed+" 项数据");}catch(_){}
+                  }
+                  try{
+                    if(db){var _dtx=db.transaction(STORE,"readwrite");_dtx.objectStore(STORE).delete("importPend");}
+                  }catch(_){}
+                }catch(_eHealInner){}
+              }).catch(function(){});
+            }catch(_eHeal){}
+          },1200);
+        }
+      }catch(_eImportHeal){}
       /* b144：等 state 真正换成接回来的那份、界面可以渲染了，才允许保存。 */
       try{window.__e11BootRescuing=0;}catch(_eBRDone){}
       /* v43-222：主档正常路径没有走最后的 showView，整机快照里的页面在这里补回来 */
@@ -26298,6 +26372,44 @@ if($("btn-shrink-imgs"))$("btn-shrink-imgs").addEventListener("click",async func
   toast("正在压缩…");shrinkAllImages();
 });
 /* 把 IndexedDB 里所有键读出来（导出用） */
+/* r24：自定义字体要跟着备份走。
+   以前导出故意跳过 e11.customFont.v1（几十 MB 的 ArrayBuffer），
+   结果换设备/重装后字体没了。这里把 ArrayBuffer 转成 base64 放进备份的 font 字段，
+   导入时再转回 ArrayBuffer 写回库里，字体、字体名一起回来。 */
+function __e11AbToB64(ab){
+  try{
+    var u8=new Uint8Array(ab),CH=0x8000,out=[];
+    for(var i=0;i<u8.length;i+=CH){
+      out.push(String.fromCharCode.apply(null,u8.subarray(i,i+CH)));
+    }
+    return btoa(out.join(""));
+  }catch(e){return "";}
+}
+function __e11B64ToAb(b64){
+  try{
+    var bin=atob(String(b64||"")),len=bin.length,u8=new Uint8Array(len);
+    for(var i=0;i<len;i++)u8[i]=bin.charCodeAt(i);
+    return u8.buffer;
+  }catch(e){return null;}
+}
+function __e11FontPack(){
+  return new Promise(function(res){
+    try{
+      if(!db){res(null);return;}
+      dbGet("e11.customFont.v1").then(function(rec){
+        try{
+          if(!rec||(!rec.buf&&!rec.url)){res(null);return;}
+          var pack={name:rec.name||"",type:rec.type||"",url:rec.url||"",source:rec.source||"",ts:Number(rec.ts)||Date.now(),bufB64:""};
+          if(rec.buf){
+            try{pack.bufB64=__e11AbToB64(rec.buf);}catch(_){pack.bufB64="";}
+          }
+          res(pack);
+        }catch(_){res(null);}
+      }).catch(function(){res(null);});
+    }catch(_){res(null);}
+  });
+}
+window.__e11FontPack=__e11FontPack;
 function __dumpIDB(){
   return new Promise(function(res){
     if(!db){res({});return;}
@@ -26318,12 +26430,31 @@ function __restoreIDB(all,opts){
     if(!db){res(false);return;}
     if(!all||typeof all!=="object"){res(false);return;}
     var merge=!!(opts&&opts.merge);
+    /* r25：几十 MB 的备份（上千条消息 + 上百张原图）一次性塞进一个事务会超时，
+       表现就是「导入完成，但图片/表情少了」。
+       这里改成分批写：每批 4 个键、每个键最长 30 秒，失败也不整个放弃。 */
+    if(merge){
+      (function(){
+        var keys=Object.keys(all).filter(function(k){return k!=="state";});
+        var idx=0,bad=0;
+        var next=function(){
+          if(idx>=keys.length){res(bad?false:true);return;}
+          var batch=keys.slice(idx,idx+4);idx+=4;
+          Promise.all(batch.map(function(k){
+            return (ctxdbSet(k,all[k]));
+          })).then(next,next);
+        };
+        /* 没有 30 秒版 dbSet 时退回默认 */
+        function ctxdbSet(k,v){try{return dbSet(k,v,30000).catch(function(){bad++;});}catch(_){bad++;return Promise.resolve();}}
+        next();
+      })();
+      return;
+    }
     try{
       var tx=db.transaction(STORE,"readwrite"),st=tx.objectStore(STORE);
-      /* 只有“用户主动全量导入”才清空整库，保证备份原样覆盖。
-         云端快照只带文字/state 时用 merge：绝不把本机已有的 bigimg/emojiimg 原图删掉。 */
+      /* 只有“用户主动全量导入”才清空整库，保证备份原样覆盖。 */
       var putAll=function(){Object.keys(all).forEach(function(k){try{st.put(all[k],k);}catch(_){}});};
-      if(merge){putAll();}
+      if(false){putAll();}
       else{
         /* 上传字体单独留一份：全量导入不把它当普通数据清掉；字体文件太大，也不进 JSON 备份。 */
         var keepFont=null;
@@ -26488,6 +26619,27 @@ function __downloadJsonFile(obj,fname){
     return _mode!=="fail";
   }catch(_){return false;}
 }
+/* r26：导出前把表情条目里只剩 ref / 空串的图，从 IndexedDB 里找回来。
+   查找顺序：emojiimg:<表情id> → bigimg:<表情id> → bigimg:<ref 编号>，
+   都没有就留空，由调用方剔除并如实告诉用户「本机没有原图了」。 */
+function __fillEmojiSrcFromIdb(st,all){
+  try{
+    var pick=function(e){
+      if(!e)return;
+      var v=e.src||e.url||"";
+      if(__emojiValidSrc(v))return;
+      var id=String(e.id||"");
+      var cand=[];
+      if(id)cand.push("emojiimg:"+id,"bigimg:"+id);
+      if(v.indexOf("\u0000bigref:")===0)cand.push("bigimg:"+v.slice(8));
+      for(var i=0;i<cand.length;i++){
+        var d=all[cand[i]];
+        if(typeof d==="string"&&__emojiValidSrc(d)){e.src=d;delete e.__missing;return;}
+      }
+    };
+    (st.emojis||[]).forEach(pick);(st.partnerEmojis||[]).forEach(pick);
+  }catch(_){}
+}
 function __emojiValidSrc(v){return typeof v==="string"&&v.indexOf("\u0000bigref:")!==0&&(/^data:image\//i.test(v)||/^https?:\/\//i.test(v));}
 function __exportPartial(kind){
   var groups=kind==="chat"?["chat"]:(kind==="social"?["letters","moments","guestbook"]:["emoji"]);
@@ -26503,8 +26655,11 @@ function __exportPartial(kind){
       st.moments=(state.moments||[]).slice();
       st.guestbook=(state.guestbook||[]).slice();
     }else{
-      st.emojis=(state.emojis||[]).filter(function(e){return e&&__emojiValidSrc(e.src||e.url);}).map(function(e){var c={};for(var k in e)if(Object.prototype.hasOwnProperty.call(e,k))c[k]=e[k];delete c.__missing;return c;});
-      st.partnerEmojis=(state.partnerEmojis||[]).filter(function(e){return e&&__emojiValidSrc(e.src||e.url);}).map(function(e){var c={};for(var k in e)if(Object.prototype.hasOwnProperty.call(e,k))c[k]=e[k];delete c.__missing;return c;});
+      /* r26：以前这里先按 src 过滤，源码里只剩 bigref / 空串、图本体在 emojiimg:<id> 的那些表情
+         会被直接丢掉，导出包看着「少了几张」，换设备导入就真的没了。
+         现在先原样带上，拿到库里的原图（emojiimg / bigimg）再决定去留。 */
+      st.emojis=(state.emojis||[]).map(function(e){var c={};for(var k in e)if(Object.prototype.hasOwnProperty.call(e,k))c[k]=e[k];delete c.__missing;return c;});
+      st.partnerEmojis=(state.partnerEmojis||[]).map(function(e){var c={};for(var k in e)if(Object.prototype.hasOwnProperty.call(e,k))c[k]=e[k];delete c.__missing;return c;});
     }
     /* r12：分类导出以前只带聊天/信件/表情，名字、ID、简介这些资料全丢了，
        换设备导入后主页名字和 @ID 回到默认。这里把纯文本资料一并带上（不带头像大图）。 */
@@ -26527,17 +26682,34 @@ function __exportPartial(kind){
       _idb={};
       __dumpIDB().then(function(all){
         try{Object.keys(all||{}).forEach(function(k){if(/^(bigimg:|emojiimg:)/.test(k))_idb[k]=all[k];});}catch(_){}
+        /* r26：把「只有库里有原图」的表情补成真图，导出的备份换设备才画得出来 */
+        if(kind==="emoji"){try{__fillEmojiSrcFromIdb(st,all||{});}catch(_){}} 
         __dumpDone();
       }).catch(__dumpDone);
       return;
     }
     __dumpDone();
     function __dumpDone(){
+      var _lost=0;
+      if(kind==="emoji"){
+        var _keep=function(list){
+          return (list||[]).filter(function(e){
+            if(!e)return false;
+            var v=e.src||e.url||"";
+            if(__emojiValidSrc(v))return true;
+            _lost++;return false;
+          });
+        };
+        st.emojis=_keep(st.emojis);st.partnerEmojis=_keep(st.partnerEmojis);
+      }
       var data={app:"privateChat",version:4,partial:true,groups:groups,exportedAt:new Date().toISOString(),state:st,idb:_idb};
       var date=new Date();
       var fn="e11_"+label+"_"+date.getFullYear()+("0"+(date.getMonth()+1)).slice(-2)+("0"+date.getDate()).slice(-2)+"_"+("0"+date.getHours()).slice(-2)+("0"+date.getMinutes()).slice(-2)+".json";
       if(!__downloadJsonFile(data,fn)){toast("导出失败，请重试");return;}
-      toast("已导出"+label+(kind==="emoji"?"（含原图）":""));
+      if(kind==="emoji"){
+        var _n=((st.emojis||[]).length+(st.partnerEmojis||[]).length);
+        toast("已导出表情 "+_n+" 张（含原图）"+(_lost?("；另有 "+_lost+" 张本机已没有原图，未写入"):""));
+      }else toast("已导出"+label+(kind==="emoji"?"（含原图）":""));
     }
   };
   if(typeof __resolveEmojiBigRefs==="function"){
@@ -26627,6 +26799,17 @@ function __mergeEmojiPack(cur,incoming){
       if(out[i]&&out[i].id===x.id){hit=out[i];break;}
       if(!hit&&out[i]&&x.name&&out[i].name===x.name)hit=out[i];
     }
+    /* r26：换设备导入时 id 可能重新生成，按图片内容哈希认同一张，避免表情库里出现重复 */
+    if(!hit){
+      try{
+        var _hs=__bigId(x.src||x.url||"");
+        for(var j=0;j<out.length;j++){
+          var oc=out[j]&&(out[j].src||out[j].url||"");
+          /* 只认「同名同图」是重复：用户本来就可能存两张一样的图、名字不同 */
+          if(oc&&__emojiValidSrc(oc)&&__bigId(oc)===_hs&&String(out[j].name||'')===String(x.name||'')){hit=out[j];break;}
+        }
+      }catch(_eH){}
+    }
     if(hit){
       var osrc=hit.src||hit.url||"";
       if(!osrc||osrc.indexOf("\u0000bigref:")===0||hit.__missing){
@@ -26695,6 +26878,20 @@ function __applyPartialBackup(data){
     changed.push("表情 +"+((state.emojis||[]).length-before)+" 张");
   }
   try{__emojiPersistList(state.emojis);__emojiPersistList(state.partnerEmojis);}catch(_){}
+  /* r26：分类导入只带表情时，聊天里按 emojiId 找图的链路还缺 emojiimg:<id> 这份独立副本。
+     这里按 id 补写一份（已存在就不重复写），换设备后旧消息里的表情才不会显示“已失效”。 */
+  try{
+    if(has("emoji")||has("emojis")){
+      var _eW=Promise.resolve();
+      ([]).concat(state.emojis||[],state.partnerEmojis||[]).forEach(function(e){
+        if(!e||!e.id||!__emojiValidSrc(e.src||e.url))return;
+        var k="emojiimg:"+String(e.id);
+        if(data.idb&&data.idb[k])return;
+        _eW=_eW.then(function(){return (typeof dbGet==="function"?dbGet(k):Promise.resolve(null)).then(function(v){if(typeof v==="string"&&__emojiValidSrc(v))return null;return dbSet(k,e.src||e.url,30000).catch(function(){});});});
+      });
+      _eW.catch(function(){});
+    }
+  }catch(_eEmojiImDb){}
   /* r12：分类备份里带回来的名字/ID/简介，只在本地对应项为空时补回。
      本地已有值就保留本地的，避免旧分类备份把新改的名字顶掉。 */
   try{
@@ -26715,13 +26912,35 @@ function __applyPartialBackup(data){
   }catch(_eProfImp){}
   try{state.__savedAt=Date.now();}catch(_){}
   var _fin=function(){
+    var _reloadSoon=function(){
     try{sessionStorage.setItem("__forceIdbRestore","1");}catch(_){}
+    /* r26：分类导入以前不处理 localStorage 里那份整档快照，启动时它可能比刚写进库的
+       合并结果「更新」，于是表情/信件被这份旧快照顶成空——表现就是「导入分类备份后是空的」。
+       这里和全量导入对齐：先废掉旧快照，只留一个「以库为准」的标记。 */
+    try{
+      localStorage.removeItem("privateChat");
+      localStorage.setItem("privateChat",JSON.stringify({__idbOnly:1,__savedAt:Date.now()}));
+      localStorage.removeItem("e11.session.lite.v1");
+    }catch(_ePcMark){}
     /* 关键：刷新前先锁住保存，否则 beforeunload 会把旧内存档写回去，导入看起来没生效 */
     window.__restoring=1;window.__e11CloudPause=1;window.__e11CloudHold=1;
     try{localStorage.setItem("__e11ImportUpload","1");sessionStorage.setItem("__e11ImportSkipPull","1");}catch(_){}
     toast("已合并导入："+(changed.join("、")||"没有可合并的数据"));
     try{__softApplyImport(state);}catch(_){}
     setTimeout(function(){try{location.reload();}catch(_){}},300);
+    };
+    /* r26：表情这类「单独一张表」的分类数据，真机上出现过导入后被旧快照顶空的情况。
+       这里额外留一份只含表情的 pend，启动 1.2 秒后由自愈逻辑并回主档。 */
+    try{
+      if((has("emoji")||has("emojis"))&&db){
+        dbSet("importPend",{state:{emojis:state.emojis||[],partnerEmojis:state.partnerEmojis||[]},ts:Date.now()},30000).then(function(){
+          try{sessionStorage.setItem("__e11ImportPend","1");}catch(_){}
+          _reloadSoon();
+        }).catch(_reloadSoon);
+        return;
+      }
+    }catch(_ePendEmoW){}
+    _reloadSoon();
   };
   var _writeIdb=Promise.resolve();
   if(data.idb&&typeof data.idb==="object"&&db){
@@ -26734,6 +26953,68 @@ function __applyPartialBackup(data){
   });
 }
 
+/* r23：导出前的自检补全。
+   真机上出现过「刚打开就点导出 / 更新后第一次进设置就点导出」的情况：
+   内存里的 state 还没接回主档（或只接回一部分），导出的 JSON 就只带了一小截。
+   这里在打包前先等启动就绪，再和库里的主档按类别比一次，内存比库少就先并回来再导出。 */
+function __e11ExportPreHeal(){
+  return new Promise(function(res){
+    var t0=Date.now();
+    var step=function(){
+      try{
+        var ready=!!(window.__stateReady&&window.__e11DataReady);
+        if(!ready&&Date.now()-t0<3000){setTimeout(step,120);return;}
+      }catch(_){}
+      try{
+        if(!db){res(0);return;}
+        dbGet("state").then(function(v){
+          var healed=0;
+          try{
+            var cur=(window.__e11StateGet&&window.__e11StateGet())||state;
+            var src=v||null;
+            if(cur&&src&&typeof src==="object"){
+              ["messages","letters","guestbook","moments","cards","groups","redpackets","favorites","surveyHistory","hostMsgs"].forEach(function(k){
+                var a=(Array.isArray(cur[k])?cur[k]:[]).length,b=(Array.isArray(src[k])?src[k]:[]).length;
+                if(b>a){
+                  try{cur[k]=window.__e11MergeList?window.__e11MergeList(src[k]||[],cur[k]||[]):(src[k]||[]);}catch(_){cur[k]=src[k]||[];}
+                  if(k==="messages"){try{cur.messages.sort(function(x,y){return (Number(x&&x.time)||0)-(Number(y&&y.time)||0);});}catch(_){}}
+                  healed+=Math.max(0,((cur[k]||[]).length)-a);
+                }
+              });
+              try{
+                var cd=(((cur.diaryFeed||{}).entries)||[]).length,sd=(((src.diaryFeed||{}).entries)||[]).length;
+                if(sd>cd){
+                  cur.diaryFeed=window.__e11FeedUnion?window.__e11FeedUnion(cur.diaryFeed,src.diaryFeed):src.diaryFeed;
+                  healed+=(((cur.diaryFeed||{}).entries||[]).length)-cd;
+                }
+              }catch(_){}
+              /* 名字/ID/签名这类小字段：内存空、主档有，就补回来再导出，避免导出的是空名字 */
+              try{
+                if(src.profile){
+                  cur.profile=cur.profile||{};
+                  Object.keys(src.profile).forEach(function(k){
+                    var cv=cur.profile[k];
+                    if((cv===undefined||cv===null||cv==="")&&src.profile[k]!==undefined&&src.profile[k]!==""){cur.profile[k]=src.profile[k];healed++;}
+                  });
+                }
+                if(src.me&&(!cur.me||!cur.me.name)&&src.me&&src.me.name){cur.me=Object.assign({},src.me,cur.me||{});healed++;}
+                if(src.partner&&(!cur.partner||!cur.partner.name)&&src.partner&&src.partner.name){cur.partner=Object.assign({},src.partner,cur.partner||{});healed++;}
+              }catch(_){}
+              if(healed>0){
+                try{window.__e11SetState&&window.__e11SetState(cur);}catch(_){}
+                try{window.__diaryFeedRender&&window.__diaryFeedRender();}catch(_){}
+                try{toast("导出前已补回本机档里少显示的 "+healed+" 项");}catch(_){}
+              }
+            }
+          }catch(_eHealPre){}
+          res(healed);
+        }).catch(function(){res(0);});
+      }catch(_){res(0);}
+    };
+    step();
+  });
+}
+window.__e11ExportPreHeal=__e11ExportPreHeal;
 $("btn-export").addEventListener("click",function(){
   /* v43-141：导出全程只读。
      - 先强制写一份完整自动备份，再读 IDB 打包；万一系统在下载时杀掉页面，重进也能自动补回。
@@ -26766,7 +27047,7 @@ $("btn-export").addEventListener("click",function(){
     },1200);
   };
 
-  var _go=function(idbAll){
+  var _go=function(idbAll,fontPack){
     var _ls={};
     /* v44-236b52：导出的备份里不要带云端登录态（账号 token / 云端地址密钥 / 草稿 / 会话）。
        这类东西跟着备份文件走，换台设备一导入就会把别人的登录态也带过去，还可能互相顶掉登录。 */
@@ -26782,7 +27063,7 @@ $("btn-export").addEventListener("click",function(){
       }
     }catch(_){}
     const _counts={messages:(state.messages||[]).length,letters:(state.letters||[]).length,moments:(state.moments||[]).length,guestbook:(state.guestbook||[]).length,diary:((state.diaryFeed&&state.diaryFeed.entries)||[]).length,cards:(state.cards||[]).length,groups:(state.groups||[]).length,emojis:(state.emojis||[]).length,partnerEmojis:(state.partnerEmojis||[]).length};
-    const data={app:"privateChat",version:4,partial:false,exportedAt:new Date().toISOString(),meta:{counts:_counts,idbKeys:Object.keys(idbAll||{}).length,lsKeys:Object.keys(_ls).length},state:state,extras:_ls,idb:idbAll||{}};
+    const data={app:"privateChat",version:4,partial:false,exportedAt:new Date().toISOString(),meta:{counts:_counts,font:(fontPack&&fontPack.name)||"",idbKeys:Object.keys(idbAll||{}).length,lsKeys:Object.keys(_ls).length},state:state,extras:_ls,idb:idbAll||{},font:fontPack||null};
     var _raw="";
     var blob=null;
     try{_raw=JSON.stringify(data);blob=new Blob([_raw],{type:"application/json"});}catch(_){blob=new Blob(["{}"],{type:"application/json"});}
@@ -26802,13 +27083,19 @@ $("btn-export").addEventListener("click",function(){
     if(window.__bkSaveNow)_backup=Promise.resolve(window.__bkSaveNow()).catch(function(){});
   }catch(_){}
   Promise.race([_backup,new Promise(function(r){setTimeout(r,1800);})]).then(function(){
+    /* r23：打包前先和主档比一次，内存里少的先补回来 */
+    return __e11ExportPreHeal().catch(function(){});
+  }).then(function(){
     try{save();}catch(_){}
     try{__flushSave();}catch(_){}
     return __dumpIDB();
   }).then(function(all){
-    setTimeout(function(){_go(all||{});},80);
+    return __e11FontPack().then(function(fp){return {all:all||{},fp:fp||null};},
+                                function(){return {all:all||{},fp:null};});
+  }).then(function(pack){
+    setTimeout(function(){_go(pack.all,pack.fp);},80);
   }).catch(function(){
-    try{_go({});}catch(_){window.__e11ExportBusy=0;window.__e11CloudHold=_hold||0;}
+    try{_go({},null);}catch(_){window.__e11ExportBusy=0;window.__e11CloudHold=_hold||0;}
   });
 });
 function __softApplyImport(st){
@@ -27059,6 +27346,10 @@ function __importBackupText(txt,f){
         if(d.extras&&typeof d.extras==="object"){_norm={state:null,extras:d.extras,idb:d.idb||null};return;}
       })();
       if(!_norm)throw new Error("格式错误");
+      /* r22：从这一刻起锁住所有自动保存，直到刷新完成。
+         大数据量的导入要写几 MB，若让后台 1.2 秒自动保存继续跑，
+         会把导入前的空档写回去，用户看到的就是「只导入了一部分」。 */
+      try{window.__e11Importing=1;window.__restoring=1;window.__e11CloudHold=1;}catch(_){}
       /* 导入前先解除本机旧墓碑：只解除备份里确实存在的条目，备份里没有的删除记录继续保留 */
       try{__e11ImportClearBlocks(_norm.state);}catch(_){}
       /* 分类备份：只把选中的类别按 id 合并进当前数据，不覆盖其他内容 */
@@ -27072,7 +27363,9 @@ function __importBackupText(txt,f){
       }else{
         state=_base; /* 只有键没有 state 时，用默认 state 承接键 */
       }
-      data={state:_norm.state,extras:_norm.extras,idb:_norm.idb};
+      /* r24：这里会重建 data，必须把字体包一起带过来，否则后面读 data.font 永远拿不到 */
+      var _fontPackIn=(data&&data.font)||null;
+      data={state:_norm.state,extras:_norm.extras,idb:_norm.idb,font:_fontPackIn};
       /* 旧备份可能缺字段：先补齐顶层结构，否则导入后某些页面渲染报错，看起来就像“没导入” */
       try{
         var _def=_base||defaultState();
@@ -27147,6 +27440,10 @@ function __importBackupText(txt,f){
       try{__e11ImportClearBlocks(state);}catch(_){}
       /* 整库恢复：IndexedDB 里的所有记录按备份原样写回（含大库存档本体），再刷新页面 */
       var _imported=state;
+      /* r22：内存里的 state 立刻换成导入档，并让所有「已知 id/脏标记」缓存作废，
+         否则刷新前这一小段时间页面还在用旧档渲染，看着像没导入。 */
+      try{if(window.__e11SetState)window.__e11SetState(_imported);else state=_imported;}catch(_eSetImp){}
+      try{window.__e11KnownIds=null;window.__e11Dirty=1;}catch(_eKnownImp){}
       /* 关键：给导入的数据打上「现在」的时间戳，否则重启时会被本机更新的存档按时间戳压回去，
          表现就是「导入成功但内容没变」 */
       try{_imported.__savedAt=Date.now();}catch(_){}
@@ -27195,6 +27492,22 @@ function __importBackupText(txt,f){
         window.__fitK1=1;window.__fitK2=1;window.__fitK3=1;window.__fitValid=false;window.__fitFrozen=false;window.__fitLocked=false;
       }catch(_eImportFit){}
       var _allIdb=(data.idb&&typeof data.idb==="object")?data.idb:null;
+      /* r24：备份里的自定义字体（base64）在这里还原成 ArrayBuffer，写回库里，
+         字体和字体名一起恢复。以前导出不带字体，导入自然也就没有。 */
+      var _fontRec=null;
+      try{
+        if(data.font&&(data.font.bufB64||data.font.url)){
+          _fontRec={name:data.font.name||"自定义字体",type:data.font.type||"",url:data.font.url||"",
+                    source:data.font.source||"",ts:Number(data.font.ts)||Date.now(),
+                    buf:data.font.bufB64?__e11B64ToAb(data.font.bufB64):null};
+        }
+      }catch(_eFontRec){_fontRec=null;}
+      var _writeFont=function(){
+        try{
+          if(!_fontRec||!db)return Promise.resolve();
+          return dbSet("e11.customFont.v1",_fontRec,30000).catch(function(){});
+        }catch(_){return Promise.resolve();}
+      };
       var _afterCommit=function(){
         /* 告诉启动流程必须用 IndexedDB 里的导入版，不能被 localStorage 里旧的空存档顶回去 */
         try{sessionStorage.setItem("__forceIdbRestore","1");}catch(_){}
@@ -27202,10 +27515,25 @@ function __importBackupText(txt,f){
         try{__softApplyImport(_imported);}catch(_){}
         _reload();
       };
+      /* r22：另存一份「待生效档」。真机上导入几 MB 的备份时，偶尔会出现
+         主库这次写没保住、刷新后启动读到旧档——表现就是「只导入了一部分/聊天全没了」。
+         有了这份 pend，启动时发现主库比它少，会自动把缺的并回来。 */
+      var _writePend=function(){
+        try{
+          if(!db)return Promise.resolve();
+          return dbSet("importPend",{state:_imported,ts:Date.now()},30000).then(function(){
+            try{sessionStorage.setItem("__e11ImportPend","1");}catch(_){}
+          }).catch(function(){});
+        }catch(_){return Promise.resolve();}
+      };
       var _commit=function(){
         if(db){
           /* 等 state 真正写进本地库再刷新；以前没等就 reload，结果又读回旧的空存档 */
-          dbSet("state",_imported).then(_afterCommit).catch(function(){_afterCommit();});
+          _writeFont().then(function(){return dbSet("state",_imported,60000);}).then(_writePend).then(_afterCommit).catch(function(e){
+            /* r22：写库失败不能再「假装成功」去刷新，否则刷新后读到旧档，用户以为数据全丢 */
+            try{window.__e11Importing=0;window.__restoring=0;}catch(_){}
+            toast("导入写库失败（"+(e&&e.name||"错误")+"），数据还没覆盖，请重试");
+          });
         }else _afterCommit();
       };
       __whenDb(function(){
@@ -27218,7 +27546,7 @@ function __importBackupText(txt,f){
           _commit();
         }
       },8000);
-    }catch(err){toast("导入失败："+(err&&err.message?err.message:"备份文件损坏或格式不对")+"（"+(f&&f.size>1048576?Math.round(f.size/1048576)+"MB":Math.max(1,Math.round((f&&f.size||0)/1024))+"KB")+"）");}
+    }catch(err){try{window.__e11Importing=0;window.__restoring=0;}catch(_){}toast("导入失败："+(err&&err.message?err.message:"备份文件损坏或格式不对")+"（"+(f&&f.size>1048576?Math.round(f.size/1048576)+"MB":Math.max(1,Math.round((f&&f.size||0)/1024))+"KB")+"）");}
 }
 window.__importBackupText=__importBackupText;
 $("file-import").addEventListener("change",e=>{
@@ -39626,6 +39954,75 @@ window.__fitVerifySoon=function(){
 };
 try{window.addEventListener("resize",function(){try{window.__fitVerifySoon();}catch(_){}});}catch(_eFitVR){}
 try{document.addEventListener("visibilitychange",function(){if(!document.hidden){try{window.__fitVerifySoon();}catch(_){}}});}catch(_eFitVV){}
+/* r27：主页一/情侣页底部净空。
+   悬浮 Dock 是 fixed 的，页面内容不会自动避开它；小屏或安全区更大的机型上，
+   最后一行图标会正好落在 Dock 后面（真机截图里「信箱/留言」被盖住）。
+   这里按 Dock 的真实顶边算出「视口底 → Dock 顶」的高度，写进 --e11-dock-clear，
+   三页统一按这个值留白；Dock 还没布局好时给一个 96px 的保守值。 */
+/* r27b：iOS PWA 的 dvh 有时会在键盘弹出/收起后卡在“减去键盘”的小值（852→553），
+   整个 app 直接矮掉 1/3，页面看着像被缩小、Dock 悬在半空、下面一大片底色。
+   这里用 100lvh 探针量出真实屏高，app 高度取 max(innerHeight, lvh)；
+   只有输入框真聚焦（键盘确实在）时才跟 visualViewport 收矮，收完再还原。 */
+try{
+  if(!document.getElementById("e11-lvh-probe")){
+    var _pv=document.createElement("div");
+    _pv.id="e11-lvh-probe";
+    _pv.style.cssText="position:absolute;top:0;left:0;width:1px;height:100lvh;visibility:hidden;pointer-events:none;z-index:-1;";
+    (document.body||document.documentElement).appendChild(_pv);
+  }
+}catch(_ePV){}
+window.__e11SyncAppH=function(){
+  try{
+    var el=document.getElementById("app");if(!el)return 0;
+    var pv=document.getElementById("e11-lvh-probe");
+    var lvh=pv?Math.round(pv.offsetHeight||0):0;
+    var ih=Math.round(window.innerHeight||0);
+    var base=Math.max(lvh,ih,Math.round(window.__e11VHMax||0));
+    if(base<300)return 0;
+    var ae=document.activeElement;
+    var typing=!!(ae&&(/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName||"")||ae.isContentEditable));
+    var vv=window.visualViewport;
+    var h=base;
+    if(typing&&vv&&vv.height&&vv.height<base-80)h=Math.round(vv.height);
+    if(window.__e11AppHLast===h)return h;
+    window.__e11AppHLast=h;
+    document.documentElement.style.setProperty("--e11-app-h",h+"px");
+    return h;
+  }catch(e){return 0;}
+};
+try{
+  window.__e11SyncAppH();
+  [60,200,500,1000,2000,3500].forEach(function(t){setTimeout(window.__e11SyncAppH,t);});
+  window.addEventListener("resize",window.__e11SyncAppH);
+  window.addEventListener("orientationchange",function(){setTimeout(window.__e11SyncAppH,260);});
+  window.addEventListener("pageshow",window.__e11SyncAppH);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)window.__e11SyncAppH();});
+  document.addEventListener("focusin",function(){setTimeout(window.__e11SyncAppH,320);});
+  document.addEventListener("focusout",function(){setTimeout(window.__e11SyncAppH,260);});
+  if(window.visualViewport){try{window.visualViewport.addEventListener("resize",function(){setTimeout(window.__e11SyncAppH,120);});}catch(_vvA){}}
+  var _n=0,_iv=setInterval(function(){_n++;try{window.__e11SyncAppH();}catch(_eI){}if(_n>20)clearInterval(_iv);},1500);
+}catch(_eAppH){}
+window.__e11SyncDockClear=function(){
+  try{
+    var dh=0;
+    try{if(window.__dockTopPx)dh=Number(window.__dockTopPx())||0;}catch(_eDockM){}
+    var vh=Math.round(window.innerHeight||0);
+    var clear=96;
+    if(dh>260&&vh>dh){clear=Math.max(72,Math.min(220,vh-dh+10));}
+    document.documentElement.style.setProperty("--e11-dock-clear",clear+"px");
+    return clear;
+  }catch(e){return 0;}
+};
+try{
+  window.__e11SyncDockClear();
+  setTimeout(window.__e11SyncDockClear,300);
+  setTimeout(window.__e11SyncDockClear,1200);
+  setTimeout(window.__e11SyncDockClear,2500);
+  window.addEventListener("resize",window.__e11SyncDockClear);
+  window.addEventListener("orientationchange",function(){setTimeout(window.__e11SyncDockClear,260);});
+  try{showView&&0;}catch(_eSV){}
+  document.addEventListener("click",function(){setTimeout(window.__e11SyncDockClear,260);},true);
+}catch(_eSyncDock){}
 function __fitApply(k){
   var kk=Number(k)||1;if(kk>0.995)kk=1;if(kk<0.62)kk=0.62;
   /* r15：主因修复。以前只在小屏量比例，但缓存（localStorage / state.fit）里可能存着
@@ -46531,23 +46928,52 @@ body.ui-dark #view-music-home.myh-bg-light{--myh-ink:#f2f2f7;--myh-sub:rgba(235,
       if(!Array.isArray(f.replies))f.replies=[];
       var have={};f.entries.forEach(function(e){if(e&&e.id)have[String(e.id)]=1;});
       var added=0;
+      /* r25：老日记页的正文其实存在 mine.text / partner.text 里（页面顶层没有 text）。
+         以前只读顶层 text/body，结果每一页都被判成“空页”直接丢掉，
+         迁移后 st.diary={pages:{}} 又把原页清掉 —— 这就是「日记恢复显示有数据但没恢复」的真因。
+         现在按左右两半分别取正文，我/TA 各生成一条，时间各用自己的写入时间。 */
+      var addOne=function(id,text,side,t,ph){
+        text=String(text||'').trim();
+        if(!text&&!(ph&&ph.length))return false;
+        if(have[id])return false;
+        have[id]=1;
+        f.entries.push({id:id,time:Number(t)||Date.now(),text:text,side:(side==='partner'?'partner':'me'),ph:(ph||[]),__legacy:1});
+        added++;
+        return true;
+      };
       keys.forEach(function(k){
         var pg=pages[k];if(!pg||typeof pg!=='object')return;
-        var id='legacy:'+k;if(have[id])return;
-        var txt=String(pg.text||pg.body||pg.content||pg.note||'').trim();
-        var ph=Array.isArray(pg.photos)?pg.photos.slice():[];
-        var im=pg.img||pg.photo||pg.cover;
-        if(im&&!ph.length)ph=[im];
-        if(!txt&&!ph.length)return;
-        f.entries.push({id:id,time:Number(pg.time||pg.updatedAt||pg.createdAt)||Date.now(),text:txt,side:(pg.side==='partner'?'partner':'me'),ph:ph,__legacy:1});
-        added++;
+        var im=[];
+        var pick=function(o){
+          if(!o||typeof o!=='object')return;
+          var a=[];
+          ["photos","ph","imgs","images"].forEach(function(kk){if(Array.isArray(o[kk]))a=a.concat(o[kk]);});
+          if(o.img)a.push(o.img);if(o.photo)a.push(o.photo);
+          return a;
+        };
+        var mPhoto=pick(pg.mine)||[],pPhoto=pick(pg.partner)||[];
+        var top=String(pg.text||pg.body||pg.content||pg.note||'').trim();
+        var mTxt=(pg.mine&&(pg.mine.text||pg.mine.body||pg.mine.content||pg.mine.note))||'';
+        var pTxt=(pg.partner&&(pg.partner.text||pg.partner.body||pg.partner.content||pg.partner.note))||'';
+        var base=Number(pg.writtenAt||pg.unlockAt||pg.time||pg.updatedAt||pg.createdAt)||Date.now();
+        var mT=Number(pg.mine&&pg.mine.time)||base,pT=Number(pg.partner&&pg.partner.time)||base;
+        var topPh=[];
+        if(Array.isArray(pg.photos))topPh=topPh.concat(pg.photos);
+        if(Array.isArray(pg.ph))topPh=topPh.concat(pg.ph);
+        if(pg.img)topPh.push(pg.img);if(pg.photo)topPh.push(pg.photo);
+        if(mTxt||mPhoto.length)addOne('legacy:'+k+':me',mTxt,'me',mT,mPhoto);
+        if(pTxt||pPhoto.length)addOne('legacy:'+k+':pa',pTxt,'partner',pT,pPhoto);
+        if(top)addOne('legacy:'+k,top,(pg.author==='partner'?'partner':'me'),base,topPh);
+        else if(!mTxt&&!pTxt&&topPh.length)addOne('legacy:'+k,'',(pg.author==='partner'?'partner':'me'),base,topPh);
       });
       if(added){
         f.entries.sort(function(a,b){return (Number(a.time)||0)-(Number(b.time)||0);});
         f.updatedAt=Date.now();f.inited=true;
         try{sanitizeFeed(f);}catch(_eSf){}
       }
-      st.diary={pages:{}};
+      /* 关键：迁移成功也不要清掉原页。老页不再渲染，但留着它，
+         万一以后还要读、或者用户导出的备份要带走，原文都还在。 */
+      if(added&&st.diary&&st.diary.pages)st.diary.__migrated=1;
       return added;
     }catch(_eMig){return 0;}
   }
