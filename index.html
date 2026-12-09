@@ -378,7 +378,7 @@ try{window.__iosConfirm=__iosConfirm;}catch(e){}
 })();
 </script>
 <script>
-window.__E11_BUILD="2026-12-09v265r14-003340";
+window.__E11_BUILD="2026-12-09v265r21-003415";
 /* b146：在任何 showView 覆盖之前，先把“上次退出时停留的页面”记下来。
    否则启动流程会先写一次 view-me，等 __bootView 再读时已经变成主页了。 */
 try{
@@ -1687,7 +1687,7 @@ document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="app-build" content="2026-12-09v265r14-003340">
+<meta name="app-build" content="2026-12-09v265r21-003415">
 <style id="global-fs">/* ===== 全局字号：设置里的「字体大小」作用于全站所有文字 ===== */
 body{font-size:calc(16px * var(--fs));}body.fs-1 .top-caret,
 body.fs-2 .top-caret,
@@ -6578,6 +6578,14 @@ setTimeout(function(){
         var v=localStorage.getItem(k);if(v!==null)extras[k]=v;
       }
     }catch(e){}
+    /* r18：备份前如果内存里的日记还是空的（刚启动、日记模块还没 hydrate），
+       先用 localStorage 的日纪念备份补上，保证自动/手动备份里也带着日记。 */
+    try{
+      if(st&&window.__e11FeedUnion&&(!st.diaryFeed||!Array.isArray(st.diaryFeed.entries)||!st.diaryFeed.entries.length)){
+        var _lsf2=JSON.parse(localStorage.getItem("e11.diaryFeed.v1")||"null");
+        if(_lsf2&&Array.isArray(_lsf2.entries)&&_lsf2.entries.length)st.diaryFeed=window.__e11FeedUnion(st.diaryFeed,_lsf2);
+      }
+    }catch(_eSnapFeed){}
     var __snapOut={app:"privateChat",version:4,exportedAt:new Date().toISOString(),savedAt:Number(st.__savedAt)||Date.now(),state:st,extras:extras};
     /* v43-136：自定义进站密码的校验指纹随云端走。iOS 的 Safari 和主屏幕 PWA 可能不是同一份
        localStorage，密码只存本机会导致 PWA 里只认默认密码；这里只同步 p1 指纹，不是明文。 */
@@ -6647,6 +6655,53 @@ setTimeout(function(){
   }
   window.__e11MergeDiary=__e11MergeDiary;
   function __e11MergeLocalDiary(st,localState){return __e11MergeDiary(st,localState);}
+  /* r16：现在的日记是「信息流 diaryFeed」（entries/replies），旧合并函数只认 diary.pages，
+     所以走「更新前备份 / 深度恢复」时日记被整份替换或直接丢掉，界面提示“备份里有日记”，
+     恢复完却是空的。这里按 id 做并集，正文取有内容的、照片取并集，谁都不丢。 */
+  function __e11FeedUnion(a,b){
+    try{
+      var A=(a&&typeof a==="object")?a:{},B=(b&&typeof b==="object")?b:{};
+      var by={},out=[];
+      function _ph(x,y){
+        var o=(Array.isArray(x)?x:[]).concat(Array.isArray(y)?y:[]),seen={},r=[];
+        o.forEach(function(v){if(!v||seen[v])return;seen[v]=1;r.push(v);});
+        return r;
+      }
+      function add(list){
+        (Array.isArray(list)?list:[]).forEach(function(e){
+          if(!e||!e.id)return;
+          var o=by[e.id];
+          if(!o){by[e.id]=e;out.push(e);return;}
+          var ot=Number(o.editedAt||o.time)||0,et=Number(e.editedAt||e.time)||0;
+          var win=et>ot?e:o,lose=et>ot?o:e;
+          var m={};
+          Object.keys(lose).forEach(function(k){m[k]=lose[k];});
+          Object.keys(win).forEach(function(k){m[k]=win[k];});
+          if(!String(m.text||"").trim()&&String(lose.text||"").trim())m.text=lose.text;
+          var ph=_ph(lose.ph,win.ph);if(ph.length)m.ph=ph;
+          var ph2=_ph(lose.photos,win.photos);if(ph2.length)m.photos=ph2;
+          if(win.unread===undefined&&lose.unread!==undefined)m.unread=lose.unread;
+          by[e.id]=m;
+          for(var i=0;i<out.length;i++){if(out[i]&&out[i].id===e.id){out[i]=m;break;}}
+        });
+      }
+      add(B.entries);add(A.entries);
+      out.sort(function(x,y){var tx=Number(x.time)||0,ty=Number(y.time)||0;return tx-ty;});
+      var rb={},ra=[];
+      (Array.isArray(A.replies)?A.replies:[]).concat(Array.isArray(B.replies)?B.replies:[]).forEach(function(r){
+        if(!r||!r.id||rb[r.id])return;rb[r.id]=1;ra.push(r);
+      });
+      var res={entries:out,replies:ra};
+      res.updatedAt=Math.max(Number(A.updatedAt)||0,Number(B.updatedAt)||0,Date.now());
+      res.inited=!!(A.inited||B.inited||out.length);
+      res.nextPartnerAt=Math.max(Number(A.nextPartnerAt)||0,Number(B.nextPartnerAt)||0);
+      res.__noBuiltinMig=(A.__noBuiltinMig||B.__noBuiltinMig)?1:0;
+      if(B.cover&&typeof B.cover==="object")res.cover=B.cover;
+      else if(A.cover&&typeof A.cover==="object")res.cover=A.cover;
+      return res;
+    }catch(_eFeedU){return (a&&a.entries)?a:b;}
+  }
+  window.__e11FeedUnion=__e11FeedUnion;
 
   /* v43-236b12：同一条动态/信件/留言在云端、离站档、本机档里出现时，
      以前只比 __ts 整条替换，里面新加的评论和逐层回复会被旧档吞掉。
@@ -6987,10 +7042,33 @@ setTimeout(function(){
     try{__e11FilterQuizBank(st);}catch(_eApplyQB){}
     try{__syncAvatarMirrors();}catch(_eApplyAv){}
 
+    /* r16：日记信息流在快照里也要按 id 并集，并且把本机 localStorage 的日纪念备份一起带上，
+       否则“备份里有日记”恢复完还是空的。 */
+    try{
+      if(st&&typeof st==="object"){
+        /* r19：快照里的旧日记本页面先搬成信息流条目，再参与并集。 */
+        try{if(window.__e11MigrateLegacyDiary)window.__e11MigrateLegacyDiary(st);}catch(_eMigSnap){}
+        var _lf=null;
+        try{_lf=JSON.parse(localStorage.getItem("e11.diaryFeed.v1")||"null");}catch(_eDfLs){}
+        var _mergedFeed=st.diaryFeed||null;
+        if(localState&&localState.diaryFeed)_mergedFeed=__e11FeedUnion(_mergedFeed,localState.diaryFeed);
+        if(_lf&&(Array.isArray(_lf.entries)&&_lf.entries.length))_mergedFeed=__e11FeedUnion(_mergedFeed,_lf);
+        if(_mergedFeed&&Array.isArray(_mergedFeed.entries)&&_mergedFeed.entries.length)st.diaryFeed=_mergedFeed;
+      }
+    }catch(_eFeedMergeSnap){}
     try{st.__savedAt=Date.now();}catch(e){}
     window.__e11CloudPause=1;
     try{window.__e11CJApply&&window.__e11CJApply(st);}catch(_eCjSnap){}
     try{window.__e11TombstoneMute=1;window.__e11SetState&&window.__e11SetState(st);}catch(e){}finally{try{window.__e11TombstoneMute=0;}catch(_){}}
+    /* r16：恢复完立刻把日记写回本机小备份。日记模块 load() 会优先采用 localStorage 里更新的那份，
+       以前这里不写，恢复出来的日记会被本地空的旧备份又盖回去，看起来“有数据却没恢复”。 */
+    try{
+      if(st&&st.diaryFeed&&Array.isArray(st.diaryFeed.entries)&&st.diaryFeed.entries.length){
+        localStorage.setItem("e11.diaryFeed.v1",JSON.stringify(st.diaryFeed));
+        try{if(typeof state!=="undefined"&&state)state.diaryFeed=st.diaryFeed;}catch(_eDfSt){}
+        try{if(window.__diaryFeedRender)window.__diaryFeedRender();}catch(_eDfRen){}
+      }
+    }catch(_eDfWrite){}
     try{window.__profileSaveSig=JSON.stringify((st&&st.profile)||{});}catch(_eProfSig){}
     try{window.__settingsSaveSig=JSON.stringify((st&&st.settings)||{});}catch(_eSetSig){}
     try{window.__skinSaveSig=JSON.stringify((st&&st.skin)||{});}catch(_eSkinSig){}
@@ -7356,6 +7434,14 @@ setTimeout(function(){
         }).catch(function(){return [];});
       }
     }catch(_eScopeScan){}
+    /* r20：日记在数据库里单独存了一份（e11.diaryFeed.v1），localStorage 那份可能因为配额被清或没写成功。
+       以前深层恢复只读 localStorage，库里有日记也捞不回来——这里把库里的那份也读进来一起并。 */
+    var feedDbP=Promise.resolve(null);
+    try{
+      if(typeof dbGet==="function"){
+        feedDbP=Promise.resolve(dbGet("e11.diaryFeed.v1")).catch(function(){return null;});
+      }
+    }catch(_eFeedDbP){}
     var cloudP=Promise.resolve(null);
     var cloudInfo={ok:0,reason:"",msgs:0,social:0,diary:0};
     if(typeof authOk==="function"&&authOk()&&typeof session!=="undefined"&&session&&session.user){
@@ -7376,8 +7462,8 @@ setTimeout(function(){
     }else{
       cloudInfo.reason="未登录云端，只恢复了本机";
     }
-    return Promise.all([localP,cloudP,scopeP]).then(function(res){
-      var backs=res[0]||[],cloudWrap=res[1]||{},scopes=res[2]||[];
+    return Promise.all([localP,cloudP,scopeP,feedDbP]).then(function(res){
+      var backs=res[0]||[],cloudWrap=res[1]||{},scopes=res[2]||[],_feedDb=res[3]||null;
       var cloud=cloudWrap.latest||null,cloudFull=cloudWrap.full||null;
       _paint("正在合并内容…");
       backs.forEach(function(o,i){add("自动备份"+(i+1),o&&o.st,o&&o.k4);});
@@ -7427,7 +7513,25 @@ setTimeout(function(){
           if(b.length)base[k]=__e11MergeList(a,b);
         });
         try{if(window.__e11MergeDiary)window.__e11MergeDiary(base,c.st);}catch(_eDeepDiary){}
+        /* r17：现在日记是信息流（diaryFeed），旧合并只认 diary.pages，所以“恢复显示有日记、
+           回来却是空的”。这里把每份候选的 diaryFeed 也按 id 并进来。 */
+        try{
+          if(c.st&&c.st.diaryFeed&&window.__e11FeedUnion){
+            base.diaryFeed=window.__e11FeedUnion(base.diaryFeed,c.st.diaryFeed);
+          }
+        }catch(_eDeepFeed){}
       });
+      /* r17：本机 localStorage 里的日纪念备份（及其独立备份）也并进来，
+         免得主档里恰好空、而小备份里还有。 */
+      try{
+        if(window.__e11FeedUnion){
+          var _dfSources=[];
+          try{_dfSources.push(JSON.parse(localStorage.getItem("e11.diaryFeed.v1")||"null"));}catch(_df1){}
+          try{var _dbk2=JSON.parse(localStorage.getItem("e11.diaryBak.v1")||"null");if(_dbk2){_dfSources.push(_dbk2.diaryFeed||null);if(_dbk2.diary&&_dbk2.diary.entries)_dfSources.push(_dbk2.diary);}}catch(_df2){}
+          if(_feedDb&&typeof _feedDb==="object")_dfSources.push(_feedDb);
+          _dfSources.forEach(function(f){if(f&&Array.isArray(f.entries)&&f.entries.length)base.diaryFeed=window.__e11FeedUnion(base.diaryFeed,f);});
+        }
+      }catch(_eDeepFeedLocal){}
       try{__e11NormalizeMessages(base);}catch(_eDeepNormFinal){}
       try{if(window.__e11DedupeMsgs)base.messages=__e11DedupeMsgs(base.messages);}catch(_eDeepDedupe){}
       /* v43-107：设置、美化皮肤、主页资料不能只补“空字段”。
@@ -7538,9 +7642,25 @@ setTimeout(function(){
       }else if(_recAll){
         base.__restoreCutoffAt=0;
       }
+      try{if(window.__e11MigrateLegacyDiary)window.__e11MigrateLegacyDiary(base);}catch(_eMigBase){}
       after={};cats.forEach(function(k){after[k]=Array.isArray(base[k])?base[k].length:0;});
-      try{after.diary=base.diary&&base.diary.pages?Object.keys(base.diary.pages).length:0;}catch(_aD2){}
+      try{
+        var _ap=(base.diary&&base.diary.pages)?Object.keys(base.diary.pages).length:0;
+        var _af=(base.diaryFeed&&Array.isArray(base.diaryFeed.entries))?base.diaryFeed.entries.length:0;
+        after.diary=_ap+_af;
+        after.diaryFeed=_af;
+      }catch(_aD2){}
       try{after.musicRoomMsgs=Array.isArray(base.musicRoomMsgs)?base.musicRoomMsgs.length:0;}catch(_aMR){}
+      /* r17：并好的日记直接落进本机小备份和当前 state，
+         否则日记模块 load() 会用本机那份空的旧备份把它盖回去。 */
+      try{
+        if(base.diaryFeed&&Array.isArray(base.diaryFeed.entries)&&base.diaryFeed.entries.length){
+          base.diaryFeed.updatedAt=Math.max(Number(base.diaryFeed.updatedAt)||0,Date.now());
+          localStorage.setItem("e11.diaryFeed.v1",JSON.stringify(base.diaryFeed));
+          try{if(typeof state!=="undefined"&&state)state.diaryFeed=base.diaryFeed;}catch(_dFSt){}
+          try{if(window.__diaryFeedRender)window.__diaryFeedRender();}catch(_dFRen){}
+        }
+      }catch(_dFWrite){}
       var total=after.messages+after.cards+after.letters+after.guestbook+after.moments+(after.diary||0)+(after.musicRoomMsgs||0);
       if(!total)throw new Error("云端和本机备份里都没有内容");
       base.__savedAt=Date.now();
@@ -7623,6 +7743,8 @@ setTimeout(function(){
       var n=0;try{n+=(st.messages||[]).length*10;}catch(_){}
       ["letters","guestbook","moments","cards","redpackets","musicPlaylist","musicTaFavorites"].forEach(function(k){try{n+=(st[k]||[]).length*3;}catch(_){}});
       try{n+=st.diary&&st.diary.pages?Object.keys(st.diary.pages).length*8:0;}catch(_){}
+      /* r18：日记现在是信息流，打分只算老日记本页数会选到“日记很少甚至没有”的那份云端档。 */
+      try{n+=(st.diaryFeed&&Array.isArray(st.diaryFeed.entries)?st.diaryFeed.entries.length:0)*8;}catch(_){}
       return n;
     }
     function _latest(retry){
@@ -9221,7 +9343,17 @@ function __e11RealMsgN(st){
   }catch(_){return 0;}
 }
 function dbGet(k){return new Promise((res,rej)=>{
-  if(!db){res(undefined);return;}
+  if(!db){
+    /* r15：更新后第一次打开时，IndexedDB 往往还没 open 完，这里以前直接返回 undefined，
+       整站就当成本机是空档来画，用户看到「更新后数据全没了」，退出重进又都回来了。
+       现在等库开好再读（最多 6 秒），期间启动保存闸门（__e11BootLoading）也拦着不落盘。 */
+    var _w=0,_it=setInterval(function(){
+      _w+=120;
+      if(db){clearInterval(_it);dbGet(k).then(res,rej);return;}
+      if(_w>=6000){clearInterval(_it);res(undefined);}
+    },120);
+    return;
+  }
   var done=false,timer=null;
   function fin(ok,v){if(done)return;done=true;if(timer)clearTimeout(timer);ok?res(v):rej(v);}
   /* 事务被系统回收/数据库正在关闭时，onsuccess 可能永远不触发；以前备份页就卡在“读取中”。 */
@@ -11170,7 +11302,10 @@ function __e11MergeExitState(s,e){
       if(_dfEx&&Array.isArray(_dfEx.entries)){
         var _dfExTs=Number(_dfEx.updatedAt)||Number(_dfEx.entries[0]&&_dfEx.entries[0].time)||0;
         var _dfCurTs=Number(_dfCur&&_dfCur.updatedAt)||Number(_dfCur&&_dfCur.entries&&_dfCur.entries[0]&&_dfCur.entries[0].time)||0;
-        if(!_dfCur||!Array.isArray(_dfCur.entries)||_dfExTs>_dfCurTs){s.diaryFeed=_dfEx;ch=true;}
+        /* r18：导入/离站合并时日记也有并集，不再让“更新但更空”的那份整段顶掉。 */
+        if(!_dfCur||!Array.isArray(_dfCur.entries)||!_dfCur.entries.length){s.diaryFeed=_dfEx;ch=true;}
+        else if(window.__e11FeedUnion&&_dfCur.entries.length!==_dfEx.entries.length)s.diaryFeed=window.__e11FeedUnion(_dfCur,_dfEx),ch=true;
+        else if(_dfExTs>_dfCurTs+1)s.diaryFeed=_dfEx,ch=true;
       }
     }catch(_eExitDFeed){}
     var del=s.deletedIds||{};
@@ -11899,6 +12034,16 @@ function save(){
   /* b144：启动时发现当前库只剩默认档、正在从旧库/备份接回数据期间，禁止任何自动保存，
      否则默认档会带着新的时间戳先写进去，把刚要接回来的整份数据顶掉。 */
   if(window.__e11BootRescuing)return;
+  /* r16：更新/冷启动时，IndexedDB 还没读完、内存里还是默认空档的那几百毫秒里，
+     只要有任何一次渲染顺手 save()，空档就会带着新时间戳写回主库，
+     表现就是「更新后数据没了，退出再进又回来了」（第二次读到的是离站快照）。
+     读档完成前一律不落盘；最多保护 15 秒，超时就放行，避免异常时永远存不上。 */
+  try{
+    if(window.__e11BootLoading===1){
+      var _bt=window.__e11BootAt||(window.__e11BootAt=Date.now());
+      if(Date.now()-_bt<15000)return;
+    }
+  }catch(_eSaveGate){}
   try{window.__e11Dirty=1;}catch(_eDirty){}
   /* v43-236b25：任何改动都像换照片一样自动落盘——save() 之后最多 0.9 秒内，
      一定补写一份完整离站档（含四项图片备份）。不再等 6 秒、也不依赖退出事件，
@@ -12992,7 +13137,7 @@ function __healState(){
   }catch(e){}
 }
 async function init(){
-  try{window.__e11BootLoading=1;}catch(_eBootLoad0){}
+  try{window.__e11BootLoading=1;window.__e11BootAt=Date.now();}catch(_eBootLoad0){}
   aboutLoadStatus("正在读取本地记录…");
   /* v43-103：启动不再同步读取 2MB 级 localStorage 文字档/离站档。
      以前开屏要先 JSON.parse 三份大档，真机主线程被占住，表现就是黑屏很久、点不动。
@@ -17258,7 +17403,8 @@ function __e11TypeMyBubble(row,text,id){
     var timer=setInterval(function(){
       try{
         n+=step;b.textContent=full.slice(0,n);
-        try{__chatPinNow&&__chatPinNow();}catch(_){}
+        /* r21：逐字打出时只有人还在底部附近才跟随贴底；正在往上翻历史时绝不拽回底部 */
+        try{if(__chatNearBottom&&__chatNearBottom())__chatPinNow&&__chatPinNow();}catch(_){}
         if(n>=full.length){clearInterval(timer);b.textContent=full;}
       }catch(_){clearInterval(timer);}
     },delay);
@@ -17289,7 +17435,8 @@ function __e11TypePartnerBubble(row,text,id){
     var timer=setInterval(function(){
       try{
         n+=step;b.textContent=full.slice(0,n);
-        try{__chatPinNow&&__chatPinNow();}catch(_){}
+        /* r21：逐字打出时只有人还在底部附近才跟随贴底；正在往上翻历史时绝不拽回底部 */
+        try{if(__chatNearBottom&&__chatNearBottom())__chatPinNow&&__chatPinNow();}catch(_){}
         if(n>=full.length){clearInterval(timer);b.textContent=full;}
       }catch(_){clearInterval(timer);}
     },delay);
@@ -18274,9 +18421,12 @@ function __chatStickFor(ms){
     var l=document.getElementById("msglist");if(!l)return;
     if(window.__chatStickTimer)clearTimeout(window.__chatStickTimer);
     var until=Date.now()+(Number(ms)||1600);
+    window.__chatStickOff=0;
     var stick=function(){
       if(Date.now()>until)return;
-      if(Date.now()-(window.__lastUserScroll||0)<260)return;   /* 用户自己在滑，就别抢 */
+      if(window.__chatStickOff)return;                          /* r21：用户上翻看历史，这次粘底作废 */
+      if(Date.now()-(window.__lastUserScroll||0)<260)return;
+      try{if(l.isConnected&&__chatGapPx()>260){window.__chatStickOff=1;return;}}catch(_){}
       try{if(l.isConnected)l.scrollTop=l.scrollHeight;}catch(e){}
     };
     if(!window.__chatStickBound){
@@ -18297,6 +18447,24 @@ function __chatShowNewPill(){
     p.textContent=(n>1?(n+" 条新消息"):"有新消息")+" ↓";
     p.hidden=false;
   }catch(e){}
+}
+/* r15：用户往上翻历史时来了新消息，以前只是悄悄追加到底部，
+   屏幕上看不到、也没有任何提示，表现就是「有新消息但页面没提示、也没定位」。
+   这里算出离底部还有多远，超过一屏的一小截就点亮「有新消息 ↓」。 */
+function __chatGapPx(){try{var c=document.querySelector("#msglist");if(!c)return 0;return c.scrollHeight-c.scrollTop-c.clientHeight;}catch(_){return 0;}}
+function __chatNearBottom(){return __chatGapPx()<=140;}
+function __chatMaybeNewPill(){
+  try{
+    if(String(window.__curView||"")!=="view-chat")return;
+    if(__chatNearBottom())return;
+    window.__chatNewBelow=(Number(window.__chatNewBelow)||0)+1;
+    __chatShowNewPill();
+    /* 有的路径追加后会顺手把列表贴到底（图片解码、pin 逻辑）。
+       贴底了就不该再挂「有新消息 ↓」，120ms 后复查一次，已经到底就自己收掉。 */
+    setTimeout(function(){
+      try{if(__chatNearBottom()){window.__chatNewBelow=0;__chatHideNewPill();}}catch(_){}
+    },220);
+  }catch(_){}
 }
 function __chatHideNewPill(){
   try{var p=document.getElementById("chat-new-pill");if(p)p.hidden=true;}catch(e){}
@@ -19609,6 +19777,7 @@ function __appendChatMsg(mid){
       var _rowNow=null;
       try{_rowNow=m.id?document.querySelector('#msglist [data-id="'+String(m.id).replace(/"/g,'`')+'"]'):null;}catch(_){}
       if(!(m.type==="image"&&m.src)||_rowNow){try{_chatSig=_chatSigNow();}catch(e){}}
+      if(m&&m.from==="partner")__chatMaybeNewPill();
       return true;
     }
   }catch(e){}
@@ -19631,6 +19800,7 @@ function __chatAppendPartner(mid){
       return;
     }
     if(m)ok=chatAppendTail(m);
+    if(ok&&m&&m.from==="partner")__chatMaybeNewPill();
   }catch(e){ok=false;}
   if(!ok)renderChat();
   save();
@@ -26287,7 +26457,9 @@ function __e11DownloadBlob(blob,fname){
 }
 function __e11DataCounts(){
   try{
-    return {messages:(state.messages||[]).length,letters:(state.letters||[]).length,moments:(state.moments||[]).length,guestbook:(state.guestbook||[]).length,cards:(state.cards||[]).length};
+    /* r18：把日记也算进“数据有没有丢”的判断里。 */
+    var _df=(state.diaryFeed&&Array.isArray(state.diaryFeed.entries))?state.diaryFeed.entries.length:0;
+    return {messages:(state.messages||[]).length,letters:(state.letters||[]).length,moments:(state.moments||[]).length,guestbook:(state.guestbook||[]).length,cards:(state.cards||[]).length,diary:_df,diaryFeed:_df};
   }catch(_){return {messages:0,letters:0,moments:0,guestbook:0,cards:0};}
 }
 function __e11ExportGuardSet(c){
@@ -26299,7 +26471,7 @@ window.__e11ExportGuardCheck=function(){
     var g=JSON.parse(raw);if(!g||!g.at||Date.now()-g.at>30*60*1000){sessionStorage.removeItem("e11.exportGuard.v1");return 0;}
     if(localStorage.getItem("e11.resetLocalOnly.v1")){sessionStorage.removeItem("e11.exportGuard.v1");return 0;}
     var b=g.counts||{},n=__e11DataCounts();
-    var lost=(b.messages>0&&n.messages===0)||(b.letters>0&&n.letters===0)||(b.moments>0&&n.moments===0)||(b.guestbook>0&&n.guestbook===0)||(b.cards>0&&n.cards===0);
+    var lost=(b.messages>0&&n.messages===0)||(b.letters>0&&n.letters===0)||(b.moments>0&&n.moments===0)||(b.guestbook>0&&n.guestbook===0)||((b.diary||0)>0&&(n.diary||0)===0)||(b.cards>0&&n.cards===0);
     if(!lost){sessionStorage.removeItem("e11.exportGuard.v1");return 0;}
     sessionStorage.removeItem("e11.exportGuard.v1");
     try{toast("导出后数据异常，正在从自动备份恢复…");}catch(_){}
@@ -26585,7 +26757,7 @@ $("btn-export").addEventListener("click",function(){
     setTimeout(function(){
       try{
         var n=__e11DataCounts();
-        var lost=(_before.messages>0&&n.messages===0)||(_before.letters>0&&n.letters===0)||(_before.moments>0&&n.moments===0)||(_before.guestbook>0&&n.guestbook===0)||(_before.cards>0&&n.cards===0);
+        var lost=(_before.messages>0&&n.messages===0)||(_before.letters>0&&n.letters===0)||(_before.moments>0&&n.moments===0)||(_before.guestbook>0&&n.guestbook===0)||((_before.diary||0)>0&&(n.diary||0)===0)||(_before.cards>0&&n.cards===0);
         if(lost&&window.__bkMergeNewest){
           try{toast("检测到数据异常，正在从自动备份恢复…");}catch(_){}
           window.__bkMergeNewest();
@@ -26609,7 +26781,7 @@ $("btn-export").addEventListener("click",function(){
         _ls[_k]=localStorage.getItem(_k);
       }
     }catch(_){}
-    const _counts={messages:(state.messages||[]).length,letters:(state.letters||[]).length,moments:(state.moments||[]).length,guestbook:(state.guestbook||[]).length,cards:(state.cards||[]).length,groups:(state.groups||[]).length,emojis:(state.emojis||[]).length,partnerEmojis:(state.partnerEmojis||[]).length};
+    const _counts={messages:(state.messages||[]).length,letters:(state.letters||[]).length,moments:(state.moments||[]).length,guestbook:(state.guestbook||[]).length,diary:((state.diaryFeed&&state.diaryFeed.entries)||[]).length,cards:(state.cards||[]).length,groups:(state.groups||[]).length,emojis:(state.emojis||[]).length,partnerEmojis:(state.partnerEmojis||[]).length};
     const data={app:"privateChat",version:4,partial:false,exportedAt:new Date().toISOString(),meta:{counts:_counts,idbKeys:Object.keys(idbAll||{}).length,lsKeys:Object.keys(_ls).length},state:state,extras:_ls,idb:idbAll||{}};
     var _raw="";
     var blob=null;
@@ -27409,10 +27581,27 @@ function updateNewBadge(){
      旧存档消息没有 unread 字段（undefined），天然不算未读，不会把历史消息全标红。 */
   try{
     var _vcR=document.getElementById("view-chat");
-    if(_vcR&&_vcR.classList.contains("open")){newR=0;newRext=0;}
-    else{
+    /* r16：红点改成「已读水位线」口径。
+       以前数的是每条消息上的 unread 标记，只要有哪条路径标了未读却没被清掉（或者聊天页开着时新消息进来），
+       回到主页就会一直亮着，看起来像「读过了红点还在」。
+       现在记一个 state.chatReadAt（最后一次在聊天页看到的消息时间），
+       只有比它更新的对方消息才算未读；进聊天页时水位线立刻推到最新。 */
+    var _msgsAll=state.messages||[];
+    var _maxT=0;
+    for(var _mi=0;_mi<_msgsAll.length;_mi++){var _mt=Number(_msgsAll[_mi]&&_msgsAll[_mi].time)||0;if(_mt>_maxT)_maxT=_mt;}
+    if(_vcR&&_vcR.classList.contains("open")){
+      newR=0;newRext=0;
+      if((Number(state.chatReadAt)||0)<_maxT){state.chatReadAt=_maxT;}
+    }else{
       var _rpUnread=(state.redpackets||[]).filter(function(r){return r&&r.dir==="in"&&r.status!=="claimed"&&r.status!=="declined";}).length;
-      var _msgUnread=(state.messages||[]).filter(function(m){return m&&m.from==="partner"&&m.seen!==true&&m.unread===true&&m.type!=="sys"&&!m.recalled;}).length;
+      var _wm=Number(state.chatReadAt)||0;
+      var _msgUnread=0;
+      for(var _mj=0;_mj<_msgsAll.length;_mj++){
+        var _m=_msgsAll[_mj];
+        if(!_m||_m.from!=="partner"||_m.type==="sys"||_m.recalled)continue;
+        if((Number(_m.time)||0)<=_wm)continue;
+        _msgUnread++;
+      }
       newR=_msgUnread+_rpUnread+newRext;
     }
   }catch(e){}
@@ -27903,17 +28092,14 @@ function showView(id){
     if(typeof renderStorageInfo==="function")setTimeout(renderStorageInfo,150);
   }
   if(id==="view-letters"){
-    /* 进信箱即视为已看过：把对方来信标已读并落库，同时记一份独立已读小表，
-       避免进过列表后信箱角标还挂着、退出重进又复活（与聊天/动态/留言一致）。 */
+    /* r15：以前一进信箱就把所有对方来信标成已读，结果主页信箱从来没红点，
+       进了页面也没有「有新来信」的提示、更不会定位到那封信。
+       现在进页面只做两件事：① 顶部提示条告诉你有几封新信；② 自动滚到最新那封并闪一下。
+       真正标已读交给用户点提示条（或在弹层里看完那封）。 */
     try{
-      var _ltUn=(state.letters||[]).filter(function(l){return l&&l.from==="partner"&&!l.read;});
-      if(_ltUn.length){
-        var _now=Date.now();
-        _ltUn.forEach(function(l){l.read=true;l.readAt=l.readAt||_now;});
-        save();__ltReadRemember(_ltUn.map(function(l){return l.id;}));
-        try{window.__rSig&&(window.__rSig["letters"]=null);}catch(_){}
-      }
-    }catch(_eLtRead){}
+      var _ltUn0=(state.letters||[]).filter(function(l){return l&&l.from==="partner"&&!l.read;});
+      window.__ltPendingUnread=_ltUn0;
+    }catch(_eLtRead0){}
     updateNewBadge();
     /* 有现成列表且数据签名没变时只更新提示条，不再把 80 多封信整块重拼一遍（进信箱更快） */
     var _ltReady=false;
@@ -27931,10 +28117,13 @@ function showView(id){
     try{__restoreMePhotoFromBackup();}catch(e){}
     try{__cpPhotoBakRestore();}catch(e){}
   }
-  if(id==="view-guestbook"){newN=0;try{var _gu=(state.guestbook||[]).filter(function(n){return n&&n.from==="partner"&&n.unread;}).map(function(n){return n.id;});
+  if(id==="view-guestbook"){try{var _gu=(state.guestbook||[]).filter(function(n){return n&&n.from==="partner"&&n.unread;}).map(function(n){return n.id;});
     _gu.forEach(function(id){if(gbUnread.indexOf(id)<0)gbUnread.push(id);});
     gbUnread=gbUnread.filter(function(id){return (state.guestbook||[]).some(function(n){return n&&n.id===id;});});
-    (state.guestbook||[]).forEach(function(n){if(n&&n.from==="partner")n.unread=false;});save();}catch(e){}updateNewBadge();renderGuestbook();$("gb-avatar").src=state.partner.avatar||avatarSvg("#5AC8FA");$("gb-name").textContent="@"+(state.profile.partnerMpName||state.partner.name||"对方");$("gb-prompt").textContent=state.settings.gbPrompt||"你说 我在听";}
+    /* r15：以前一进留言页就把 unread 全部清掉再 save，主页留言红点当场消失，
+       用户看到的就是「明明有新留言却没有红点」。现在只把提示条亮出来，
+       未读状态保留到用户点提示条，红点该亮就亮。 */
+  }catch(e){}updateNewBadge();renderGuestbook();$("gb-avatar").src=state.partner.avatar||avatarSvg("#5AC8FA");$("gb-name").textContent="@"+(state.profile.partnerMpName||state.partner.name||"对方");$("gb-prompt").textContent=state.settings.gbPrompt||"你说 我在听";}
   if(id==="view-me"){renderMe();try{renderMePhotos();}catch(_){}
     /* 进主页就按上次保存的样子还原：一页的图标/照片尺寸 + 二页拖拽缩放后的位置尺寸，
        都在这一帧里套好，所以进去看到的就是自己调好的样子 */
@@ -33185,6 +33374,26 @@ function renderLetters(force){
     if(_li<_html.length)setTimeout(appendLetterChunk,0);
   }
   appendLetterChunk();
+  /* r15：进信箱后自动定位到最新一封未读来信，并在卡片上闪一下，
+     以前进页面什么都不提示，用户得自己往下翻才能找到哪封是新的。 */
+  try{
+    var _pend=window.__ltPendingUnread||[];
+    if(_pend.length){
+      window.__ltPendingUnread=null;
+      var _newest=_pend.slice().sort(function(a,b){return (Number(b.time)||0)-(Number(a.time)||0);})[0];
+      setTimeout(function(){
+        try{
+          var _lk=list.querySelector('[data-lopen="'+_newest.id+'"]');
+          var _card=_lk&&_lk.closest?(_lk.closest(".lt-card")||_lk.closest(".lt-sub")):_lk;
+          if(_card){
+            _card.scrollIntoView({behavior:"smooth",block:"center"});
+            _card.classList.add("qa-flash");
+            setTimeout(function(){try{_card.classList.remove("qa-flash");}catch(_){}} ,1800);
+          }
+        }catch(_eLtJump){}
+      },220);
+    }
+  }catch(_eLtPending){}
   /* 到点的信静默落盘（显示已经是“已读”，这里只同步存档） */
   setTimeout(function(){try{lettersReadTick(true);}catch(e){}},0);
   /* 一封信都没有时，顺手清掉聊天里残留的来信提示，避免“没有信件却提示有消息”。
@@ -33224,14 +33433,17 @@ function unreadLetters(){return (state.letters||[]).filter(l=>l.from==="partner"
 /* 信箱顶部提示条：和留言的「🔔 有新留言」一致，点一下才把这批信标成已读 */
 function __ltNewbar(){
   var el=document.getElementById("lt-newbar");if(!el)return;
-  var un=(state.letters||[]).filter(function(l){return l&&l.from==="partner"&&!l.read&&(Date.now()-(Number(l.time)||0))<LETTER_READ_DELAY;});
+  /* r15：不再用「2 小时内」这个窗口。只要还有未读的对方来信，就给出提示；
+     点提示才标已读并打开最新一封，之前是进页面就被静默清掉，红点自然永远看不到。 */
+  var un=(state.letters||[]).filter(function(l){return l&&l.from==="partner"&&!l.read;});
+  un.sort(function(a,b){return (Number(b.time)||0)-(Number(a.time)||0);});
   if(!un.length){el.classList.add("hidden");el.textContent="";el.onclick=null;return;}
   el.classList.remove("hidden");
   el.innerHTML=__e11BellIcon()+" 有 "+(un.length>1?un.length+" 封新来信":"一封新来信")+" · 点击查看";
   el.onclick=function(){
     try{un.forEach(function(l){l.read=true;l.readAt=Date.now();});newL=0;save();__ltReadRemember(un.map(function(id){return id.id;}));}catch(e){}
     try{window.__rSig&&(window.__rSig["letters"]=null);}catch(e){}
-    try{renderLetters();updateNewBadge();}catch(e){}
+    try{renderLetters(true);updateNewBadge();}catch(e){}
     try{var first=un[0];if(first&&typeof openLetterView==="function")openLetterView(first.id);}catch(e){}
   };
 }
@@ -34291,6 +34503,14 @@ var _lsBtn=$("letter-send");if(_lsBtn)_lsBtn.addEventListener("click",function()
 
 /* ===== 留言板 ===== */
 function renderGuestbook(force){
+  /* r15：冷启动后 gbUnread 是空的，只靠“新消息到达时才 push”的话，重启进来一条提示都没有。
+     这里把 state 里现存的未读留言并进来，提示条才能反映真实未读。 */
+  try{
+    (state.guestbook||[]).forEach(function(n){
+      if(n&&n.from==="partner"&&n.unread&&gbUnread.indexOf(n.id)<0)gbUnread.push(n.id);
+    });
+    gbUnread=gbUnread.filter(function(id){return (state.guestbook||[]).some(function(n){return n&&n.id===id;});});
+  }catch(_eGbSeed){}
   try{
     if(!window.__stateReady||!state||!Array.isArray(state.guestbook)||!document.getElementById("note-list")){
       setTimeout(function(){try{renderGuestbook(true);}catch(_){}},260);return;
@@ -34546,6 +34766,13 @@ function renderGuestbook(force){
         }
       }
       gbUnread=gbUnread.filter(id=>!ids.includes(id));
+      /* r15：点提示条 = 真的看过这批，这里才清 unread 并落盘（以前进页面就清，红点留不住） */
+      try{
+        var _hit=false;
+        (state.guestbook||[]).forEach(function(n){if(n&&ids.indexOf(n.id)>=0&&n.unread){n.unread=false;n.readAt=Date.now();_hit=true;}});
+        if(_hit){save();try{__flushSave();}catch(_){}} 
+        try{updateNewBadge();}catch(_){}
+      }catch(_eGbRead){}
       if(el){
         el.scrollIntoView({behavior:"smooth",block:"center"});
         el.classList.add("qa-flash");
@@ -39335,6 +39562,18 @@ function __fitSnap(){
 }
 window.__fitVerify=function(){
   try{
+    /* r16：主流宽度下任何缩放都不该存在。这里不再等数据库/dock 就绪，
+       先把三页 transform 清干净，避免历史脏比例把主页、情侣页永久压小。 */
+    try{
+      if(Math.round(window.innerWidth||0)>340){
+        var _dirty=((Number(window.__fitK1)||1)!==1||(Number(window.__fitK2)||1)!==1||(Number(window.__fitK3)||1)!==1);
+        __fitInners().forEach(function(el){if(el&&el.style&&el.style.transform){el.style.transform="";el.style.transformOrigin="";_dirty=true;}});
+        if(_dirty){window.__fitK1=1;window.__fitK2=1;window.__fitK3=1;window.__fitK=1;
+          try{localStorage.removeItem("e11.fit.fixed.v3");}catch(_eClr){}
+          try{if(typeof state!=="undefined"&&state)state.fit=null;}catch(_eClr2){}}
+        return 1;
+      }
+    }catch(_eWideClr){}
     if(!window._dbReady)return 0;
     if(window.__fitVerifying)return 0;
     if(!window.__dockTopPx)return 0;
@@ -39389,6 +39628,37 @@ try{window.addEventListener("resize",function(){try{window.__fitVerifySoon();}ca
 try{document.addEventListener("visibilitychange",function(){if(!document.hidden){try{window.__fitVerifySoon();}catch(_){}}});}catch(_eFitVV){}
 function __fitApply(k){
   var kk=Number(k)||1;if(kk>0.995)kk=1;if(kk<0.62)kk=0.62;
+  /* r15：主因修复。以前只在小屏量比例，但缓存（localStorage / state.fit）里可能存着
+     早先某个更小窗口、地址栏展开、文件预览时量出的 0.8x，换到正常全屏就照着这个比例压小整页，
+     表现就是「莫名其妙缩小」。这里一刀切：内屏宽 > 340 一律 1.0，任何缓存比例都不再套用。 */
+  /* r15：启动瞬间 innerWidth 还可能是 0 或很小（WebView 首帧/文件预览），
+     这时如果照缓存比例压一次，整页会一直停在缩小状态，看起来就是「莫名其妙缩小」。
+     宽度不可信就什么都不做，等布局稳定后重新算。 */
+  try{
+    var _vw0=Math.round(window.innerWidth||0);
+    if(_vw0>0&&_vw0<200){
+      /* r16：宽度不可信时绝对不能套缓存比例——以前这里是「照旧返回缓存 k」，
+         而缓存里往往是从窄窗口/文件预览量出来的 0.9x，于是三页里用量身高的那两页
+         （主页、情侣页）一开就整块缩小，日记页因为比例刚好 1 看起来正常。
+         现在改成：宽度不可信就先把 transform 清干净（1.0），等一次真实复核再定量。 */
+      __fitInners().forEach(function(el){if(!el)return;el.style.transform="";el.style.transformOrigin="";});
+      window.__fitK1=1;window.__fitK2=1;window.__fitK3=1;window.__fitK=1;
+      return 1;
+    }
+  }catch(_w0){}
+  try{
+    if(Math.round(window.innerWidth||0)>340){
+      var _reset=false;
+      if((Number(window.__fitK1)||1)!==1||(Number(window.__fitK2)||1)!==1||(Number(window.__fitK3)||1)!==1)_reset=true;
+      window.__fitK1=1;window.__fitK2=1;window.__fitK3=1;window.__fitK=1;
+      __fitInners().forEach(function(el){if(!el)return;el.style.transform="";el.style.transformOrigin="";});
+      try{var _ms0=document.querySelector("#view-me .me-scroll");if(_ms0)_ms0.classList.remove("fit-scroll");}catch(_e0){}
+      if(_reset){try{localStorage.removeItem("e11.fit.fixed.v3");}catch(_e1){}
+        try{if(typeof state!=="undefined"&&state)state.fit=null;}catch(_e2){}}
+      return 1;
+    }
+  }catch(_eWide){}
+
   /* v43-183h：默认/经典布局也按屏幕真实高度等比适配。
      不再把 0.94 以下的溢出强行改成 1.0 交给滚动；照片框/小组件一起缩放，
      照片框自身记录的宽高不变，换屏幕只换整页比例。 */
@@ -39590,6 +39860,13 @@ window.__fitCompute=function(force){
      之后冷启动、内容变多、图片加载完成都直接套存下来的比例，不再重算一次把用户看到的尺寸改掉。 */
   /* v44-236b68：按用户要求——每种屏幕（iPhone / 安卓 / iPad，宽度+高度+桌面布局）第一次进入时自适应一次，
      量好的比例存进本机，之后就用这个比例，不再每次开机重量、也不会因为内容晚渲染而又缩一下。 */
+  /* r15：宽屏（>340）不再读任何缓存比例，永远 1.0 —— 见 __fitApply 里的说明 */
+  if(Math.round(window.innerWidth||0)>340){
+    window.__fitK1=1;window.__fitK2=1;window.__fitK3=1;window.__fitK=1;
+    try{__fitApply(1);}catch(_eWide1){}
+    window.__fitCtxApplied=ctx;window.__fitValid=true;window.__fitFrozen=true;window.__fitLocked=true;
+    return 1;
+  }
   var fx=window.__fitFixedGet(ctx);
   /* v44-236b48：套用存下来的比例前先试一遍。以前只认缓存：加了组件、照片框变大、
      或者换了新版本后内容变高，旧比例就会把内容压到固定栏下面/压得太小，
@@ -44222,7 +44499,7 @@ body.ui-dark #view-music-home.myh-bg-light{--myh-ink:#f2f2f7;--myh-sub:rgba(235,
         var c=window.__E11CleanBulkTombs();
         if(rs){rs.style.display="block";rs.textContent="已清 "+(c.removed||0)+" 条误删标记，正在恢复…";}
         var r=await window.__E11DeepRestore({quick:1});
-        toast("已清 "+(c.removed||0)+" 条误删标记；恢复后聊天 "+r.after.messages+" 条 · 信 "+r.after.letters+" · 留言 "+r.after.guestbook+" · 动态 "+r.after.moments);
+        toast("已清 "+(c.removed||0)+" 条误删标记；恢复后聊天 "+r.after.messages+" 条 · 日记 "+(r.after.diary||0)+" 条 · 信 "+r.after.letters+" · 留言 "+r.after.guestbook+" · 动态 "+r.after.moments);
         try{var dbg=$("restore-debug");if(dbg&&r.debug){dbg.style.display="block";dbg.textContent=r.debug.join("\n");}}catch(_){}
         setTimeout(function(){location.reload();},900);
       }catch(e){toast("清理失败："+String(e&&e.message||e).slice(0,100));}
@@ -46240,8 +46517,47 @@ body.ui-dark #view-music-home.myh-bg-light{--myh-ink:#f2f2f7;--myh-sub:rgba(235,
     if(!f.entries.length)f.inited=false;
     return f;
   }
+  /* r19：日记只保留一套代码（信息流 diaryFeed）。
+     旧日记本那一套 state.diary.pages 现在只做「一次性搬迁」：把旧页面正文变成信息流条目，
+     搬完就把旧字段清空，之后没有任何读写再依赖它。 */
+  function migrateLegacyDiary(obj){
+    try{
+      var st=obj;if(!st||typeof st!=='object')return 0;
+      var pages=(st.diary&&st.diary.pages)||null;
+      var keys=pages?Object.keys(pages):[];
+      if(!keys.length)return 0;
+      if(!st.diaryFeed||typeof st.diaryFeed!=='object')st.diaryFeed={entries:[],replies:[]};
+      var f=st.diaryFeed;if(!Array.isArray(f.entries))f.entries=[];
+      if(!Array.isArray(f.replies))f.replies=[];
+      var have={};f.entries.forEach(function(e){if(e&&e.id)have[String(e.id)]=1;});
+      var added=0;
+      keys.forEach(function(k){
+        var pg=pages[k];if(!pg||typeof pg!=='object')return;
+        var id='legacy:'+k;if(have[id])return;
+        var txt=String(pg.text||pg.body||pg.content||pg.note||'').trim();
+        var ph=Array.isArray(pg.photos)?pg.photos.slice():[];
+        var im=pg.img||pg.photo||pg.cover;
+        if(im&&!ph.length)ph=[im];
+        if(!txt&&!ph.length)return;
+        f.entries.push({id:id,time:Number(pg.time||pg.updatedAt||pg.createdAt)||Date.now(),text:txt,side:(pg.side==='partner'?'partner':'me'),ph:ph,__legacy:1});
+        added++;
+      });
+      if(added){
+        f.entries.sort(function(a,b){return (Number(a.time)||0)-(Number(b.time)||0);});
+        f.updatedAt=Date.now();f.inited=true;
+        try{sanitizeFeed(f);}catch(_eSf){}
+      }
+      st.diary={pages:{}};
+      return added;
+    }catch(_eMig){return 0;}
+  }
+  window.__e11MigrateLegacyDiary=migrateLegacyDiary;
   function load(){
     if(!state.diaryFeed||typeof state.diaryFeed!=='object')state.diaryFeed={};
+    try{
+      var _migN=migrateLegacyDiary(state);
+      if(_migN){try{save();}catch(_eMigSave){}}
+    }catch(_eMigLoad){}
     var f=state.diaryFeed;
     /* 日记板块单独有一份同步小备份：启动主档/数据库可能还没把新板块带上，
        刷新或写完马上退出时，以更新时间较新的那份为准。 */
@@ -46249,7 +46565,11 @@ body.ui-dark #view-music-home.myh-bg-light{--myh-ink:#f2f2f7;--myh-sub:rgba(235,
       var _sv=JSON.parse(localStorage.getItem(DF_KEY)||'null');
       if(_sv&&Array.isArray(_sv.entries)){
         var _curTs=Number(f.updatedAt)||0,_svTs=Number(_sv.updatedAt)||0;
-        if(!Array.isArray(f.entries)||!f.entries.length||_svTs>_curTs+1){f=_sv;state.diaryFeed=f;}
+        if(!Array.isArray(f.entries)||!f.entries.length){f=_sv;state.diaryFeed=f;}
+        /* r16：两份都有内容时按 id 并集，不再让本地那份整份顶掉刚恢复进来的日记。 */
+        else if(window.__e11FeedUnion&&(_svTs>_curTs+1||f.entries.length!==_sv.entries.length)){
+          f=window.__e11FeedUnion(f,_sv);state.diaryFeed=f;
+        }
       }
     }catch(_eDFLoad){}
     if(!Array.isArray(f.entries))f.entries=[];
@@ -46279,7 +46599,14 @@ body.ui-dark #view-music-home.myh-bg-light{--myh-ink:#f2f2f7;--myh-sub:rgba(235,
         if(!f||!Array.isArray(f.entries))return;
         sanitizeFeed(f);
         var cur=state.diaryFeed||{},curTs=Number(cur.updatedAt)||0,svTs=Number(f.updatedAt)||0;
-        if(svTs>curTs+1||!Array.isArray(cur.entries)||!cur.entries.length){state.diaryFeed=f;if(!f.entries.length)f.inited=false;init();if(openState)render();return;}
+        if(!Array.isArray(cur.entries)||!cur.entries.length){state.diaryFeed=f;if(!f.entries.length)f.inited=false;init();if(openState)render();return;}
+        /* r18：数据库那份和内存那份都有内容时做并集，避免“库里更新但条目更少”把日记吃掉。 */
+        if(window.__e11FeedUnion&&cur.entries.length!==f.entries.length){
+          state.diaryFeed=window.__e11FeedUnion(cur,f);try{save();}catch(_eHFeed){}
+          if(openState)render();
+          return;
+        }
+        if(svTs>curTs+1){state.diaryFeed=f;if(openState)render();return;}
         /* 同一份更新里，localStorage 可能因空间不足把 ph 清空；数据库这份补回照片。 */
         var byId={};(cur.entries||[]).forEach(function(e){if(e&&e.id)byId[e.id]=e;});
         var filled=0;
@@ -46672,6 +46999,8 @@ body.ui-dark #view-music-home.myh-bg-light{--myh-ink:#f2f2f7;--myh-sub:rgba(235,
   window.__diaryFeedOpen=open;
   window.__diaryFeedClose=close;
   window.__diaryFeedCheck=check;
+  /* r16：恢复备份后要让日记立刻按新数据重画，不然要退出去再进来才看得到 */
+  window.__diaryFeedRender=function(){try{load();if(openState)render();else try{updateBadgeNow&&updateBadgeNow();}catch(_b){}}catch(_r){}};
   setInterval(function(){try{check();}catch(_){}},30000);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)try{check();}catch(_){}});
   setTimeout(function(){try{check();}catch(_){}},1200);
@@ -47600,6 +47929,91 @@ body.mt-ink-light .me-region,body.mt-ink-light .me-app-lb{color:#111!important;t
   window.addEventListener("e11-install-ready",function(){maybeShow();});
   window.addEventListener("appinstalled",function(){try{localStorage.setItem(KEY,"1");}catch(_){}close();});
   if(window.__e11InstallPrompt)maybeShow();
+})();
+</script>
+
+<script id="__e11_safety_net">
+/* r15 数据保险：
+   更新（换新版 HTML）后出现过「数据全没了」——实际内容还在旧库里，但启动时各种快照优先级
+   打架，最后落到默认档，看起来就是清空。
+   这里做两件事：
+   ① 每次保存后把「纯文字档」另存一份（e11.safety.core.v1，去掉头像/图片大字段），
+      不管 IndexedDB、账号作用域、快照优先级怎么变，这份都跟着本机走；
+   ② 本轮启动如果发现「版本号变了」（更新后的第一次打开），并且聊天/信件数量比保险档少一半以上，
+      自动把保险档接回来，再提示一次，不用用户去点恢复。 */
+(function(){
+  var KEY="e11.safety.core.v1";
+  var SEEN="";try{SEEN=String(localStorage.getItem("e11.buildSeen.v1")||"");}catch(_){SEEN="";}
+  function slim(){
+    try{
+      if(typeof state==="undefined"||!state)return null;
+      var p=state.profile||{};
+      var cp={};try{cp=JSON.parse(JSON.stringify(p));}catch(_eCp){cp={};}
+      ["meAvatar","partnerAvatar","cpMeAvatar","cpPartnerAvatar","cpPhoto","cpPhotoCard","cpPhotoSub","cpRecord","mePhoto","cover","coverImg"].forEach(function(k){delete cp[k];});
+      var o={
+        v:1,ts:Date.now(),build:window.__E11_BUILD||"",
+        messages:(state.messages||[]).slice(-400),
+        letters:state.letters||[],moments:state.moments||[],guestbook:state.guestbook||[],
+        cards:state.cards||[],groups:state.groups||[],redpackets:state.redpackets||[],
+        profile:cp,
+        me:{name:(state.me&&state.me.name)||""},partner:{name:(state.partner&&state.partner.name)||""},
+        settings:state.settings||null,
+        cp2Layout:state.cp2Layout||null,home3Layout:state.home3Layout||null,
+        msgCount:(state.messages||[]).length,letterCount:(state.letters||[]).length
+      };
+      return o;
+    }catch(_eSlim){return null;}
+  }
+  function put(){
+    try{
+      var o=slim();if(!o)return 0;
+      if(!o.msgCount&&!o.letterCount&&!(o.profile&&o.profile.mpName))return 0;
+      var txt=JSON.stringify(o);
+      if(txt.length>1600000)return 0; /* 太大就不占配额，改写瘦身版 */
+      localStorage.setItem(KEY,txt);return 1;
+    }catch(_ePut){return 0;}
+  }
+  function read(){try{return JSON.parse(localStorage.getItem(KEY)||"null");}catch(_){return null;}}
+  function restore(){
+    var g=read();if(!g)return 0;
+    var cur=(typeof state!=="undefined"&&state)?state:null;if(!cur)return 0;
+    var cMsg=(cur.messages||[]).length,cLet=(cur.letters||[]).length;
+    var gMsg=Number(g.msgCount)||0,gLet=Number(g.letterCount)||0;
+    var emptyName=!((cur.profile||{}).mpName);
+    var fewer=(gMsg>=5&&cMsg<gMsg*0.5)||(gLet>=2&&cLet<gLet*0.5)||(emptyName&&g.profile&&g.profile.mpName&&(gMsg||gLet));
+    if(!fewer)return 0;
+    try{sessionStorage.setItem("__e11SafetyDone","1");}catch(_){}
+    try{
+      if(Array.isArray(g.messages)&&g.messages.length>(cur.messages||[]).length)cur.messages=g.messages;
+      if(Array.isArray(g.letters)&&g.letters.length>(cur.letters||[]).length)cur.letters=g.letters;
+      if(Array.isArray(g.moments)&&g.moments.length>(cur.moments||[]).length)cur.moments=g.moments;
+      if(Array.isArray(g.guestbook)&&g.guestbook.length>(cur.guestbook||[]).length)cur.guestbook=g.guestbook;
+      if(Array.isArray(g.cards)&&g.cards.length>(cur.cards||[]).length)cur.cards=g.cards;
+      if(Array.isArray(g.groups)&&g.groups.length>(cur.groups||[]).length)cur.groups=g.groups;
+      cur.profile=cur.profile||{};
+      Object.keys(g.profile||{}).forEach(function(k){
+        if((cur.profile[k]===undefined||cur.profile[k]==="")&&g.profile[k]!==undefined)cur.profile[k]=g.profile[k];
+      });
+      if(!(cur.me&&cur.me.name)&&g.me&&g.me.name){cur.me=cur.me||{};cur.me.name=g.me.name;}
+      cur.__savedAt=Date.now();
+      try{save();__flushSave&&__flushSave();}catch(_eSv){}
+      try{sessionStorage.setItem("__forceIdbRestore","1");}catch(_eF){}
+      try{if(typeof toast==="function")toast("检测到更新后数据不全，已自动恢复（聊天"+(cur.messages||[]).length+"条）");}catch(_eT){}
+      setTimeout(function(){try{location.reload();}catch(_){}},600);
+      return 1;
+    }catch(_eR){return 0;}
+  }
+  /* 定时保一份；离开页面、切后台也保一份 */
+  setInterval(put,15000);
+  try{window.addEventListener("pagehide",put);document.addEventListener("visibilitychange",function(){if(document.hidden)put();});}catch(_eEv){}
+  /* 更新首启：版本号变了才检查一次；同一轮只做一次，避免循环重载 */
+  try{
+    if(SEEN&&SEEN!==String(window.__E11_BUILD||"")){
+      var done=false;try{done=sessionStorage.getItem("__e11SafetyDone")==="1";}catch(_d){done=false;}
+      if(!done)setTimeout(function(){try{restore();}catch(_){}},6000);
+    }
+  }catch(_eBoot){}
+  window.__e11SafetyNow=put;window.__e11SafetyRestore=restore;
 })();
 </script>
 </body>
