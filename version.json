@@ -1,7 +1,7 @@
 {
-  "build": "2026-12-09v265r28-212034",
-  "versionCode": 719,
+  "build": "2026-12-10v265r59-220312",
+  "versionCode": 748,
   "apk": "",
-  "versionName": "2026-12-09v265r28-212034",
-  "notes": "网页部署版；不含 APK"
+  "versionName": "v265r59",
+  "notes": "网页部署版；统计进加号 + 布叽岛白屏修复；不含 APK"
 }

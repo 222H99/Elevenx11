@@ -5,7 +5,7 @@
    - 有缓存先在很短时间内等一次线上最新 HTML；拿到且构建号更新就用新的，
      拿不到或没变化就回缓存；后台始终把成功的新 HTML 写回缓存，下次打开即最新。
    - 版本号直接从 HTML 的 app-build meta 提取，不依赖外部 version.json。 */
-const E11_VERSION = "2026-12-09v265r28-212034";
+const E11_VERSION = "2026-12-10v265r59-220312";
 const E11_CACHE = "e11-shell-" + E11_VERSION;
 const E11_INDEX = "./index.html";
 const E11_WAIT_FRESH = 1600;
@@ -37,7 +37,13 @@ self.addEventListener("activate", (e) => {
     try {
       const keys = await caches.keys();
       hadOld = keys.some((k) => k.indexOf("e11-shell-") === 0 && k !== E11_CACHE);
-      await Promise.all(keys.map((k) => (k === E11_CACHE ? null : caches.delete(k))));
+      /* ⚠ 只清自己的页面壳缓存。
+         以前这里是 keys.map 删掉「除当前壳以外的一切」，把 e11-backup（手动备份）、
+         e11-bg（背景图）、表情包缓存一起删了——每次换版本，用户的手动备份列表就整排消失，
+         背景/表情图也跟着丢，看起来像“更新后数据莫名其妙少了”。
+         备份/图库不属于页面壳，任何时候都不许被版本清理删掉。 */
+      const stale = keys.filter((k) => k.indexOf("e11-shell-") === 0 && k !== E11_CACHE);
+      await Promise.all(stale.map((k) => caches.delete(k).catch(() => null)));
     } catch (_) {}
     try { await self.clients.claim(); } catch (_) {}
     try {
