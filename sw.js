@@ -5,7 +5,7 @@
    - 有缓存先在很短时间内等一次线上最新 HTML；拿到且构建号更新就用新的，
      拿不到或没变化就回缓存；后台始终把成功的新 HTML 写回缓存，下次打开即最新。
    - 版本号直接从 HTML 的 app-build meta 提取，不依赖外部 version.json。 */
-const E11_VERSION = "2026-12-10v265r59-220312";
+const E11_VERSION = "2026-12-11v265r99-193929";
 const E11_CACHE = "e11-shell-" + E11_VERSION;
 const E11_INDEX = "./index.html";
 const E11_WAIT_FRESH = 1600;
@@ -67,7 +67,7 @@ self.addEventListener("activate", (e) => {
           for (const c of ws) {
             try {
               if (!c.url || c.url.indexOf("http") !== 0) continue;
-              if (c.url.indexOf("__e11up=") !== -1) continue;
+              if (c.url.indexOf("__e11sw=") !== -1) continue;
               const u = new URL(c.url);
               u.searchParams.set("__e11sw", E11_VERSION);
               c.navigate(u.href).catch(() => {});
