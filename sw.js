@@ -5,7 +5,7 @@
    - 有缓存先在很短时间内等一次线上最新 HTML；拿到且构建号更新就用新的，
      拿不到或没变化就回缓存；后台始终把成功的新 HTML 写回缓存，下次打开即最新。
    - 版本号直接从 HTML 的 app-build meta 提取，不依赖外部 version.json。 */
-const E11_VERSION = "2026-12-12v265r128-150000";
+const E11_VERSION = "2026-12-12v265r129-150000";
 const E11_CACHE = "e11-shell-" + E11_VERSION;
 const E11_INDEX = "./index.html";
 /* 有旧壳缓存时，在线在短等待内优先取一次线上最新 HTML，避免一直停在旧壳；离线则回缓存。 */
