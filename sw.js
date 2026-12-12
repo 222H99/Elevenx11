@@ -5,10 +5,10 @@
    - 有缓存先在很短时间内等一次线上最新 HTML；拿到且构建号更新就用新的，
      拿不到或没变化就回缓存；后台始终把成功的新 HTML 写回缓存，下次打开即最新。
    - 版本号直接从 HTML 的 app-build meta 提取，不依赖外部 version.json。 */
-const E11_VERSION = "2026-12-11v265r99-193929";
+const E11_VERSION = "2026-12-12v265r122-120000";
 const E11_CACHE = "e11-shell-" + E11_VERSION;
 const E11_INDEX = "./index.html";
-const E11_WAIT_FRESH = 1600;
+const E11_WAIT_FRESH = 0;
 const E11_TIMEOUT = 150;
 
 function e11BuildOf(text) {
@@ -25,6 +25,13 @@ self.addEventListener("install", (e) => {
     try {
       const c = await caches.open(E11_CACHE);
       await c.add(new Request(E11_INDEX, { cache: "reload" }));
+      /* 拆分出来的样式与主逻辑一起预缓存 */
+      try {
+        const html = await c.match(E11_INDEX);
+        const t = html ? await html.text() : "";
+        const refs = (t.match(/e11\.css\?v=[^"']+|e11-core\.js\?v=[^"']+/g) || []);
+        for (const r of refs) { try { await c.add(new Request("./" + r, { cache: "reload" })); } catch (_) {} }
+      } catch (_) {}
     } catch (_) {}
     try { await self.skipWaiting(); } catch (_) {}
   })());
@@ -138,6 +145,22 @@ self.addEventListener("fetch", (e) => {
   if (url.origin !== self.location.origin) return;
   if (req.mode === "navigate" || (req.destination === "document" && url.pathname.endsWith("/"))) {
     e.respondWith(e11Navigate(req, e));
+    return;
+  }
+  /* v102：拆分后多了 e11.css / e11-core.js，必须进缓存，否则离线打开无样式无逻辑。
+     它们的 URL 带 ?v=构建号，换版本自动换键，所以这里敢直接缓存优先。 */
+  if (req.destination === "style" || req.destination === "script" || req.destination === "image" || req.destination === "font" ||
+      (url.pathname.endsWith("/buji.html"))) {
+    e.respondWith((async () => {
+      try {
+        const cache = await caches.open(E11_CACHE);
+        const hit = await cache.match(req);
+        if (hit) return hit;
+        const r = await fetch(req);
+        if (r && r.ok) { try { await cache.put(req, r.clone()); } catch (_) {} }
+        return r;
+      } catch (_) { return Response.error(); }
+    })());
     return;
   }
   /* sw.js 自身永远走网络，保证下次启动能拿到新版本 */
