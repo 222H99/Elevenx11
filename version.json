@@ -1,7 +1,7 @@
 {
-  "build": "2026-12-12v265r123-123000",
-  "versionCode": 814,
+  "build": "2026-12-12v265r124-130000",
+  "versionCode": 815,
   "apk": "",
-  "versionName": "v265r123",
-  "notes": "r123：修“点图标打开直接进布叽岛”——buji.html 一打开就立刻回主页，PWA/收藏夹再也不会停在那页。"
+  "versionName": "v265r124",
+  "notes": "r124：服务端不再缓存 buji.html——手机上的旧布叽岛页会被新跳转页替换，打开就回主页。"
 }

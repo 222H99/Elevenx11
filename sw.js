@@ -5,7 +5,7 @@
    - 有缓存先在很短时间内等一次线上最新 HTML；拿到且构建号更新就用新的，
      拿不到或没变化就回缓存；后台始终把成功的新 HTML 写回缓存，下次打开即最新。
    - 版本号直接从 HTML 的 app-build meta 提取，不依赖外部 version.json。 */
-const E11_VERSION = "2026-12-12v265r123-123000";
+const E11_VERSION = "2026-12-12v265r124-130000";
 const E11_CACHE = "e11-shell-" + E11_VERSION;
 const E11_INDEX = "./index.html";
 const E11_WAIT_FRESH = 0;
@@ -149,8 +149,19 @@ self.addEventListener("fetch", (e) => {
   }
   /* v102：拆分后多了 e11.css / e11-core.js，必须进缓存，否则离线打开无样式无逻辑。
      它们的 URL 带 ?v=构建号，换版本自动换键，所以这里敢直接缓存优先。 */
-  if (req.destination === "style" || req.destination === "script" || req.destination === "image" || req.destination === "font" ||
-      (url.pathname.endsWith("/buji.html"))) {
+  /* 老版本把 buji.html 当成缓存优先，导致手机上永远停在旧的布叽岛页 */
+  if (url.pathname.endsWith("/buji.html")) {
+    e.respondWith((async () => {
+      try {
+        const r = await fetch(req, { cache: "no-store" });
+        if (r && r.ok) { try { const c = await caches.open(E11_CACHE); await c.put(req, r.clone()); } catch (_) {} return r; }
+      } catch (_) {}
+      try { const c = await caches.open(E11_CACHE); const hit = await c.match(req); if (hit) return hit; } catch (_) {}
+      try { return Response.redirect(new URL("./index.html", self.location.href).href, 302); } catch (_) { return Response.error(); }
+    })());
+    return;
+  }
+  if (req.destination === "style" || req.destination === "script" || req.destination === "image" || req.destination === "font") {
     e.respondWith((async () => {
       try {
         const cache = await caches.open(E11_CACHE);
