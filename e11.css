@@ -833,7 +833,7 @@ border:1px solid var(--glassborder,rgba(255,255,255,.22));box-shadow:0 10px 28px
 #view-cards .back-btn,#view-world .back-btn,#view-beautify .back-btn,#view-tongpin .back-btn,#view-buji .back-btn,#fav-sheet .back-btn,#search-overlay .back-btn,#view-music .back-btn{color:var(--accent);}#view-game .v-body{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;padding:0 0 12px;-webkit-overflow-scrolling:touch;} 
 #view-buji .v-head{padding-left:6px;padding-right:6px;gap:4px;}
 
-#view-buji{display:flex;flex-direction:column;background:#100c0a}
+#view-buji{flex-direction:column;background:#100c0a}
 #view-buji .v-body{position:relative;flex:1;min-height:0;display:block;overflow:hidden;padding:0}
 #view-buji .v-head{background:transparent;border-bottom:none;box-shadow:none}
 #view-buji .v-title{color:rgba(246,234,216,.88)!important;-webkit-text-fill-color:rgba(246,234,216,.88)!important;background:none!important}
