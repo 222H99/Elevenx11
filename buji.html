@@ -4,66 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100c0a">
-<title>布叽岛 · 开发中</title>
+<title>Eleven×11</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#100c0a;color:#f6ead8;
-  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Helvetica Neue",system-ui,sans-serif;
-  -webkit-font-smoothing:antialiased;overflow:hidden}
-#stage{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden}
-.v-head{position:relative;z-index:5;display:flex;align-items:center;gap:8px;
-  padding:calc(8px + env(safe-area-inset-top)) 12px 8px;min-height:52px}
-.back-btn{width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,236,214,.18);
-  background:rgba(255,236,214,.06);color:#f6ead8;font-size:15px;line-height:1;
-  display:grid;place-items:center;cursor:pointer}
-.back-btn:active{transform:scale(.94)}
-.v-title{font-size:13px;letter-spacing:.12em;color:rgba(246,234,216,.8)}
-#buji-body{position:absolute;left:0;right:0;top:52px;bottom:0}
-
-.buji-wip{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  background:radial-gradient(120% 80% at 50% 12%,#2b2119 0%,#191310 58%,#100c0a 100%);overflow:hidden}
-.bw-sky{position:absolute;inset:0;pointer-events:none}
-.bw-sky i{position:absolute;top:-8%;width:2px;height:2px;border-radius:50%;background:rgba(255,246,232,.85);
-  box-shadow:0 0 5px rgba(255,246,232,.5);animation:bwFall linear infinite}
-.bw-sky i:nth-child(1){left:8%;animation-duration:13s;animation-delay:-2s}
-.bw-sky i:nth-child(2){left:21%;animation-duration:17s;animation-delay:-7s;opacity:.7}
-.bw-sky i:nth-child(3){left:34%;animation-duration:11s;animation-delay:-4s}
-.bw-sky i:nth-child(4){left:47%;animation-duration:19s;animation-delay:-11s;opacity:.6}
-.bw-sky i:nth-child(5){left:61%;animation-duration:14s;animation-delay:-1s}
-.bw-sky i:nth-child(6){left:73%;animation-duration:16s;animation-delay:-8s;opacity:.75}
-.bw-sky i:nth-child(7){left:86%;animation-duration:12s;animation-delay:-5s}
-.bw-sky i:nth-child(8){left:94%;animation-duration:18s;animation-delay:-13s;opacity:.55}
-@keyframes bwFall{0%{transform:translateY(0) translateX(0)}50%{transform:translateY(52vh) translateX(9px)}100%{transform:translateY(104vh) translateX(-6px)}}
-.bw-card{position:relative;z-index:2;text-align:center;padding:0 30px}
-.bw-kick{font-size:8.5px;letter-spacing:.34em;color:rgba(255,240,220,.4);margin-bottom:14px}
-.bw-title{font-family:"Songti SC","Noto Serif SC",serif;font-size:29px;font-weight:600;letter-spacing:.1em;color:#f6ead8}
-.bw-line{margin-top:12px;font-size:12px;line-height:1.9;color:rgba(246,234,216,.55);max-width:250px}
-.bw-tag{display:inline-block;margin-top:20px;padding:5px 12px;border-radius:999px;font-size:8.5px;letter-spacing:.22em;
-  color:rgba(255,236,214,.72);border:1px dashed rgba(255,236,214,.28)}
-.bw-foot{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));text-align:center;
-  font-size:9px;letter-spacing:.16em;color:rgba(246,234,216,.28)}
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",system-ui,sans-serif;
+  display:grid;place-items:center}
+.box{text-align:center;padding:24px}
+.t{font-size:15px;letter-spacing:.08em;color:rgba(246,234,216,.86)}
+.s{margin-top:10px;font-size:12px;color:rgba(246,234,216,.5)}
+a{display:inline-block;margin-top:18px;padding:10px 18px;border-radius:999px;
+  border:1px solid rgba(255,236,214,.22);color:#f6ead8;text-decoration:none;font-size:13px}
 </style>
+<script>
+/* 这个地址已不再对外使用：旧版可能被 PWA / 收藏夹留在这里，
+   一打开就立刻回主页面，避免"打开网站直接进布叽岛" */
+(function(){
+  try{ location.replace('./index.html'); }catch(e){}
+  setTimeout(function(){ try{ if(location.pathname.indexOf('buji')>=0) location.href='./index.html'; }catch(e){} }, 400);
+})();
+</script>
 </head>
 <body>
-<div id="stage">
-  <div class="v-head"><button class="back-btn" id="bk" aria-label="返回">‹</button><div class="v-title">布叽岛</div></div>
-  <div id="buji-body">
-    <div class="buji-wip">
-      <div class="bw-sky"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="bw-card">
-        <div class="bw-kick">BUJI ISLAND</div>
-        <div class="bw-title">正在重建</div>
-        <div class="bw-line">宠物屋已经拆掉。新的岛还没长好，先空着。</div>
-        <div class="bw-tag">开发中</div>
-      </div>
-      <div class="bw-foot">第 725 天 · 岛上没人，雪还在下</div>
-    </div>
-  </div>
+<div class="box">
+  <div class="t">正在回到主页…</div>
+  <div class="s">布叽岛已经搬进主页面，这里不再单独打开</div>
+  <a href="./index.html">手动进入</a>
 </div>
-<script>
-document.getElementById('bk').addEventListener('click',function(){
-  try{ if(history.length>1) history.back(); else location.href='index.html'; }catch(e){}
-});
-</script>
 </body>
 </html>
